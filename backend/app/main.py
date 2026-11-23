@@ -5,9 +5,12 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 from .database import get_connection, init_db
 from .routers.conversation import router as conversation_router
+from .routers.auth import router as auth_router
 
 app = FastAPI()
 app.include_router(conversation_router)
+app.include_router(auth_router)
+
 
 DEFAULT_CONVERSATION_ID = "conv_default"
 
