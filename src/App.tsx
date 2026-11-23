@@ -34,10 +34,17 @@ function App() {
 
     try {
       const result = await sendMessage(content)
-      setMessages((prev) =>
-        prev.map((item) => (item.id === newMessage.id ? result.userMessage : item))
-      )
-      setMessages((prev) => [...prev, result.assistantMessage])
+
+      setMessages((prev) => {
+        const updatedMessages = prev.map((item) => {
+          if (item.id === newMessage.id) {
+            return result.userMessage
+          }
+          return item
+        })
+        return [...updatedMessages, result.assistantMessage]
+      })
+
     } catch (error) {
       updateMessageStatus(newMessage.id, 'error')
       console.log('发送消息失败', error)

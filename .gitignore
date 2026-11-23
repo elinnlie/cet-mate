@@ -1,6 +1,7 @@
 node_modules/
 dist/
 backend/chat.db
+backend/*.db.bak
 __pycache__/
 *.pyc
 .DS_Store

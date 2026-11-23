@@ -1,8 +1,6 @@
-import type { Message } from '../types/chat'
+import type { ChatResponse, Message } from '../types/chat'
 
-export async function sendMessage(
-  content: string
-): Promise<{ userMessage: Message; assistantMessage: Message }> {
+export async function sendMessage(content: string): Promise<ChatResponse> {
   const response = await fetch('/api/chat', {
     method: 'POST',
     headers: {
@@ -13,16 +11,12 @@ export async function sendMessage(
     }),
   })
   if (!response.ok) {
-    const error = await response.json().catch(() => ({}))
-    throw new Error(error.detail || '发送消息失败')
+    throw new Error('发送消息失败')
   }
 
   const data = await response.json()
 
-  return {
-    userMessage: data.userMessage as Message,
-    assistantMessage: data.assistantMessage as Message,
-  }
+  return data as ChatResponse
 }
 
 export async function getMessages(): Promise<Message[]> {
