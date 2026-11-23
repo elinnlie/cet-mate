@@ -1,0 +1,28 @@
+from .user import User, UserProfile, ExamGoal
+from .vocabulary import Vocabulary, UserVocabulary, VocabularyReview
+from .question import Question, QuestionOption, StudyRecord, WrongQuestion
+from .study_plan import StudyPlan, StudyTask
+from .conversation import Conversation, Message
+from .agent import AgentTask, AgentExecutionLog
+from .knowledge import KnowledgeDocument, KnowledgeChunk
+
+__all__ = [
+    "User",
+    "UserProfile",
+    "ExamGoal",
+    "Vocabulary",
+    "UserVocabulary",
+    "VocabularyReview",
+    "Question",
+    "QuestionOption",
+    "StudyRecord",
+    "WrongQuestion",
+    "StudyPlan",
+    "StudyTask",
+    "Conversation",
+    "Message",
+    "AgentTask",
+    "AgentExecutionLog",
+    "KnowledgeDocument",
+    "KnowledgeChunk",
+]

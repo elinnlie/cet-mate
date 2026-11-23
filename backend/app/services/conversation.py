@@ -1,6 +1,7 @@
 from time import time
 from uuid import uuid4
 from fastapi import HTTPException
+from ..ai import ask_ai
 
 from ..repositories.conversation import (
     insert_conversation,
@@ -59,7 +60,7 @@ def create_message(conversation_id: str, content: str):
         "id": str(uuid4()),
         "conversation_id": conversation_id,
         "role": "assistant",
-        "content": f"你刚刚说的是：{content}",
+        "content": ask_ai(content),
         "status": "success",
         "created_at": int(time() * 1000),
     }
