@@ -6,9 +6,13 @@ interface Props {
 
 function MessageItem(props: Props) {
   return (
-    <div>
-      <span>{props.message.role === 'user' ? '我' : '助手'}</span>
-      <p>{props.message.content}</p>
+    <div
+      className={`message ${props.message.role === 'user' ? 'user' : 'assistant'}`}
+    >
+      <div className="role">
+        {props.message.role === 'user' ? '我' : '助手'}
+      </div>
+      <div className="content">{props.message.content}</div>
     </div>
   )
 }

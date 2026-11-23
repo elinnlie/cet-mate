@@ -7,7 +7,7 @@ interface Props {
 
 function MessageList(props: Props) {
   return (
-    <div>
+    <div className="message-list">
       {props.messages.map((item) => {
         return <MessageItem key={item.id} message={item} />
       })}

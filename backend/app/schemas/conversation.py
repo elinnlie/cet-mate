@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict
 
 
 class ConversationCreate(BaseModel):
@@ -15,22 +15,12 @@ class ConversationResponse(BaseModel):
 
 
 class MessageResponse(BaseModel):
-    model_config = ConfigDict(populate_by_name=True)
-
     id: str
     role: str
     content: str
     status: str
-    created_at: int = Field(alias="createdAt")
+    created_at: int
 
 
 class MessageCreate(BaseModel):
-    content: str = Field(min_length=1, max_length=1000)
-
-    @field_validator("content")
-    @classmethod
-    def validate_content(cls, value):
-        value = value.strip()
-        if not value:
-            raise ValueError("消息不能为空")
-        return value
+    content: str
