@@ -2,9 +2,9 @@ import type { Conversation } from '../types/chat'
 
 interface Props {
   conversations: Conversation[]
-  onSelect: (id: string) => void
+  onSelect: (id: number) => void
   onCreate: () => void
-  activeId: string | null
+  activeId: number | null
 }
 
 export default function ConversationList(props: Props) {

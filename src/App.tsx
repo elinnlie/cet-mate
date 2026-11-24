@@ -13,11 +13,13 @@ import {
   getConversations,
 } from './api/chat'
 
+let tempMessageId = -1
+
 function App() {
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState<boolean>(true)
   const [conversations, setConversations] = useState<Conversation[]>([])
-  const [activeId, setActiveId] = useState<string | null>(null)
+  const [activeId, setActiveId] = useState<number | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
 
@@ -75,7 +77,7 @@ function App() {
     }
   }
 
-  async function handleSelect(id: string) {
+  async function handleSelect(id: number) {
     setActiveId(id)
     try {
       const data = await getMessages(id)
@@ -88,7 +90,7 @@ function App() {
   async function handleSend(content: string) {
     if (!activeId) return
     const newMessage: Message = {
-      id: crypto.randomUUID(),
+      id: tempMessageId--,
       content: content,
       role: 'user',
       status: 'pending',
@@ -111,7 +113,7 @@ function App() {
     }
   }
 
-  function updateMessageStatus(id: string, status: Message['status']) {
+  function updateMessageStatus(id: number, status: Message['status']) {
     setMessages((prev) => {
       return prev.map((item) => {
         if (item.id == id) {

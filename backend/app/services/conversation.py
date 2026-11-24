@@ -1,70 +1,72 @@
-from time import time
-from uuid import uuid4
 from fastapi import HTTPException
-from ..ai import ask_ai
+from sqlalchemy.orm import Session
 
+from ..ai import ask_ai
+from ..models.conversation import Conversation, Message
 from ..repositories.conversation import (
-    insert_conversation,
-    get_conversations,
-    get_messages,
-    insert_messages,
-    get_conversation,
+    create,
+    list_by_user,
+    get_by_id,
+    list_messages as repo_list_messages,
+    add_message,
+    touch_conversation,
 )
 
 
-def create_conversation():
-    now = int(time() * 1000)
+def _to_int(value) -> int:
+    return int(value.timestamp() * 1000)
 
-    conversation = {
-        "id": str(uuid4()),
-        "title": "新会话",
-        "created_at": now,
-        "updated_at": now,
+
+def _conversation_out(row: Conversation) -> dict:
+    return {
+        "id": row.id,
+        "title": row.title,
+        "created_at": _to_int(row.created_at),
+        "updated_at": _to_int(row.updated_at),
     }
 
-    insert_conversation(
-        conversation["id"],
-        conversation["title"],
-        conversation["created_at"],
-        conversation["updated_at"],
-    )
 
-    return conversation
-
-
-def list_conversations():
-    return get_conversations()
+def _message_out(row: Message) -> dict:
+    return {
+        "id": row.id,
+        "role": row.role,
+        "content": row.content,
+        "status": row.status,
+        "created_at": _to_int(row.created_at),
+    }
 
 
-def list_messages(conversation_id: str):
-    return get_messages(conversation_id)
+def create_conversation(db: Session, user_id: int) -> dict:
+    return _conversation_out(create(db, user_id))
 
 
-def create_message(conversation_id: str, content: str):
-    if get_conversation(conversation_id) is None:
+def list_conversations(db: Session, user_id: int) -> list[dict]:
+    return [_conversation_out(row) for row in list_by_user(db, user_id)]
+
+
+def list_messages(db: Session, conversation_id: int, user_id: int) -> list[dict]:
+    if get_by_id(db, conversation_id, user_id) is None:
+        raise HTTPException(status_code=404, detail="会话不存在")
+    return [_message_out(row) for row in repo_list_messages(db, conversation_id)]
+
+
+def create_message(db: Session, conversation_id: int, user_id: int, content: str) -> dict:
+    conversation = get_by_id(db, conversation_id, user_id)
+    if conversation is None:
         raise HTTPException(status_code=404, detail="会话不存在")
 
     if "赌博" in content:
         raise HTTPException(status_code=400, detail="消息包含不允许的内容")
 
-    now = int(time() * 1000)
-    user_message = {
-        "id": str(uuid4()),
-        "conversation_id": conversation_id,
-        "role": "user",
-        "content": content,
-        "status": "success",
-        "created_at": now,
-    }
-    assistant_message = {
-        "id": str(uuid4()),
-        "conversation_id": conversation_id,
-        "role": "assistant",
-        "content": ask_ai(content),
-        "status": "success",
-        "created_at": int(time() * 1000),
-    }
+    user_message = add_message(db, conversation_id, "user", content)
+    assistant_message = add_message(db, conversation_id, "assistant", ask_ai(content))
+    touch_conversation(db, conversation, content[:20])
 
-    insert_messages(user_message, assistant_message)
+    db.commit()
+    db.refresh(user_message)
+    db.refresh(assistant_message)
 
-    return {"userMessage": user_message, "assistantMessage": assistant_message}
+    return {
+        "userMessage": _message_out(user_message),
+        "assistantMessage": _message_out(assistant_message),
+    }

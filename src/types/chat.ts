@@ -1,5 +1,5 @@
 export interface Message {
-  id: string
+  id: number
   role: 'user' | 'assistant'
   content: string
   status: 'pending' | 'success' | 'error' | 'streaming'
@@ -12,7 +12,7 @@ export interface ChatResponse {
 }
 
 export interface Conversation {
-  id: string
+  id: number
   title: string
   createdAt: number
   updatedAt: number

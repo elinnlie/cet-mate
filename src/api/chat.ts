@@ -9,7 +9,7 @@ function authHeaders(): Record<string, string> {
 
 export async function sendMessage(
   content: string,
-  conversationId: string,
+  conversationId: number,
 ): Promise<ChatResponse> {
   const response = await fetch(
     `/api/conversations/${conversationId}/messages`,
@@ -33,7 +33,7 @@ export async function sendMessage(
   return data as ChatResponse
 }
 
-export async function getMessages(conversationId: string): Promise<Message[]> {
+export async function getMessages(conversationId: number): Promise<Message[]> {
   const response = await fetch(
     `/api/conversations/${conversationId}/messages`,
     {

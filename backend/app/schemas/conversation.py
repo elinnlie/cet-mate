@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ConversationCreate(BaseModel):
@@ -8,18 +8,20 @@ class ConversationCreate(BaseModel):
 class ConversationResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
-    id: str
+    id: int
     title: str
-    created_at: int
-    updated_at: int
+    created_at: int = Field(serialization_alias="createdAt")
+    updated_at: int = Field(serialization_alias="updatedAt")
 
 
 class MessageResponse(BaseModel):
-    id: str
+    model_config = ConfigDict(populate_by_name=True)
+
+    id: int
     role: str
     content: str
     status: str
-    created_at: int
+    created_at: int = Field(serialization_alias="createdAt")
 
 
 class MessageCreate(BaseModel):
