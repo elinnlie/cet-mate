@@ -26,21 +26,7 @@ function answerPageOf(no: number): number {
   return 10
 }
 
-interface Props {
-  onGoStudy: () => void
-  onGoChat: () => void
-  onGoAnalytics: () => void
-  onGoPlan: () => void
-  onLogout: () => void
-}
-
-function QuizPage({
-  onGoStudy,
-  onGoChat,
-  onGoAnalytics,
-  onGoPlan,
-  onLogout,
-}: Props) {
+function QuizPage() {
   const [tab, setTab] = useState<'practice' | 'wrong'>('practice')
   const [questions, setQuestions] = useState<Question[]>([])
   const [questionType, setQuestionType] = useState('仔细阅读')
@@ -138,16 +124,10 @@ function QuizPage({
 
   return (
     <div className="study-app">
-      <div className="study-header">
-        <span className="study-brand">CET Mate · 做题</span>
-        <div className="study-header-right">
-          <button onClick={onGoStudy}>背单词</button>
-          <button onClick={onGoAnalytics}>学情</button>
-          <button onClick={onGoPlan}>学习计划</button>
-          <button onClick={onGoChat}>AI 聊天</button>
-          <button onClick={onLogout}>退出登录</button>
-        </div>
-      </div>
+      <header className="page-head">
+        <h1>真题练习</h1>
+        <p>原卷看题、答题卡作答与错题解析</p>
+      </header>
 
       <div className="study-tabs">
         <button className={tab === 'practice' ? 'active' : ''} onClick={() => setTab('practice')}>

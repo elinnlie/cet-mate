@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'react'
 import { fetchOverview, type Overview } from '../api/analytics'
+import { fetchCurrentPlan, type PlanTask } from '../api/plan'
 
 interface Props {
-  onGoStudy: () => void
-  onGoQuiz: () => void
   onGoPlan: () => void
-  onLogout: () => void
 }
 
-function AnalyticsPage({ onGoStudy, onGoQuiz, onGoPlan, onLogout }: Props) {
+function AnalyticsPage({ onGoPlan }: Props) {
   const [data, setData] = useState<Overview | null>(null)
+  const [todayTasks, setTodayTasks] = useState<PlanTask[]>([])
   const [error, setError] = useState('')
 
   useEffect(() => {
-    fetchOverview()
-      .then(setData)
+    Promise.all([fetchOverview(), fetchCurrentPlan()])
+      .then(([overview, plan]) => {
+        setData(overview)
+        const today = new Date().toLocaleDateString('sv-SE')
+        setTodayTasks(plan?.tasks.filter((task) => task.scheduledDate === today) ?? [])
+      })
       .catch((err) => setError(err instanceof Error ? err.message : '加载失败'))
   }, [])
 
@@ -22,18 +25,14 @@ function AnalyticsPage({ onGoStudy, onGoQuiz, onGoPlan, onLogout }: Props) {
 
   return (
     <div className="study-app">
-      <div className="study-header">
-        <span className="study-brand">CET Mate · 学情</span>
-        <div className="study-header-right">
-          <button onClick={onGoStudy}>背单词</button>
-          <button onClick={onGoQuiz}>做题</button>
-          <button onClick={onGoPlan}>学习计划</button>
-          <button onClick={onLogout}>退出登录</button>
-        </div>
-      </div>
-
       <div className="page-body">
-        <h2>学情概览</h2>
+        <header className="page-head">
+          <h1>学习总览</h1>
+          <p>学习进度、今日任务与能力分析</p>
+          <button className="head-action" onClick={onGoPlan}>
+            学习计划 →
+          </button>
+        </header>
         {error && <p className="form-error">{error}</p>}
         {!data ? (
           <p>加载中…</p>
@@ -68,6 +67,31 @@ function AnalyticsPage({ onGoStudy, onGoQuiz, onGoPlan, onLogout }: Props) {
                 <span>水平预测</span>
                 <strong className="stat-empty">暂无数据</strong>
               </div>
+            </div>
+
+            <div className="panel">
+              <div className="panel-head">
+                <h3>今日任务</h3>
+                <button className="text-btn" onClick={onGoPlan}>
+                  查看计划 →
+                </button>
+              </div>
+              {todayTasks.length === 0 ? (
+                <p className="empty">今天没有安排任务</p>
+              ) : (
+                <div className="today-tasks">
+                  {todayTasks.map((task) => (
+                    <div
+                      className={`today-task${task.status === 'done' ? ' done' : ''}`}
+                      key={task.id}
+                    >
+                      <span className="task-dot" />
+                      <span>{task.title}</span>
+                      <em>{task.status === 'done' ? '已完成' : '待完成'}</em>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="panel">

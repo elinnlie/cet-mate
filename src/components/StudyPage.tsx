@@ -15,23 +15,7 @@ import {
 
 type Tab = 'study' | 'article' | 'wrong' | 'settings'
 
-interface Props {
-  username: string
-  onLogout: () => void
-  onGoChat: () => void
-  onGoQuiz: () => void
-  onGoAnalytics: () => void
-  onGoPlan: () => void
-}
-
-function StudyPage({
-  username,
-  onLogout,
-  onGoChat,
-  onGoQuiz,
-  onGoAnalytics,
-  onGoPlan,
-}: Props) {
+function StudyPage() {
   const [tab, setTab] = useState<Tab>('study')
   const [session, setSession] = useState<StudySession | null>(null)
   const [loading, setLoading] = useState(true)
@@ -59,16 +43,9 @@ function StudyPage({
 
   return (
     <div className="study-app">
-      <header className="study-header">
-        <div className="study-brand">CET Mate · 智能背词</div>
-        <div className="study-header-right">
-          <span>{username}</span>
-          <button onClick={onGoQuiz}>做题</button>
-          <button onClick={onGoAnalytics}>学情</button>
-          <button onClick={onGoPlan}>学习计划</button>
-          <button onClick={onGoChat}>AI 聊天</button>
-          <button onClick={onLogout}>退出登录</button>
-        </div>
+      <header className="page-head">
+        <h1>单词学习</h1>
+        <p>卡片式记忆、释义例句与间隔复习</p>
       </header>
 
       <nav className="study-tabs">

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import MessageList from './components/MessageList'
 import ChatInput from './components/ChatInput'
-import ConversationList from './components/ConversationList'
 import AuthPage from './components/AuthPage'
 import StudyPage from './components/StudyPage'
 import QuizPage from './components/QuizPage'
 import AnalyticsPage from './components/AnalyticsPage'
 import PlanPage from './components/PlanPage'
+import PlaceholderPage from './components/PlaceholderPage'
+import ChatContextBar from './components/ChatContextBar'
+import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
 import { getToken, clearToken, getCurrentUser } from './api/auth'
@@ -26,7 +28,7 @@ function App() {
   const [activeId, setActiveId] = useState<number | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
-  const [view, setView] = useState<'study' | 'chat' | 'quiz' | 'analytics' | 'plan'>('study')
+  const [view, setView] = useState<View>('analytics')
 
   useEffect(() => {
     async function checkLogin() {
@@ -77,6 +79,7 @@ function App() {
       setConversations((prev) => [...prev, created])
       setActiveId(created.id)
       setMessages([])
+      setView('chat')
     } catch (error) {
       console.log('创建会话失败', error)
     }
@@ -84,6 +87,7 @@ function App() {
 
   async function handleSelect(id: number) {
     setActiveId(id)
+    setView('chat')
     try {
       const data = await getMessages(id)
       setMessages(data)
@@ -158,76 +162,55 @@ function App() {
     )
   }
 
+  let content
   if (view === 'study') {
-    return (
-      <StudyPage
-        username={user.username}
-        onLogout={handleLogout}
-        onGoChat={() => setView('chat')}
-        onGoQuiz={() => setView('quiz')}
-        onGoAnalytics={() => setView('analytics')}
-        onGoPlan={() => setView('plan')}
+    content = <StudyPage />
+  } else if (view === 'quiz') {
+    content = <QuizPage />
+  } else if (view === 'analytics') {
+    content = <AnalyticsPage onGoPlan={() => setView('plan')} />
+  } else if (view === 'plan') {
+    content = <PlanPage onGoAnalytics={() => setView('analytics')} />
+  } else if (view === 'listening') {
+    content = (
+      <PlaceholderPage
+        title="听力训练"
+        description="音频播放、题目与原文对照，能力到位后开放。"
+        features={['音频播放器与倍速控制', '边听边作答', '原文对照与错题回顾']}
       />
     )
-  }
-
-  if (view === 'quiz') {
-    return (
-      <QuizPage
-        onGoStudy={() => setView('study')}
-        onGoChat={() => setView('chat')}
-        onGoAnalytics={() => setView('analytics')}
-        onGoPlan={() => setView('plan')}
-        onLogout={handleLogout}
+  } else if (view === 'writing') {
+    content = (
+      <PlaceholderPage
+        title="写作与翻译"
+        description="写完即批改，给出语法、表达和评分建议。"
+        features={['作文与翻译输入区', 'AI 批改报告', '优秀表达与修改建议']}
       />
     )
-  }
-
-  if (view === 'analytics') {
-    return (
-      <AnalyticsPage
-        onGoStudy={() => setView('study')}
-        onGoQuiz={() => setView('quiz')}
-        onGoPlan={() => setView('plan')}
-        onLogout={handleLogout}
-      />
-    )
-  }
-
-  if (view === 'plan') {
-    return (
-      <PlanPage
-        onGoStudy={() => setView('study')}
-        onGoQuiz={() => setView('quiz')}
-        onGoAnalytics={() => setView('analytics')}
-        onLogout={handleLogout}
-      />
+  } else {
+    content = (
+      <div className="chat">
+        <h1>AI 学习助手</h1>
+        <ChatContextBar />
+        {loading ? <p>正在加载</p> : <MessageList messages={messages} />}
+        <ChatInput onSend={handleSend} />
+      </div>
     )
   }
 
   return (
-    <div className="app">
-      <ConversationList
-        conversations={conversations}
-        activeId={activeId}
-        onSelect={handleSelect}
-        onCreate={handleCreate}
-      />
-      <div className="chat">
-        <div className="chat-header">
-          <button className="back-study" onClick={() => setView('study')}>
-            背单词
-          </button>
-          <button onClick={() => setView('quiz')}>做题</button>
-          <button onClick={() => setView('analytics')}>学情</button>
-          <button onClick={() => setView('plan')}>学习计划</button>
-          <span>{user.username}</span>
-          <button onClick={handleLogout}>退出登录</button>
-        </div>
-        {loading ? <p>正在加载</p> : <MessageList messages={messages} />}
-        <ChatInput onSend={handleSend} />
-      </div>
-    </div>
+    <AppShell
+      view={view}
+      onNavigate={setView}
+      username={user.username}
+      onLogout={handleLogout}
+      conversations={conversations}
+      activeId={activeId}
+      onSelectConversation={handleSelect}
+      onCreateConversation={handleCreate}
+    >
+      {content}
+    </AppShell>
   )
 }
 
