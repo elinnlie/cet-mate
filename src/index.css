@@ -795,3 +795,160 @@ h1 {
   width: 100%;
   margin-top: 20px;
 }
+
+.page-body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+.page-body h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+  color: #222;
+}
+
+.page-body h3 {
+  font-size: 15px;
+  margin: 0 0 14px;
+  color: #333;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card span {
+  font-size: 13px;
+  color: #888;
+}
+
+.stat-card strong {
+  font-size: 24px;
+  color: #2f6fed;
+}
+
+.stat-card strong.stat-empty {
+  font-size: 14px;
+  color: #aaa;
+  font-weight: 400;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #e6e8eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bar-label {
+  width: 110px;
+  font-size: 13px;
+  color: #555;
+}
+
+.bar-track {
+  flex: 1;
+  height: 10px;
+  background: #eef0f3;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2f6fed;
+  border-radius: 6px;
+}
+
+.bar-fill.weak {
+  background: #e5484d;
+}
+
+.bar-value {
+  width: 110px;
+  text-align: right;
+  font-size: 13px;
+  color: #555;
+}
+
+.form-error {
+  color: #e5484d;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f1f3;
+  font-size: 14px;
+  color: #444;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.inline-form select,
+.inline-form input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #dfe2e6;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #444;
+  background: #fff;
+}
+
+.task-day {
+  margin-top: 16px;
+  border-top: 1px solid #f0f1f3;
+  padding-top: 10px;
+}
+
+.task-day-title {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.plan-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.plan-task .task-done {
+  color: #aaa;
+  text-decoration: line-through;
+}

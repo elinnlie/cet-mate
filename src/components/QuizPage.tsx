@@ -29,10 +29,18 @@ function answerPageOf(no: number): number {
 interface Props {
   onGoStudy: () => void
   onGoChat: () => void
+  onGoAnalytics: () => void
+  onGoPlan: () => void
   onLogout: () => void
 }
 
-function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
+function QuizPage({
+  onGoStudy,
+  onGoChat,
+  onGoAnalytics,
+  onGoPlan,
+  onLogout,
+}: Props) {
   const [tab, setTab] = useState<'practice' | 'wrong'>('practice')
   const [questions, setQuestions] = useState<Question[]>([])
   const [questionType, setQuestionType] = useState('仔细阅读')
@@ -134,6 +142,8 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
         <span className="study-brand">CET Mate · 做题</span>
         <div className="study-header-right">
           <button onClick={onGoStudy}>背单词</button>
+          <button onClick={onGoAnalytics}>学情</button>
+          <button onClick={onGoPlan}>学习计划</button>
           <button onClick={onGoChat}>AI 聊天</button>
           <button onClick={onLogout}>退出登录</button>
         </div>

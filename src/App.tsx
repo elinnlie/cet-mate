@@ -5,6 +5,8 @@ import ConversationList from './components/ConversationList'
 import AuthPage from './components/AuthPage'
 import StudyPage from './components/StudyPage'
 import QuizPage from './components/QuizPage'
+import AnalyticsPage from './components/AnalyticsPage'
+import PlanPage from './components/PlanPage'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
 import { getToken, clearToken, getCurrentUser } from './api/auth'
@@ -24,7 +26,7 @@ function App() {
   const [activeId, setActiveId] = useState<number | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
-  const [view, setView] = useState<'study' | 'chat' | 'quiz'>('study')
+  const [view, setView] = useState<'study' | 'chat' | 'quiz' | 'analytics' | 'plan'>('study')
 
   useEffect(() => {
     async function checkLogin() {
@@ -163,6 +165,8 @@ function App() {
         onLogout={handleLogout}
         onGoChat={() => setView('chat')}
         onGoQuiz={() => setView('quiz')}
+        onGoAnalytics={() => setView('analytics')}
+        onGoPlan={() => setView('plan')}
       />
     )
   }
@@ -172,6 +176,30 @@ function App() {
       <QuizPage
         onGoStudy={() => setView('study')}
         onGoChat={() => setView('chat')}
+        onGoAnalytics={() => setView('analytics')}
+        onGoPlan={() => setView('plan')}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
+  if (view === 'analytics') {
+    return (
+      <AnalyticsPage
+        onGoStudy={() => setView('study')}
+        onGoQuiz={() => setView('quiz')}
+        onGoPlan={() => setView('plan')}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
+  if (view === 'plan') {
+    return (
+      <PlanPage
+        onGoStudy={() => setView('study')}
+        onGoQuiz={() => setView('quiz')}
+        onGoAnalytics={() => setView('analytics')}
         onLogout={handleLogout}
       />
     )
@@ -191,6 +219,8 @@ function App() {
             背单词
           </button>
           <button onClick={() => setView('quiz')}>做题</button>
+          <button onClick={() => setView('analytics')}>学情</button>
+          <button onClick={() => setView('plan')}>学习计划</button>
           <span>{user.username}</span>
           <button onClick={handleLogout}>退出登录</button>
         </div>

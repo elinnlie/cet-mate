@@ -20,9 +20,18 @@ interface Props {
   onLogout: () => void
   onGoChat: () => void
   onGoQuiz: () => void
+  onGoAnalytics: () => void
+  onGoPlan: () => void
 }
 
-function StudyPage({ username, onLogout, onGoChat, onGoQuiz }: Props) {
+function StudyPage({
+  username,
+  onLogout,
+  onGoChat,
+  onGoQuiz,
+  onGoAnalytics,
+  onGoPlan,
+}: Props) {
   const [tab, setTab] = useState<Tab>('study')
   const [session, setSession] = useState<StudySession | null>(null)
   const [loading, setLoading] = useState(true)
@@ -55,6 +64,8 @@ function StudyPage({ username, onLogout, onGoChat, onGoQuiz }: Props) {
         <div className="study-header-right">
           <span>{username}</span>
           <button onClick={onGoQuiz}>做题</button>
+          <button onClick={onGoAnalytics}>学情</button>
+          <button onClick={onGoPlan}>学习计划</button>
           <button onClick={onGoChat}>AI 聊天</button>
           <button onClick={onLogout}>退出登录</button>
         </div>
