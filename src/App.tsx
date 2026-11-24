@@ -3,6 +3,8 @@ import MessageList from './components/MessageList'
 import ChatInput from './components/ChatInput'
 import ConversationList from './components/ConversationList'
 import AuthPage from './components/AuthPage'
+import StudyPage from './components/StudyPage'
+import QuizPage from './components/QuizPage'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
 import { getToken, clearToken, getCurrentUser } from './api/auth'
@@ -22,6 +24,7 @@ function App() {
   const [activeId, setActiveId] = useState<number | null>(null)
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
+  const [view, setView] = useState<'study' | 'chat' | 'quiz'>('study')
 
   useEffect(() => {
     async function checkLogin() {
@@ -153,6 +156,27 @@ function App() {
     )
   }
 
+  if (view === 'study') {
+    return (
+      <StudyPage
+        username={user.username}
+        onLogout={handleLogout}
+        onGoChat={() => setView('chat')}
+        onGoQuiz={() => setView('quiz')}
+      />
+    )
+  }
+
+  if (view === 'quiz') {
+    return (
+      <QuizPage
+        onGoStudy={() => setView('study')}
+        onGoChat={() => setView('chat')}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
   return (
     <div className="app">
       <ConversationList
@@ -163,6 +187,10 @@ function App() {
       />
       <div className="chat">
         <div className="chat-header">
+          <button className="back-study" onClick={() => setView('study')}>
+            背单词
+          </button>
+          <button onClick={() => setView('quiz')}>做题</button>
           <span>{user.username}</span>
           <button onClick={handleLogout}>退出登录</button>
         </div>
