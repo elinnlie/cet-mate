@@ -21,6 +21,7 @@
     "editor.formatOnSave": true
   },
   "python.defaultInterpreterPath": "/Users/lijiayue/.workbuddy/binaries/python/envs/default/bin/python",
+  "python.analysis.extraPaths": ["./backend"],
   "python-envs.defaultEnvManager": "ms-python.python:venv",
   "python-envs.pythonProjects": [
     {
