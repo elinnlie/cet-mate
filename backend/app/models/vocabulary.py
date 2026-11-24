@@ -19,6 +19,20 @@ class Vocabulary(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
 
+class VocabularyFrequency(Base):
+    __tablename__ = "vocabulary_frequency"
+    __table_args__ = (UniqueConstraint("vocabulary_id", "exam_type"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    vocabulary_id: Mapped[int] = mapped_column(
+        ForeignKey("vocabulary.id"), nullable=False, index=True
+    )
+    exam_type: Mapped[str] = mapped_column(String(10), nullable=False)
+    occurrence_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    source: Mapped[str | None] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
+
+
 class UserVocabulary(Base):
     __tablename__ = "user_vocabulary"
     __table_args__ = (UniqueConstraint("user_id", "vocabulary_id"),)

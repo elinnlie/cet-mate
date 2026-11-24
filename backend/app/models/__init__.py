@@ -1,5 +1,5 @@
 from .user import User, UserProfile, ExamGoal
-from .vocabulary import Vocabulary, UserVocabulary, VocabularyReview
+from .vocabulary import Vocabulary, VocabularyFrequency, UserVocabulary, VocabularyReview
 from .question import Question, QuestionOption, StudyRecord, WrongQuestion
 from .study_plan import StudyPlan, StudyTask
 from .conversation import Conversation, Message
@@ -11,6 +11,7 @@ __all__ = [
     "UserProfile",
     "ExamGoal",
     "Vocabulary",
+    "VocabularyFrequency",
     "UserVocabulary",
     "VocabularyReview",
     "Question",
