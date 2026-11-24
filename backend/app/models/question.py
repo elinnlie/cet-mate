@@ -18,6 +18,9 @@ class Question(Base):
     answer: Mapped[str] = mapped_column(Text, nullable=False)
     explanation: Mapped[str | None] = mapped_column(Text)
     difficulty: Mapped[int | None] = mapped_column(Integer)
+    question_no: Mapped[int | None] = mapped_column(Integer, index=True)
+    pdf_file: Mapped[str | None] = mapped_column(String(200))
+    page_no: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
 
