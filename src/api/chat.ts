@@ -1,5 +1,11 @@
 import type { ChatResponse, Message } from '../types/chat'
 import type { Conversation } from '../types/chat'
+import { getToken } from './auth'
+
+function authHeaders(): Record<string, string> {
+  const token = getToken()
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
 
 export async function sendMessage(
   content: string,
@@ -11,6 +17,7 @@ export async function sendMessage(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...authHeaders(),
       },
       body: JSON.stringify({
         content: content,
@@ -31,6 +38,7 @@ export async function getMessages(conversationId: string): Promise<Message[]> {
     `/api/conversations/${conversationId}/messages`,
     {
       method: 'GET',
+      headers: authHeaders(),
     },
   )
   if (!response.ok) {
@@ -45,6 +53,7 @@ export async function getMessages(conversationId: string): Promise<Message[]> {
 export async function getConversations(): Promise<Conversation[]> {
   const response = await fetch('/api/conversations', {
     method: 'GET',
+    headers: authHeaders(),
   })
   if (!response.ok) {
     throw new Error('获取会话列表失败')
@@ -58,6 +67,7 @@ export async function getConversations(): Promise<Conversation[]> {
 export async function createConversation(): Promise<Conversation> {
   const response = await fetch('/api/conversations', {
     method: 'POST',
+    headers: authHeaders(),
   })
   if (!response.ok) {
     throw new Error('创建会话失败')

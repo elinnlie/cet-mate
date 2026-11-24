@@ -2,7 +2,10 @@ import { useState, useEffect } from 'react'
 import MessageList from './components/MessageList'
 import ChatInput from './components/ChatInput'
 import ConversationList from './components/ConversationList'
+import AuthPage from './components/AuthPage'
 import type { Message, Conversation } from './types/chat'
+import type { User } from './api/auth'
+import { getToken, clearToken, getCurrentUser } from './api/auth'
 import {
   getMessages,
   sendMessage,
@@ -15,8 +18,28 @@ function App() {
   const [loading, setLoading] = useState<boolean>(true)
   const [conversations, setConversations] = useState<Conversation[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
+  const [user, setUser] = useState<User | null>(null)
+  const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
 
   useEffect(() => {
+    async function checkLogin() {
+      if (!getToken()) {
+        setCheckingAuth(false)
+        return
+      }
+      try {
+        setUser(await getCurrentUser())
+      } catch {
+        clearToken()
+      } finally {
+        setCheckingAuth(false)
+      }
+    }
+    checkLogin()
+  }, [])
+
+  useEffect(() => {
+    if (!user) return
     async function init() {
       try {
         const list = await getConversations()
@@ -39,7 +62,7 @@ function App() {
       }
     }
     init()
-  }, [])
+  }, [user])
 
   async function handleCreate() {
     try {
@@ -74,7 +97,7 @@ function App() {
     setMessages((prev) => [...prev, newMessage])
 
     try {
-      const result = await sendMessage(activeId, content)
+      const result = await sendMessage(content, activeId)
 
       setMessages((prev) => {
         const updatedMessages = prev.map((item) =>
@@ -102,6 +125,32 @@ function App() {
     })
   }
 
+  function handleLogout() {
+    clearToken()
+    setUser(null)
+    setMessages([])
+    setConversations([])
+    setActiveId(null)
+  }
+
+  if (checkingAuth) {
+    return <div className="auth-page">正在加载…</div>
+  }
+
+  if (!user) {
+    return (
+      <AuthPage
+        onSuccess={async () => {
+          try {
+            setUser(await getCurrentUser())
+          } catch {
+            clearToken()
+          }
+        }}
+      />
+    )
+  }
+
   return (
     <div className="app">
       <ConversationList
@@ -111,6 +160,10 @@ function App() {
         onCreate={handleCreate}
       />
       <div className="chat">
+        <div className="chat-header">
+          <span>{user.username}</span>
+          <button onClick={handleLogout}>退出登录</button>
+        </div>
         {loading ? <p>正在加载</p> : <MessageList messages={messages} />}
         <ChatInput onSend={handleSend} />
       </div>
