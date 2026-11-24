@@ -23,6 +23,7 @@ class UserProfile(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
     cet_level: Mapped[str | None] = mapped_column(String(10))
     english_level: Mapped[str | None] = mapped_column(String(20))
+    daily_new_word_goal: Mapped[int] = mapped_column(Integer, default=20, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
 

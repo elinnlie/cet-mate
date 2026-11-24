@@ -1,10 +1,14 @@
-from datetime import datetime
+import re
+from datetime import date, datetime, timedelta
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
+from ..ai import ask_ai
 from ..models.vocabulary import UserVocabulary, Vocabulary
 from ..repositories import vocabulary as repo
+
+REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30]
 
 
 def _to_ms(value: datetime | None) -> int:
@@ -68,3 +72,224 @@ def remove_word(db: Session, user_id: int, word_id: int) -> None:
     if item is None:
         raise HTTPException(status_code=404, detail="生词本里没有这个词")
     repo.delete_user_word(db, item)
+
+
+def get_settings(db: Session, user_id: int) -> dict:
+    profile = repo.ensure_profile(db, user_id)
+    return {"daily_new_word_goal": profile.daily_new_word_goal}
+
+
+def update_settings(db: Session, user_id: int, goal: int) -> dict:
+    if goal < 1 or goal > 200:
+        raise HTTPException(status_code=400, detail="每日新词目标应在 1 到 200 之间")
+    profile = repo.ensure_profile(db, user_id)
+    repo.update_goal(db, profile, goal)
+    return {"daily_new_word_goal": profile.daily_new_word_goal}
+
+
+def get_or_create_today_session(db: Session, user_id: int) -> dict:
+    today = date.today()
+    profile = repo.ensure_profile(db, user_id)
+    session = repo.get_session_by_date(db, user_id, today)
+
+    if session is None:
+        session = repo.create_session(db, user_id, today, profile.daily_new_word_goal)
+        exam_type = (profile.cet_level or "CET4").upper()
+        new_words = repo.pick_new_words(db, user_id, exam_type, session.new_word_target)
+        review_items = repo.pick_review_words(db, user_id, today)
+
+        order = 0
+        for word in new_words:
+            repo.ensure_user_word(db, user_id, word.id)
+            repo.add_session_item(db, session.id, word.id, "new", order)
+            order += 1
+        for item in review_items:
+            repo.add_session_item(db, session.id, item.vocabulary_id, "review", order)
+            order += 1
+
+    return _session_out(db, session)
+
+
+def get_today_session(db: Session, user_id: int) -> dict:
+    session = repo.get_session_by_date(db, user_id, date.today())
+    if session is None:
+        raise HTTPException(status_code=404, detail="今天还没有生成学习任务")
+    return _session_out(db, session)
+
+
+def _session_out(db: Session, session) -> dict:
+    items = repo.list_session_items(db, session.id)
+    result = []
+    for item in items:
+        word = repo.get_word(db, item.vocabulary_id)
+        if word is None:
+            continue
+        uv = repo.get_user_word(db, session.user_id, item.vocabulary_id)
+        result.append(
+            {
+                "id": item.id,
+                "word_id": word.id,
+                "word": word.word,
+                "phonetic": word.phonetic,
+                "meaning": word.meaning,
+                "example": word.example,
+                "item_type": item.item_type,
+                "status": item.status,
+                "mastery_level": uv.mastery_level if uv else 0,
+            }
+        )
+    return {
+        "id": session.id,
+        "study_date": session.study_date.isoformat(),
+        "new_word_target": session.new_word_target,
+        "status": session.status,
+        "items": result,
+    }
+
+
+def submit_review(db: Session, user_id: int, session_item_id: int, is_correct: bool) -> dict:
+    item = repo.get_session_item(db, session_item_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="任务单词不存在")
+
+    session = repo.get_session(db, item.session_id)
+    if session is None or session.user_id != user_id:
+        raise HTTPException(status_code=404, detail="任务单词不存在")
+
+    if item.status == "completed":
+        raise HTTPException(status_code=400, detail="这个词今天已经检测过了")
+
+    user_word = repo.get_user_word(db, user_id, item.vocabulary_id)
+    if user_word is None:
+        user_word = repo.ensure_user_word(db, user_id, item.vocabulary_id)
+
+    mastery = user_word.mastery_level
+    mastery = min(mastery + 1, len(REVIEW_INTERVALS) - 1) if is_correct else 0
+    days = REVIEW_INTERVALS[mastery]
+    next_review = datetime.now() + timedelta(days=days)
+
+    repo.add_review(db, user_word.id, is_correct)
+    repo.save_user_word_progress(db, user_word, mastery, next_review)
+    repo.complete_session_item(db, item)
+
+    return {
+        "mastery_level": mastery,
+        "review_count": user_word.review_count,
+        "next_review_at": _to_ms(next_review),
+    }
+
+
+def generate_article(db: Session, user_id: int) -> dict:
+    session = repo.get_session_by_date(db, user_id, date.today())
+    if session is None:
+        raise HTTPException(status_code=404, detail="今天还没有生成学习任务")
+
+    existing = repo.get_latest_article(db, session.id)
+    if existing and existing.status == "completed":
+        return _article_out(db, existing)
+
+    items = repo.list_session_items(db, session.id)
+    words = []
+    for item in items:
+        word = repo.get_word(db, item.vocabulary_id)
+        if word:
+            words.append(word)
+    if not words:
+        raise HTTPException(status_code=400, detail="今天没有可生成文章的单词")
+
+    article = repo.create_article(db, session.id)
+    word_list = "\n".join(
+        f"- {w.word} ({w.part_of_speech or '词性不限'}): {w.meaning}" for w in words
+    )
+    prompt = (
+        "你是一位英语老师，请写一篇 250 词左右的英文短文，"
+        "主题贴近校园或日常生活，语言自然流畅。\n"
+        "要求：尽可能自然地把下面所有单词都用上，不要用列表，不要逐词解释，"
+        "用加粗标记每个用到的目标词。\n\n目标词：\n" + word_list
+    )
+
+    try:
+        content = ask_ai(prompt)
+        title = "今日目标词阅读"
+        repo.update_article(db, article, title, content, "deepseek-flash")
+    except Exception as exc:
+        article.status = "failed"
+        db.commit()
+        raise HTTPException(status_code=500, detail=f"文章生成失败：{exc}")
+
+    plain = re.sub(r"\*\*|#|\*", "", content)
+    for word in words:
+        occurrences = len(re.findall(rf"\b{re.escape(word.word)}\b", plain, re.IGNORECASE))
+        repo.add_article_word(db, article.id, word.id, occurrences > 0, occurrences)
+
+    return _article_out(db, article)
+
+
+def get_article(db: Session, user_id: int, article_id: int) -> dict:
+    article = repo.get_article(db, article_id)
+    if article is None:
+        raise HTTPException(status_code=404, detail="文章不存在")
+    session = repo.get_session(db, article.session_id)
+    if session is None or session.user_id != user_id:
+        raise HTTPException(status_code=404, detail="文章不存在")
+    return _article_out(db, article)
+
+
+def _article_out(db: Session, article) -> dict:
+    links = repo.list_article_words(db, article.id)
+    result = []
+    for link in links:
+        word = repo.get_word(db, link.vocabulary_id)
+        if word:
+            result.append(
+                {
+                    "word": word.word,
+                    "appeared": link.appeared,
+                    "occurrence_count": link.occurrence_count,
+                }
+            )
+    return {
+        "id": article.id,
+        "title": article.title,
+        "content": article.content,
+        "status": article.status,
+        "model": article.model,
+        "words": result,
+    }
+
+
+def add_wrong_word(db: Session, user_id: int, word_id: int, note: str | None) -> dict:
+    word = repo.get_word(db, word_id)
+    if word is None:
+        raise HTTPException(status_code=404, detail="词库中没有这个词")
+    if repo.get_wrong_word(db, user_id, word_id):
+        raise HTTPException(status_code=400, detail="该词已在易错词本中")
+    item = repo.add_wrong_word(db, user_id, word_id, note)
+    return _wrong_word_out(item, word)
+
+
+def list_wrong_words(db: Session, user_id: int) -> list[dict]:
+    result = []
+    for item in repo.list_wrong_words(db, user_id):
+        word = repo.get_word(db, item.vocabulary_id)
+        if word:
+            result.append(_wrong_word_out(item, word))
+    return result
+
+
+def remove_wrong_word(db: Session, user_id: int, word_id: int) -> None:
+    item = repo.get_wrong_word(db, user_id, word_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="易错词本里没有这个词")
+    repo.delete_wrong_word(db, item)
+
+
+def _wrong_word_out(item, word: Vocabulary) -> dict:
+    return {
+        "id": item.id,
+        "word_id": word.id,
+        "word": word.word,
+        "meaning": word.meaning,
+        "note": item.note,
+        "created_at": _to_ms(item.created_at),
+    }
