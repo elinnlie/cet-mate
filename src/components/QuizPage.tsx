@@ -12,6 +12,19 @@ import {
 
 const QUESTION_TYPES = ['仔细阅读', '长篇阅读匹配', '选词填空']
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O']
+const ANSWER_PDF = 'cet4_2024_06_1_ans.pdf'
+
+function answerPageOf(no: number): number {
+  if (no >= 55) return 18
+  if (no >= 51) return 17
+  if (no >= 49) return 16
+  if (no >= 46) return 15
+  if (no >= 43) return 14
+  if (no >= 38) return 13
+  if (no >= 36) return 12
+  if (no >= 34) return 11
+  return 10
+}
 
 interface Props {
   onGoStudy: () => void
@@ -30,6 +43,7 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
   const [error, setError] = useState('')
   const [wrongList, setWrongList] = useState<WrongQuestion[]>([])
   const [pdfFile, setPdfFile] = useState('')
+  const [pdfMode, setPdfMode] = useState<'exam' | 'answer'>('exam')
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
@@ -39,6 +53,7 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
         setAnswers({})
         setResult(null)
         setAccuracy(null)
+        setPdfMode('exam')
         if (list.length && list[0].pdfFile) setPdfFile(list[0].pdfFile)
       })
       .catch((err) => setError(err instanceof Error ? err.message : '加载失败'))
@@ -58,9 +73,21 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
 
   function jumpTo(questionNo: number, pageNo: number | null, file: string) {
     if (file) setPdfFile(file)
+    setPdfMode('exam')
     const src = pdfUrl(file)
     const url = pageNo ? `${src}#page=${pageNo}` : src
     if (iframeRef.current) iframeRef.current.src = url
+  }
+
+  function showAnswer(questionNo: number) {
+    setPdfMode('answer')
+    const src = `${pdfUrl(ANSWER_PDF)}#page=${answerPageOf(questionNo)}`
+    if (iframeRef.current) iframeRef.current.src = src
+  }
+
+  function showExam() {
+    setPdfMode('exam')
+    if (iframeRef.current) iframeRef.current.src = pdfUrl(pdfFile)
   }
 
   function pickAnswer(questionId: number, letter: string) {
@@ -127,12 +154,20 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
         <div className="quiz-layout">
           <div className="quiz-pdf-panel">
             <div className="quiz-pdf-head">
-              <span>真题原卷</span>
-              {pdfFile && (
-                <a href={pdfUrl(pdfFile)} target="_blank" rel="noreferrer">
-                  新窗口打开
-                </a>
-              )}
+              <span>{pdfMode === 'exam' ? '真题原卷' : '答案解析'}</span>
+              <div className="quiz-pdf-actions">
+                <button className={pdfMode === 'exam' ? 'active' : ''} onClick={showExam}>
+                  原卷
+                </button>
+                <button className={pdfMode === 'answer' ? 'active' : ''} onClick={() => showAnswer(26)}>
+                  解析
+                </button>
+                {pdfMode === 'exam' && pdfFile && (
+                  <a href={pdfUrl(pdfFile)} target="_blank" rel="noreferrer">
+                    新窗口打开
+                  </a>
+                )}
+              </div>
             </div>
             {pdfFile ? (
               <iframe ref={iframeRef} src={pdfUrl(pdfFile)} title="真题PDF" className="quiz-pdf" />
@@ -181,6 +216,11 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
                           {r.isCorrect ? '正确' : `答案 ${r.correctAnswer}`}
                         </span>
                       )}
+                      {r && !r.isCorrect && (
+                        <button className="quiz-explain" onClick={() => showAnswer(q.questionNo)}>
+                          看解析
+                        </button>
+                      )}
                     </div>
                     <div className="quiz-options">
                       {LETTERS.slice(0, q.questionType === '仔细阅读' ? 4 : 15).map((letter) => (
@@ -228,7 +268,12 @@ function QuizPage({ onGoStudy, onGoChat, onLogout }: Props) {
                     </button>
                     <span className="quiz-wrong-count"> · 错 {w.wrongCount} 次</span>
                   </div>
-                  <button onClick={() => handleRemoveWrong(w.questionId)}>移除</button>
+                  <div>
+                    <button className="quiz-explain" onClick={() => showAnswer(w.questionNo)}>
+                      看解析
+                    </button>
+                    <button onClick={() => handleRemoveWrong(w.questionId)}>移除</button>
+                  </div>
                 </div>
               ))
             )}

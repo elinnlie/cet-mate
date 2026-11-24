@@ -20,7 +20,7 @@ from ..services import question as service
 router = APIRouter(prefix="/api/questions", tags=["questions"])
 
 EXAM_DIR = Path(__file__).parent.parent.parent / "data" / "exam"
-ALLOWED_PDFS = {"cet4_2024_06_1.pdf"}
+ALLOWED_PDFS = {"cet4_2024_06_1.pdf", "cet4_2024_06_1_ans.pdf"}
 
 
 @router.get("", response_model=QuestionListResponse)

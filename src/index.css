@@ -635,6 +635,35 @@ h1 {
   text-decoration: none;
 }
 
+.quiz-pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.quiz-pdf-actions button {
+  border: 0;
+  background: transparent;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.quiz-pdf-actions button.active {
+  color: #2f6fed;
+  font-weight: 600;
+}
+
+.quiz-explain {
+  border: 0;
+  background: transparent;
+  color: #2f6fed;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
 .quiz-pdf {
   width: 100%;
   height: calc(100vh - 180px);
