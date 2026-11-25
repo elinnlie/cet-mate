@@ -1,0 +1,500 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 6,
+    "set_no": 3,
+    "title": "2024年6月大学英语四级真题（第三套）",
+    "source_pdf": "cet4_2024_06_3.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2024-06-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "cloze",
+      "title": "选词填空",
+      "question_type": "选词填空",
+      "from_no": 26,
+      "to_no": 35
+    },
+    {
+      "code": "matching",
+      "title": "长篇阅读匹配",
+      "question_type": "长篇阅读匹配",
+      "from_no": 36,
+      "to_no": 45
+    }
+  ],
+  "materials": [
+    {
+      "key": "cloze_passage",
+      "kind": "cloze_passage",
+      "title": "Cloze Passage",
+      "content": "Over the coming decades, millions of jobs wi ll be threatened by robotics and artificial intelligence. Despite intensive academic ____26____ on these developments, there has been little study on how workers ____27____ to being replaced through technology. To find out, business researchers at TUM and Erasmus University Rotterdam conducted 11 studies and surveys with over 2,000 persons from several countries. The findings show: in principle, most people view it more ____28____ when workers are replaced by other people than by robots or intelligent software. This preference ____29____, however, when it refers to people’s own jobs. When that is the case, the majority of workers find it less upsetting to see their own jobs go to rob ots than to other employees. In the long term, however, the same people see machines as more threatening to their future role in the workforce. These effects can also be observed among people who have recently become unemployed. The researchers were able to identify the causes behind these ____30____ paradoxica results, too: People tend to ____31____ themselves less with machines than with other people. Consequently, being replaced by a robot or software ____32____ less of a threat to their feeling of self -worth. This reduced self-threat could even be observed when participants assumed that they were being replaced by other employees who relied on technological abilities such as artificial intelligence in their work. “Even when unemployment results from the ____33____ of new technologies, people still judge it in a social context, ” says Christoph Fuchs, one of the authors of the study. “It is important to understand these ____34____ effects when trying to manage the massive changes in the working world to minimize ____35____ in society.”"
+    },
+    {
+      "key": "word_bank",
+      "kind": "word_bank",
+      "title": "Word Bank",
+      "content": "A. compare\nB. contradicts\nC. conventional\nD. debate\nE. disruptions\nF. drastically\nG. favorably\nH. guarantee\nI. introduction\nJ. modifications\nK. poses\nL. psychological\nM. react\nN. reverses\nO. seemingly"
+    },
+    {
+      "key": "matching_passage",
+      "kind": "matching_passage",
+      "title": "Matching Passage",
+      "content": "No escape as “snow day” becomes “e-learning day”\n\nA) Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.\n\nB) The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.\n\nC) Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.\n\nD) Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.\n\nE) But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.\n\nF) Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.\n\nG) There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”\n\nH) There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.\n\nI) The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.\n\nJ) It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+    }
+  ],
+  "questions": [
+    {
+      "no": 26,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Despite intensive academic ____ on these developments, there has been little study on how workers ____ to being replaced through technology.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "D",
+      "page": 1
+    },
+    {
+      "no": 27,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Despite intensive academic ____ on these developments, there has been little study on how workers ____ to being replaced through technology.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "M",
+      "page": 1
+    },
+    {
+      "no": 28,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "The findings show: in principle, most people view it more ____ when workers are replaced by other people than by robots or intelligent software.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "G",
+      "page": 1
+    },
+    {
+      "no": 29,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "This preference ____, however, when it refers to people’s own jobs.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "N",
+      "page": 1
+    },
+    {
+      "no": 30,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "The researchers were able to identify the causes behind these ____ paradoxica results, too: People tend to ____ themselves less with machines than with other people.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "O",
+      "page": 1
+    },
+    {
+      "no": 31,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "The researchers were able to identify the causes behind these ____ paradoxica results, too: People tend to ____ themselves less with machines than with other people.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "A",
+      "page": 1
+    },
+    {
+      "no": 32,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Consequently, being replaced by a robot or software ____ less of a threat to their feeling of self -worth.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "K",
+      "page": 1
+    },
+    {
+      "no": 33,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "“Even when unemployment results from the ____ of new technologies, people still judge it in a social context, ” says Christoph Fuchs, one of the authors of the study.",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "I",
+      "page": 1
+    },
+    {
+      "no": 34,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "“It is important to understand these ____ effects when trying to manage the massive changes in the working world to minimize ____ in society.”",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "L",
+      "page": 1
+    },
+    {
+      "no": 35,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "“It is important to understand these ____ effects when trying to manage the massive changes in the working world to minimize ____ in society.”",
+      "options": {
+        "A": "compare",
+        "I": "introduction",
+        "B": "contradicts",
+        "J": "modifications",
+        "C": "conventional",
+        "K": "poses",
+        "D": "debate",
+        "L": "psychological",
+        "E": "disruptions",
+        "M": "react",
+        "F": "drastically",
+        "N": "reverses",
+        "G": "favorably",
+        "O": "seemingly",
+        "H": "guarantee"
+      },
+      "answer": "E",
+      "page": 1
+    },
+    {
+      "no": 36,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "There is opposition to the practice of giving children assignments to take home before extreme weather forces a school closure.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "G",
+      "page": 3
+    },
+    {
+      "no": 37,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "New policies adopted by many US schools require students to do online learning at home in case of a school closure.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "C",
+      "page": 3
+    },
+    {
+      "no": 38,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "According to some research, extreme hot weather negatively affects students’ performance.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "I",
+      "page": 3
+    },
+    {
+      "no": 39,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "There is a time-honoured tradition in the US for school kids to stay at home on “snow days”.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "A",
+      "page": 3
+    },
+    {
+      "no": 40,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Debates on social media show some parents are opposed to ending the “snow day” tradition.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "E",
+      "page": 3
+    },
+    {
+      "no": 41,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "In more northern regions of the US, school is less likely to be affected by snowy weather.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "B",
+      "page": 3
+    },
+    {
+      "no": 42,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Research indicates absences from school with permission do not cause as many problems as those without permission.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "J",
+      "page": 3
+    },
+    {
+      "no": 43,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "There is objection to e-learning days owing to fear that students with no access to the Internet at home will suffer.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "F",
+      "page": 3
+    },
+    {
+      "no": 44,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "In a pilot programme, students are given electronic devices to do assignments when schools are closed.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "D",
+      "page": 3
+    },
+    {
+      "no": 45,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "A long-standing debate is going on over the impact of school absences on students’ academic performance.",
+      "options": {
+        "A": "Certain institutions, such as schools are likely to close when bad weather, such as snow, flooding, or extreme heat or cold, causes travel difficulties, power outages (断供) or otherwise endangers public safety. When snowy weather arrives in the US, it means the chance of school children benefiting from the long-standing tradition of the “snow day”, when schools are forced to close and students get an unexpected day off.",
+        "B": "The criterion for a snow day is primarily the inability of school buses to operate safely on their routes and danger to children who walk to school. Often, the school remains officially open even though buses do not run and classes are canceled. Severe weather that causes cancellation or delay is more likely in regions that are less able to handle the situation. Snow days are less common in more northe rn areas of the United States that are used to heavy winter snowfall because municipalities are well equipped to clear roads and remove snow. In areas less accustomed to snow, even small snowfalls of an inch or two may render roads unsafe.",
+        "C": "Snow days are a familiar theme in American film and TV shows, with children getting the good news and then running outside for some seasonal snowman -building and snowball throwing, against a background of joyful pop music. But the tradition is now over for pupils in several US states such as South Carolina, Nevada, Georgia and Indiana. This academic year, many school boards have introduced policies which require st udents to work from home if the school is shut by snow or extreme weather. They are known as “e-learning days”, which certainly sounds less fun than a snow day.",
+        "D": "Teachers are also losing their snow days and instead will be expected to be on hand to take a virtual register and answer students’ questions online. A pilot programme in a school district in Anderson County, South Carolina, has supplied students with electronic tablets loaded with assignments to complete in the event of a school closure. If it is successful, it could be rolled out across the state.",
+        "E": "But some parents object to the new policy if the vigorous debate on the Facebook page of Anderson County school district is anything to go by. “When it snows, let the kids enjoy it.” said one commenter. Another said the decision would “ruin school even more”, and someone else called snow days “a fun part of childhood”. But supporters of the policy say it means children will miss fewer days of school. It will also bring to an end a less popular US high school tradition: the “make-up day” which requires students in many states to make up the time lost due to weather by working during school holidays.",
+        "F": "Students in North Carolina already have several make-up days scheduled because of school closures during Hurricane Florence, which struck in September . Tom Wilson, the superintendent (主管) of Anderson County school district said the change away from snow days makes practical and financial sense. He said technology has changed every profession, so it makes sense to use it to “eliminate” make-up days. Adam Baker of the Department of Education in Indiana said e -learning days were proving a “great success”. He said most Indiana schools already use digital devices during lessons , so it was an “easy decision” to extend this to days when schools are closed. He denies the decision is depriving children of the chance to enjoy the snow. “Students are still able to enjoy snow days and outside time,” he said. “Many have PE and science assignments that have them out enjoying the weather.” But local school superintendents in Ohio are resisting proposals to adopt e-learning days. They fear that students without inter net access at home will be disadvantaged by the policy, and superintendent Tom Roth is concerned that e-learning days will offer a lower quality of education.",
+        "G": "There are also so-called “blizzard bags”, with assignments that children take home ahead of an expected snow closure. But Mr. Roth says it is not sufficient as a replacement. “I think we still need the class time to give our kids the education that they deserve.” he said. “You can't get that with a blizzard bag or doing the work from home like that . It’s not going to be as effective.”",
+        "H": "There is a long-running debate on whether missing days of school affects attainment. In England. there has been a focus on tackling absenteeism (旷课) from school. The Department for Education (DFE) published research in 2016 arguing that missing any days at school could have a negative impact on results. Even a few days lost in a year could be enough to miss out on getting a good exam grade, the DFE’s research concluded. This differed from the findings of a study from Harvard University in the US, which concluded that missing a few occasional days because of the weather did not damage learning.",
+        "I": "The Harvard study examined seven years of school results data and could not find any impact f rom snow closures. What caused more disruption was when schools tried to stay open in bad weather even though many staff and pupils were absent. But weather can make a difference to school results, according to another piece of Harvard research published last summer. It's hot weather that has the negative impact. The results of 10 million school students were examined over 13 years and researchers found a “significant” link between years with extremely hot weather and lower results.",
+        "J": "It's obvious that students should go to school every day to get the most out of education. In cases of extreme weather, students don't always have that option. However, research shows that authorised absences from school such as during extreme weather are less problematic for students than absences that are not authorised. This is because unauthorised absences tend to reflect patterns and behaviours of student disengagement or the possible negative attitudes of parents towards education that students adopt and carry with them through schooling. The level of impact on students’ educational performance is all to do with the length of time that a student is absent from school and how regularly this occurs."
+      },
+      "answer": "H",
+      "page": 3
+    }
+  ]
+}
