@@ -8,6 +8,7 @@ import AnalyticsPage from './components/AnalyticsPage'
 import PlanPage from './components/PlanPage'
 import PlaceholderPage from './components/PlaceholderPage'
 import ListeningPage from './components/ListeningPage'
+import WritingPage from './components/WritingPage'
 import ChatContextBar from './components/ChatContextBar'
 import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
@@ -175,13 +176,7 @@ function App() {
   } else if (view === 'listening') {
     content = <ListeningPage />
   } else if (view === 'writing') {
-    content = (
-      <PlaceholderPage
-        title="写作与翻译"
-        description="写完即批改，给出语法、表达和评分建议。"
-        features={['作文与翻译输入区', 'AI 批改报告', '优秀表达与修改建议']}
-      />
-    )
+    content = <WritingPage />
   } else {
     content = (
       <div className="chat">

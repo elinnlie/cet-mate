@@ -15,6 +15,7 @@ from .study_plan import StudyPlan, StudyTask
 from .conversation import Conversation, Message
 from .agent import AgentTask, AgentExecutionLog
 from .knowledge import KnowledgeDocument, KnowledgeChunk
+from .writing_practice import WritingPractice
 
 __all__ = [
     "User",
@@ -43,4 +44,5 @@ __all__ = [
     "AgentExecutionLog",
     "KnowledgeDocument",
     "KnowledgeChunk",
+    "WritingPractice",
 ]
