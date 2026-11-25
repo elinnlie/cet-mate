@@ -40,9 +40,6 @@ function AuthPage({ onSuccess }: Props) {
     <div className="auth-page">
       <form className="auth-card" onSubmit={handleSubmit}>
         <h1>CET Mate</h1>
-        <p className="auth-subtitle">
-          {mode === 'login' ? '登录，继续你的学习' : '注册，开始你的学习'}
-        </p>
 
         {mode === 'register' && (
           <input

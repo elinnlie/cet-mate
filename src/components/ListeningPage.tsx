@@ -28,6 +28,7 @@ function formatTime(sec: number) {
 }
 
 function ListeningPage() {
+  const [view, setView] = useState<'shelf' | 'practice'>('shelf')
   const [sessions, setSessions] = useState<ListeningSession[]>([])
   const [sessionKey, setSessionKey] = useState('')
   const [questions, setQuestions] = useState<Question[]>([])
@@ -61,7 +62,6 @@ function ListeningPage() {
           }))
           .sort((a, b) => a.key.localeCompare(b.key))
         setSessions(ss)
-        if (ss.length) setSessionKey(ss[0].key)
       })
       .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
     fetchAudioStatus().then(setAudioOk).catch(() => setAudioOk({}))
@@ -73,7 +73,7 @@ function ListeningPage() {
   const marks = listeningMarks[audioKey]
 
   useEffect(() => {
-    if (!sessionKey) return
+    if (view !== 'practice' || !sessionKey) return
     const s = sessions.find((x) => x.key === sessionKey)
     if (!s) return
     fetchQuestions(undefined, '听力理解', s.paperId)
@@ -89,7 +89,7 @@ function ListeningPage() {
         }
       })
       .catch((err) => setError(err instanceof Error ? err.message : '加载听力题失败'))
-  }, [sessionKey])
+  }, [sessionKey, view])
 
   const groups: { intro: string; items: Question[] }[] = []
   questions.forEach((q) => {
@@ -138,23 +138,45 @@ function ListeningPage() {
     audio.play().catch(() => undefined)
   }
 
+  if (view === 'shelf') {
+    return (
+      <div className="page-body listening-page listening-shelf-main">
+        {error && <p className="error-text">{error}</p>}
+        <div className="quiz-shelf">
+          {sessions.map((s) => (
+            <button
+              key={s.key}
+              className="quiz-book"
+              onClick={() => {
+                setSessionKey(s.key)
+                setView('practice')
+                window.dispatchEvent(new Event('cetmate:close-sidebar'))
+              }}
+            >
+              <span className="quiz-book-year">
+                {s.year}
+                <span> 年 {s.month} 月</span>
+              </span>
+              <span className="quiz-book-set">听力（四级）</span>
+              <span className="quiz-book-meta">
+                开始练习
+                <span className="quiz-book-go">→</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="page-body listening-page">
-      <header className="page-head">
-        <h1>听力训练</h1>
-        <p>选择真题听力，边听边作答；答错可查看 AI 解析。</p>
-      </header>
 
       <div className="listening-toolbar">
-        <select
-          className="quiz-paper-select"
-          value={sessionKey}
-          onChange={(e) => setSessionKey(e.target.value)}
-        >
-          {sessions.map((s) => (
-            <option key={s.key} value={s.key}>{s.label}</option>
-          ))}
-        </select>
+        <button className="quiz-back" onClick={() => setView('shelf')}>
+          ← 返回
+        </button>
+        <strong className="listening-current">{session?.label}</strong>
         {session && audioOk !== null && !hasAudio && <span className="listening-hint">该考次暂无开源音频，可看题自测</span>}
       </div>
 

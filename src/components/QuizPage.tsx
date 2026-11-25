@@ -16,7 +16,7 @@ import {
   type WrongQuestion,
 } from '../api/question'
 
-const QUESTION_TYPES = ['仔细阅读', '长篇阅读匹配', '选词填空']
+export const QUESTION_TYPES = ['仔细阅读', '长篇阅读匹配', '选词填空']
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O']
 // 答案册 PDF 目前只有 2024.06 第一套入库，页码映射也只对它有效
 const ANSWER_PDF_OF: Record<string, string> = { 'cet4_2024_06_1.pdf': 'cet4_2024_06_1_ans.pdf' }
@@ -33,13 +33,30 @@ function answerPageOf(no: number): number {
   return 10
 }
 
-function QuizPage() {
-  const [tab, setTab] = useState<'practice' | 'wrong'>('practice')
-  const [view, setView] = useState<'shelf' | 'practice'>('shelf')
+interface Props {
+  tab: 'practice' | 'wrong'
+  onTab: (tab: 'practice' | 'wrong') => void
+  view: 'shelf' | 'practice'
+  onView: (view: 'shelf' | 'practice') => void
+  questionType: string
+  onQuestionType: (type: string) => void
+  showPdf: boolean
+  onShowPdf: (show: boolean) => void
+}
+
+function QuizPage({
+  tab,
+  onTab,
+  view,
+  onView,
+  questionType,
+  onQuestionType,
+  showPdf,
+  onShowPdf,
+}: Props) {
   const [paperList, setPaperList] = useState<Paper[]>([])
   const [paper, setPaper] = useState<Paper | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
-  const [questionType, setQuestionType] = useState('仔细阅读')
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [result, setResult] = useState<AnswerResult[] | null>(null)
   const [accuracy, setAccuracy] = useState<number | null>(null)
@@ -48,7 +65,6 @@ function QuizPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [wrongList, setWrongList] = useState<WrongQuestion[]>([])
-  const [showPdf, setShowPdf] = useState(false)
   const [pdfMode, setPdfMode] = useState<'exam' | 'answer'>('exam')
   const [activeMaterialId, setActiveMaterialId] = useState<number | null>(null)
   const [translations, setTranslations] = useState<Record<number, string>>({})
@@ -107,7 +123,7 @@ function QuizPage() {
       setError('请先从书架选择一套卷，再看原卷')
       return
     }
-    setShowPdf(true)
+    onShowPdf(true)
     setPdfMode('exam')
     const file = paper?.sourcePdf || ''
     const src = pdfUrl(file)
@@ -123,7 +139,7 @@ function QuizPage() {
       setError('该套卷暂无答案册 PDF，请以 AI 解析为准')
       return
     }
-    setShowPdf(true)
+    onShowPdf(true)
     setPdfMode('answer')
     const src = `${pdfUrl(file)}#page=${answerPageOf(questionNo)}`
     setTimeout(() => {
@@ -206,6 +222,16 @@ function QuizPage() {
   const translationText = activeGroup ? translations[activeGroup.material.id] : ''
   const isTranslating = activeGroup ? translating === activeGroup.material.id : false
 
+  const wordBankMaterial = (paper?.materials || []).find((m) => m.kind === 'word_bank')
+  const wordBank = (wordBankMaterial?.content || '')
+    .split('\n')
+    .map((line) => line.trim().match(/^([A-O])\.\s*(.+)$/))
+    .filter((m): m is RegExpMatchArray => Boolean(m))
+    .map((m) => ({ label: m[1], word: m[2] }))
+  const bankCount = wordBank.length || 15
+  const matchingMaterial = (paper?.materials || []).find((m) => m.kind === 'matching_passage')
+  const paraCount = (matchingMaterial?.content.match(/^[A-Z]\)/gm) || []).length || 15
+
   function renderChoices(q: Question) {
     const r = resultMap?.get(q.id)
     if (q.options.length) {
@@ -231,9 +257,10 @@ function QuizPage() {
         </div>
       )
     }
+    const count = q.questionType === '仔细阅读' ? 4 : q.questionType === '选词填空' ? bankCount : paraCount
     return (
       <div className="quiz-options">
-        {LETTERS.slice(0, q.questionType === '仔细阅读' ? 4 : 15).map((letter) => (
+        {LETTERS.slice(0, count).map((letter) => (
           <button
             key={letter}
             className={answers[q.id] === letter ? 'quiz-option selected' : 'quiz-option'}
@@ -295,39 +322,20 @@ function QuizPage() {
 
   return (
     <div className="study-app quiz-app">
-      <header className="page-head">
-        <h1>真题练习</h1>
-        <p>
-          {view === 'shelf'
-            ? `CET-4 · 共 ${paperList.length} 套 · 选一套进入做题`
-            : paper
-              ? `${paper.title} · 已结构化 ${paper.totalQuestions} 题`
-              : '按题型练习，答错可看 AI 解析'}
-        </p>
-      </header>
-
-      <div className="study-tabs">
-        <button className={tab === 'practice' ? 'active' : ''} onClick={() => setTab('practice')}>
-          做题
-        </button>
-        <button className={tab === 'wrong' ? 'active' : ''} onClick={() => setTab('wrong')}>
-          错题本
-        </button>
-      </div>
 
       {error && <p className="quiz-error">{error}</p>}
 
       {tab === 'practice' ? (
         view === 'shelf' ? (
           <div className="quiz-main quiz-shelf-main">
-            <p className="quiz-shelf-sub">选一套卷，进入做题</p>
             <div className="quiz-shelf">
               {paperList.map((p) => (
                 <button
                   key={p.id}
                   className="quiz-book"
                   onClick={() => {
-                    setView('practice')
+                    onView('practice')
+                    window.dispatchEvent(new Event('cetmate:close-sidebar'))
                     void loadPaper(p.id)
                   }}
                 >
@@ -346,26 +354,6 @@ function QuizPage() {
           </div>
         ) : (
         <div className="quiz-main">
-          <div className="quiz-toolbar">
-            <button className="quiz-back" onClick={() => setView('shelf')}>
-              ← 返回书架
-            </button>
-            <div className="quiz-type-tabs">
-              {QUESTION_TYPES.map((t) => (
-                <button
-                  key={t}
-                  className={questionType === t ? 'active' : ''}
-                  onClick={() => setQuestionType(t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <button className="quiz-explain-ghost" onClick={() => setShowPdf((v) => !v)}>
-              {showPdf ? '收起原卷' : '看原卷 PDF'}
-            </button>
-          </div>
-
           {showPdf && (
             <div className="quiz-pdf-panel inline">
               <div className="quiz-pdf-head">
@@ -459,12 +447,17 @@ function QuizPage() {
               </section>
 
               <div className="quiz-answer-col">
-                <div className="quiz-answer-head">
-                  <span>
-                    第 {activeGroup.items[0].questionNo}–{activeGroup.items[activeGroup.items.length - 1].questionNo} 题
-                  </span>
-                  <span className="hint">共 {activeGroup.items.length} 题</span>
-                </div>
+                {questionType === '选词填空' && wordBank.length > 0 && (
+                  <div className="quiz-word-bank">
+                    <div className="quiz-word-bank-list">
+                      {wordBank.map((item) => (
+                        <span key={item.label}>
+                          <b>{item.label}.</b> {item.word}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
                 {activeGroup.items.map(renderQuestion)}
                 <div className="quiz-submit-bar">
                   <button className="primary-btn quiz-submit" onClick={handleSubmit} disabled={busy}>
@@ -506,10 +499,12 @@ function QuizPage() {
             </section>
           )}
 
-          {!activeGroup && (
-            <button className="primary-btn quiz-submit" onClick={handleSubmit} disabled={busy}>
-              {busy ? '判分中…' : `提交答案（已选 ${answeredCount} 题）`}
-            </button>
+          {!activeGroup && questions.length > 0 && (
+            <div className="quiz-submit-bar">
+              <button className="primary-btn quiz-submit" onClick={handleSubmit} disabled={busy}>
+                {busy ? '判分中…' : `提交答案（已选 ${answeredCount} 题）`}
+              </button>
+            </div>
           )}
         </div>
         )

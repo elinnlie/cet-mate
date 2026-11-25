@@ -11,11 +11,7 @@ import {
   type PlanTask,
 } from '../api/plan'
 
-interface Props {
-  onGoAnalytics: () => void
-}
-
-function PlanPage({ onGoAnalytics }: Props) {
+function PlanPage() {
   const [goals, setGoals] = useState<Goal[]>([])
   const [plan, setPlan] = useState<Plan | null>(null)
   const [error, setError] = useState('')
@@ -91,13 +87,6 @@ function PlanPage({ onGoAnalytics }: Props) {
   return (
     <div className="study-app">
       <div className="page-body">
-        <header className="page-head">
-          <h1>学习计划</h1>
-          <p>考试目标与每日任务安排</p>
-          <button className="head-action" onClick={onGoAnalytics}>
-            ← 学习总览
-          </button>
-        </header>
         <h2>考试目标</h2>
         {error && <p className="form-error">{error}</p>}
 

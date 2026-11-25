@@ -26,13 +26,6 @@ function AnalyticsPage({ onGoPlan }: Props) {
   return (
     <div className="study-app">
       <div className="page-body">
-        <header className="page-head">
-          <h1>学习总览</h1>
-          <p>学习进度、今日任务与能力分析</p>
-          <button className="head-action" onClick={onGoPlan}>
-            学习计划 →
-          </button>
-        </header>
         {error && <p className="form-error">{error}</p>}
         {!data ? (
           <p>加载中…</p>

@@ -3,7 +3,7 @@ import MessageList from './components/MessageList'
 import ChatInput from './components/ChatInput'
 import AuthPage from './components/AuthPage'
 import StudyPage from './components/StudyPage'
-import QuizPage from './components/QuizPage'
+import QuizPage, { QUESTION_TYPES } from './components/QuizPage'
 import AnalyticsPage from './components/AnalyticsPage'
 import PlanPage from './components/PlanPage'
 import PlaceholderPage from './components/PlaceholderPage'
@@ -31,6 +31,12 @@ function App() {
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
   const [view, setView] = useState<View>('analytics')
+  const [studyTab, setStudyTab] = useState<'study' | 'article' | 'wrong' | 'settings'>('study')
+  const [quizTab, setQuizTab] = useState<'practice' | 'wrong'>('practice')
+  const [quizView, setQuizView] = useState<'shelf' | 'practice'>('shelf')
+  const [questionType, setQuestionType] = useState('仔细阅读')
+  const [showPdf, setShowPdf] = useState(false)
+  const [writingKind, setWritingKind] = useState('writing')
 
   useEffect(() => {
     async function checkLogin() {
@@ -81,7 +87,7 @@ function App() {
       setConversations((prev) => [...prev, created])
       setActiveId(created.id)
       setMessages([])
-      setView('chat')
+      goTo('chat')
     } catch (error) {
       console.log('创建会话失败', error)
     }
@@ -89,7 +95,7 @@ function App() {
 
   async function handleSelect(id: number) {
     setActiveId(id)
-    setView('chat')
+    goTo('chat')
     try {
       const data = await getMessages(id)
       setMessages(data)
@@ -146,6 +152,14 @@ function App() {
     setActiveId(null)
   }
 
+  function goTo(target: View) {
+    if (target !== 'quiz') {
+      setQuizView('shelf')
+      setShowPdf(false)
+    }
+    setView(target)
+  }
+
   if (checkingAuth) {
     return <div className="auth-page">正在加载…</div>
   }
@@ -164,19 +178,116 @@ function App() {
     )
   }
 
+  let topbarTools = null
   let content
   if (view === 'study') {
-    content = <StudyPage />
+    const tabs: ['study' | 'article' | 'wrong' | 'settings', string][] = [
+      ['study', '今日任务'],
+      ['article', 'AI 阅读'],
+      ['wrong', '易错词本'],
+      ['settings', '学习设置'],
+    ]
+    topbarTools = (
+      <nav className="topbar-tabs">
+        {tabs.map(([key, label]) => (
+          <button
+            key={key}
+            className={studyTab === key ? 'active' : ''}
+            onClick={() => setStudyTab(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+    )
+    content = <StudyPage tab={studyTab} onTab={setStudyTab} />
   } else if (view === 'quiz') {
-    content = <QuizPage />
+    topbarTools = (
+      <div className="topbar-combo">
+        <nav className="topbar-tabs">
+          <button
+            className={quizTab === 'practice' ? 'active' : ''}
+            onClick={() => setQuizTab('practice')}
+          >
+            做题
+          </button>
+          <button
+            className={quizTab === 'wrong' ? 'active' : ''}
+            onClick={() => setQuizTab('wrong')}
+          >
+            错题本
+          </button>
+        </nav>
+        {quizTab === 'practice' && quizView === 'practice' && (
+          <>
+            <span className="topbar-divider" />
+            <button className="topbar-text" onClick={() => setQuizView('shelf')}>
+              ← 返回
+            </button>
+            <nav className="topbar-tabs topbar-tabs-sub">
+              {QUESTION_TYPES.map((t) => (
+                <button
+                  key={t}
+                  className={questionType === t ? 'active' : ''}
+                  onClick={() => setQuestionType(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </nav>
+            <button className="topbar-text" onClick={() => setShowPdf((v) => !v)}>
+              {showPdf ? '收起原卷' : '看原卷 PDF'}
+            </button>
+          </>
+        )}
+      </div>
+    )
+    content = (
+      <QuizPage
+        tab={quizTab}
+        onTab={setQuizTab}
+        view={quizView}
+        onView={setQuizView}
+        questionType={questionType}
+        onQuestionType={setQuestionType}
+        showPdf={showPdf}
+        onShowPdf={setShowPdf}
+      />
+    )
   } else if (view === 'analytics') {
+    topbarTools = (
+      <button className="topbar-text" onClick={() => setView('plan')}>
+        学习计划 →
+      </button>
+    )
     content = <AnalyticsPage onGoPlan={() => setView('plan')} />
   } else if (view === 'plan') {
-    content = <PlanPage onGoAnalytics={() => setView('analytics')} />
+    topbarTools = (
+      <button className="topbar-text" onClick={() => setView('analytics')}>
+        ← 学习总览
+      </button>
+    )
+    content = <PlanPage />
   } else if (view === 'listening') {
     content = <ListeningPage />
   } else if (view === 'writing') {
-    content = <WritingPage />
+    topbarTools = (
+      <nav className="topbar-tabs">
+        <button
+          className={writingKind === 'writing' ? 'active' : ''}
+          onClick={() => setWritingKind('writing')}
+        >
+          写作
+        </button>
+        <button
+          className={writingKind === 'translation' ? 'active' : ''}
+          onClick={() => setWritingKind('translation')}
+        >
+          翻译
+        </button>
+      </nav>
+    )
+    content = <WritingPage kind={writingKind} onKind={setWritingKind} />
   } else {
     content = (
       <div className="chat">
@@ -191,7 +302,8 @@ function App() {
   return (
     <AppShell
       view={view}
-      onNavigate={setView}
+      topbarTools={topbarTools}
+      onNavigate={goTo}
       username={user.username}
       onLogout={handleLogout}
       conversations={conversations}

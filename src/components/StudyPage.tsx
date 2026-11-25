@@ -15,8 +15,12 @@ import {
 
 type Tab = 'study' | 'article' | 'wrong' | 'settings'
 
-function StudyPage() {
-  const [tab, setTab] = useState<Tab>('study')
+interface Props {
+  tab: Tab
+  onTab: (tab: Tab) => void
+}
+
+function StudyPage({ tab, onTab }: Props) {
   const [session, setSession] = useState<StudySession | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -43,29 +47,6 @@ function StudyPage() {
 
   return (
     <div className="study-app">
-      <header className="page-head">
-        <h1>单词学习</h1>
-        <p>卡片式记忆、释义例句与间隔复习</p>
-      </header>
-
-      <nav className="study-tabs">
-        {(
-          [
-            ['study', '今日任务'],
-            ['article', 'AI 阅读'],
-            ['wrong', '易错词本'],
-            ['settings', '学习设置'],
-          ] as [Tab, string][]
-        ).map(([key, label]) => (
-          <button
-            key={key}
-            className={tab === key ? 'active' : ''}
-            onClick={() => setTab(key)}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
 
       <main className="study-main">
         {error && <p className="auth-error">{error}</p>}

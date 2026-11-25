@@ -15,8 +15,12 @@ const SAMPLE_PROMPTS: Record<string, string> = {
   translation: '请将下面这段中文翻译成英文：中国有悠久的历史和丰富的文化，每年吸引大量游客前来参观。',
 }
 
-function WritingPage() {
-  const [kind, setKind] = useState('writing')
+interface Props {
+  kind: string
+  onKind: (kind: string) => void
+}
+
+function WritingPage({ kind, onKind }: Props) {
   const [prompt, setPrompt] = useState(SAMPLE_PROMPTS.writing)
   const [text, setText] = useState('')
   const [stage, setStage] = useState<'input' | 'result'>('input')
@@ -28,20 +32,23 @@ function WritingPage() {
   const [error, setError] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const kindRef = useRef(kind)
+
   useEffect(() => {
     listPractices()
       .then(setHistory)
       .catch(() => undefined)
   }, [])
 
-  function switchKind(next: string) {
-    setKind(next)
-    setPrompt(SAMPLE_PROMPTS[next])
+  useEffect(() => {
+    if (kindRef.current === kind) return
+    kindRef.current = kind
+    setPrompt(SAMPLE_PROMPTS[kind])
     setStage('input')
     setResult(null)
     setActiveHistory(null)
     setError('')
-  }
+  }, [kind])
 
   async function onPhoto(file: File | undefined) {
     if (!file) return
@@ -101,7 +108,7 @@ function WritingPage() {
     try {
       const item = await getPractice(id)
       setActiveHistory(item)
-      setKind(item.kind)
+      onKind(item.kind)
       setPrompt(item.prompt)
       setText(item.recognizedText)
       setResult(item.result)
@@ -125,25 +132,7 @@ function WritingPage() {
 
   return (
     <div className="page-body writing-page">
-      <header className="page-head">
-        <h1>写作与翻译</h1>
-        <p>拍照上传手写作答，识别成文字后批改；手写内容可先确认再提交。</p>
-      </header>
 
-      <div className="writing-tabs">
-        <button
-          className={kind === 'writing' ? 'active' : ''}
-          onClick={() => switchKind('writing')}
-        >
-          写作
-        </button>
-        <button
-          className={kind === 'translation' ? 'active' : ''}
-          onClick={() => switchKind('translation')}
-        >
-          翻译
-        </button>
-      </div>
 
       {error && <p className="error-text">{error}</p>}
       {busy && <p className="writing-busy">{busy}</p>}
