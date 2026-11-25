@@ -59,6 +59,7 @@ class PaperResponse(BaseModel):
     exam_type: str = Field(serialization_alias="examType")
     year: int
     month: int
+    set_no: int = Field(serialization_alias="setNo")
     title: str
     source_pdf: str | None = Field(serialization_alias="sourcePdf")
     answer_pdf: str | None = Field(serialization_alias="answerPdf")

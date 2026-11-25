@@ -34,6 +34,7 @@ export interface Paper {
   examType: string
   year: number
   month: number
+  setNo: number
   title: string
   sourcePdf: string | null
   answerPdf: string | null

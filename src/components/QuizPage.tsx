@@ -35,6 +35,7 @@ function answerPageOf(no: number): number {
 
 function QuizPage() {
   const [tab, setTab] = useState<'practice' | 'wrong'>('practice')
+  const [view, setView] = useState<'shelf' | 'practice'>('shelf')
   const [paperList, setPaperList] = useState<Paper[]>([])
   const [paper, setPaper] = useState<Paper | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
@@ -57,10 +58,7 @@ function QuizPage() {
 
   useEffect(() => {
     fetchPapers()
-      .then((list) => {
-        setPaperList(list)
-        if (list.length) void loadPaper(list[0].id)
-      })
+      .then(setPaperList)
       .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
   }, [])
 
@@ -105,6 +103,10 @@ function QuizPage() {
   }, [tab])
 
   function jumpTo(questionNo: number, pageNo: number | null) {
+    if (!paper?.sourcePdf) {
+      setError('请先从书架选择一套卷，再看原卷')
+      return
+    }
     setShowPdf(true)
     setPdfMode('exam')
     const file = paper?.sourcePdf || ''
@@ -295,7 +297,13 @@ function QuizPage() {
     <div className="study-app quiz-app">
       <header className="page-head">
         <h1>真题练习</h1>
-        <p>{paper ? `${paper.title} · 已结构化 ${paper.totalQuestions} 题` : '按题型练习，答错可看 AI 解析'}</p>
+        <p>
+          {view === 'shelf'
+            ? `CET-4 · 共 ${paperList.length} 套 · 选一套进入做题`
+            : paper
+              ? `${paper.title} · 已结构化 ${paper.totalQuestions} 题`
+              : '按题型练习，答错可看 AI 解析'}
+        </p>
       </header>
 
       <div className="study-tabs">
@@ -310,19 +318,38 @@ function QuizPage() {
       {error && <p className="quiz-error">{error}</p>}
 
       {tab === 'practice' ? (
+        view === 'shelf' ? (
+          <div className="quiz-main quiz-shelf-main">
+            <p className="quiz-shelf-sub">选一套卷，进入做题</p>
+            <div className="quiz-shelf">
+              {paperList.map((p) => (
+                <button
+                  key={p.id}
+                  className="quiz-book"
+                  onClick={() => {
+                    setView('practice')
+                    void loadPaper(p.id)
+                  }}
+                >
+                  <span className="quiz-book-year">
+                    {p.year}
+                    <span> 年 {p.month} 月</span>
+                  </span>
+                  <span className="quiz-book-set">第{'一二三'[p.setNo - 1] || p.setNo}套</span>
+                  <span className="quiz-book-meta">
+                    共 {p.totalQuestions} 题
+                    <span className="quiz-book-go">开始做题 →</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : (
         <div className="quiz-main">
           <div className="quiz-toolbar">
-            <select
-              className="quiz-paper-select"
-              value={paper?.id ?? ''}
-              onChange={(e) => void loadPaper(Number(e.target.value))}
-            >
-              {paperList.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.title}
-                </option>
-              ))}
-            </select>
+            <button className="quiz-back" onClick={() => setView('shelf')}>
+              ← 返回书架
+            </button>
             <div className="quiz-type-tabs">
               {QUESTION_TYPES.map((t) => (
                 <button
@@ -485,6 +512,7 @@ function QuizPage() {
             </button>
           )}
         </div>
+        )
       ) : (
         <div className="study-main">
           <div className="study-card">
