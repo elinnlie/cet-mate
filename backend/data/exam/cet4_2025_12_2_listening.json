@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 12,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2025-12-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "It has gone up sharply.",
+        "C": "It has risen because of bird flu.",
+        "B": "It has been fluctuating.",
+        "D": "It has been consumers' concern."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "They don't want to abandon their eggs.",
+        "C": "They don't know they are forbidden to bring eggs.",
+        "B": "They don't know they will be heavily fined.",
+        "D": "They don't declare their eggs during the inspection."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "It is no longer critical of younger customers.",
+        "C": "It is no longer as noisy and crowded as before.",
+        "B": "It has banned kids under 10 from dining there.",
+        "D": "It has implemented a decision to expand business."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "It is fully aware of frequent customers' feelings.",
+        "C": "It is entitled to adopt any rules it wants.",
+        "B": "It caters to the tastes of different customers.",
+        "D": "It should announce its decisions online."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "A missing pet.",
+        "C": "A huge animal skin.",
+        "B": "A grown-up snake.",
+        "D": "A snake specialist."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "In a government office.",
+        "C": "At a local zoo.",
+        "B": "In a deserted house.",
+        "D": "At a construction site."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Figuring out where it came from.",
+        "C": "Protecting its babies against harm.",
+        "B": "Curing it of any possible diseases.",
+        "D": "Determining how to catch it safely."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The man doesn't agree Hannah is poor.",
+        "C": "The man doesn't think she can be a millionaire.",
+        "B": "The man doesn't believe what she says.",
+        "D": "The man doesn't consider her to be trustworthy."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "She no longer has any money left.",
+        "C": "She can no longer hold on to her job.",
+        "B": "She has been betrayed by her family.",
+        "D": "She has been robbed of 5 million Euros."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Fortune.",
+        "C": "Harmony.",
+        "B": "Family.",
+        "D": "Happiness."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Divorce her.",
+        "C": "Buy her a more expensive model.",
+        "B": "Leave home.",
+        "D": "Let the best thing happen to them."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He is not outstanding in Science and Math.",
+        "C": "He is not yet mature enough to live on his own.",
+        "B": "He does not have a strong academic record.",
+        "D": "He does not like Westwood Elementary School."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It is too far away.",
+        "C": "It lacks outdoor sports facilities.",
+        "B": "It is newly opened.",
+        "D": "It has too few first-class teachers."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It has a beautiful campus.",
+        "C": "It has a wonderful arts program.",
+        "B": "It is within walking distance.",
+        "D": "It is helpful to Jake's breathing problems."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Asking Jake which school he himself prefers to enroll in.",
+        "B": "Thinking twice about what is best for Jake's education next year.",
+        "C": "Consulting her mother about which school Jake is to attend.",
+        "D": "Sending Jake to the school near the biome of the man's mother."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "It is time consuming.",
+        "C": "It relies too much on solid data.",
+        "B": "It is unfit for crucial issues.",
+        "D": "It dulls a leader's sense of urgency."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Depend on digital technology.",
+        "C": "Ignore others' thoughts and ideas.",
+        "B": "Make assumptions and guesses.",
+        "D": "Lay emphasis on thinking flexibly."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Maximizing the advantage of available resources.",
+        "C": "Discovering new potential markets.",
+        "B": "Minimizing the possibility of a wrong decision.",
+        "D": "Perfecting promotional strategies."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "She is one of the world's best-known pianists.",
+        "B": "She celebrated her 110th birthday this April.",
+        "C": "She moved to the U.S. at a young age.",
+        "D": "She is the world's oldest individual."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Being always active on social media.",
+        "C": "Playing the piano from a young age.",
+        "B": "Doing regular and vigorous exercise.",
+        "D": "Following a specific diet every day."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Eating as little as one can possibly manage.",
+        "B": "Having the ability to forget things selectively.",
+        "C": "Figuring out the positive properties of each food item.",
+        "D": "Knowing how to remember major events in one's life."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "The ability to learn.",
+        "C": "How teachers perceive them.",
+        "B": "The first day of school.",
+        "D": "Where they sit in the classroom."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "They often received close attention from the instructors.",
+        "B": "They obtained the highest grade average in their class.",
+        "C": "They actually wanted a clear vision of the blackboard.",
+        "D": "They scored higher than students sitting behind them."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "A higher grade average among all students of a class.",
+        "B": "A better connection between instructors and students.",
+        "C": "A stronger support for a student-centered teaching approach.",
+        "D": "A more favorable atmosphere for effective classroom learning."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "They may experience some unwanted stress.",
+        "B": "They may try hard to show their preparedness.",
+        "C": "They may receive extra attention from the instructor.",
+        "D": "They may feel helpless when called on by the instructor."
+      },
+      "answer": "D"
+    }
+  ]
+}

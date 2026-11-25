@@ -7,6 +7,7 @@ import QuizPage from './components/QuizPage'
 import AnalyticsPage from './components/AnalyticsPage'
 import PlanPage from './components/PlanPage'
 import PlaceholderPage from './components/PlaceholderPage'
+import ListeningPage from './components/ListeningPage'
 import ChatContextBar from './components/ChatContextBar'
 import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
@@ -172,13 +173,7 @@ function App() {
   } else if (view === 'plan') {
     content = <PlanPage onGoAnalytics={() => setView('analytics')} />
   } else if (view === 'listening') {
-    content = (
-      <PlaceholderPage
-        title="听力训练"
-        description="音频播放、题目与原文对照，能力到位后开放。"
-        features={['音频播放器与倍速控制', '边听边作答', '原文对照与错题回顾']}
-      />
-    )
+    content = <ListeningPage />
   } else if (view === 'writing') {
     content = (
       <PlaceholderPage

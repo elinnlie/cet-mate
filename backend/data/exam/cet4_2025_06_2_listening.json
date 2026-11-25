@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 6,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2025-06-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "They are young teenagers from Atlanta.",
+        "C": "They completed the race in less than 40 minutes.",
+        "B": "They won this year's 7 Mile Bridge Run.",
+        "D": "They are both students at Marathon High School."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "It drew competitors from more than 40 countries.",
+        "B": "It is watched live online by fans all over the world.",
+        "C": "It closed the city of Big Pine Key to traffic for three hours.",
+        "D": "It is one of the most popular running events in the southeastern U.S."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "He was once a full-time ambassador.",
+        "C": "He became an astronaut in 2015.",
+        "B": "He was soon to retire from the army.",
+        "D": "He used to be a helicopter pilot."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "It has been unbelievably exciting and rewarding.",
+        "B": "It has been extraordinarily tough and demanding.",
+        "C": "It has contributed a great deal to human flights to space.",
+        "D": "It has given him exceptional privilege as an ambassador."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "They are known for their loyalty to their owners.",
+        "C": "They are regular visitors to the store.",
+        "B": "They are brought in by the store's customers.",
+        "D": "They are pets kept by the store staff."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "It might be a nuisance to the loyal shoppers.",
+        "C": "It might be 12 months old.",
+        "B": "It might have been abandoned by its owner.",
+        "D": "It might have got lost."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Feed the cats.",
+        "C": "Sit in the shop aisles.",
+        "B": "Remove any store signs.",
+        "D": "Bring in pets with them."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Sharing her room with friends.",
+        "C": "Living off campus.",
+        "B": "Cutting down her living expenses.",
+        "D": "Moving to the city center."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The facilities available.",
+        "C": "Changes in living conditions.",
+        "B": "Various costs involved.",
+        "D": "The distance to her home."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Went through much trouble.",
+        "C": "Studied on the bus.",
+        "B": "Commuted to save money.",
+        "D": "Lived on campus."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Discuss the matter with the woman's mother.",
+        "C": "Try his best to persuade his wife.",
+        "B": "Make a decision within a few days.",
+        "D": "Weigh the benefits against the disadvantages."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Interviewing the man.",
+        "C": "Choosing a present for her nephew.",
+        "B": "Looking for Lawrence.",
+        "D": "Helping the man with his shopping."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Quite educational.",
+        "C": "Driven by batteries.",
+        "B": "Incredibly popular",
+        "D": "Obviously childish."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "One he loves for helping exercise his mind.",
+        "C": "One he finds interesting and challenging.",
+        "B": "One he can play together with his sister",
+        "D": "One he can play either alone or in a group."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It has been enjoyed by kids for decades.",
+        "C": "It has been played both indoors and outdoors.",
+        "B": "It always reminds people of times of war",
+        "D": "It distinguishes itself as one of the oldest games."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "A display of a variety of products increases consumers' interest.",
+        "B": "Too many choices decrease one's desire to buy.",
+        "C": "Fewer choices lead to lower customer satisfaction.",
+        "D": "Customers given more choices are more likely to get confused."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "What kind of display results in more sales.",
+        "B": "What kind of display creates more interest.",
+        "C": "What kind of display attracts a greater crowd of customers.",
+        "D": "What kind of display leads to greater customer satisfaction."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "There are situations where customers buy nothing.",
+        "B": "There are tricks to increase customer satisfaction.",
+        "C": "There are ways to predict customer preferences:",
+        "D": "There are rules that motivate customers to buy"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Stressful.",
+        "C": "Worthwhile.",
+        "B": "Burdensome.",
+        "D": "Energy-boosting."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "By linking it with employees' salary.",
+        "C": "By improving work schedules.",
+        "B": "By taking it as the New Year resolution.",
+        "D": "By making it part of the job."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "It was very important to their well-being.",
+        "C": "It was an outlet for their personal fulfillment.",
+        "B": "It had taken little of their spare time.",
+        "D": "It helped improve their working environment."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It amounts to 2,000 tons daily.",
+        "C": "It is estimated at 11% of the UK's total food supply.",
+        "B": "It mostly comes from supermarkets.",
+        "D": "It has a lot to do with independent luxury food suppliers."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It rents bicycles to deliver food.",
+        "C": "It delivers luxury hand-made food.",
+        "B": "It sells sought-after coffee beans.",
+        "D": "It recycles waste food from the city."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It pays special attention to the size and shape of its products.",
+        "B": "It tries to escape the constraints of the current food system.",
+        "C": "It cooperates closely with local producers.",
+        "D": "It aims to provide high-quality products."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "To ensure a regular supply.",
+        "C": "To make up for the waste products.",
+        "B": "To maintain a unique menu.",
+        "D": "To meet customers' urgent demand."
+      },
+      "answer": "A"
+    }
+  ]
+}

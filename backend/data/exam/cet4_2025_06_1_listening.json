@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 6,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2025-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "By slapping some butter on it.",
+        "C": "By growing it in South Dakota.",
+        "B": "By enhancing its nourishment.",
+        "D": "By cooking it in vegetable oil."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "To introduce their corn to tourists.",
+        "C": "To share experience with other corn growers.",
+        "B": "To attend an honorary ceremony.",
+        "D": "To exhibit their corn at the state's Corn Palace."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "Stole mail several times.",
+        "C": "Attacked postmen on multiple occasions.",
+        "B": "Forged postal keys illegally.",
+        "D": "Broke a number of postal collection boxes."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "A sentence for life.",
+        "C": "Twenty-three years' hard labor.",
+        "B": "Loss of all their possessions.",
+        "D": "Up to fifteen years in prison."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "It escapes regulation and misleads consumers.",
+        "B": "It ignores economically feasible recycling options.",
+        "C": "It creates waste and severely impacts the environment.",
+        "D": "It produces clothes affordable only to a tiny minority."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "To cut consumers' expenses in buying quality clothes.",
+        "B": "To enable the whole fast-fashion industry to be sustainable.",
+        "C": "To incentivize manufacturers to be more consumer-friendly.",
+        "D": "To urge manufacturers and consumers to reduce waste."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Recognizing the impact on consumers.",
+        "C": "Abandoning the current business model.",
+        "B": "Identifying the source of the problem.",
+        "D": "Establishing powerful regulatory bodies."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The city's rush-hour traffic is intolerable.",
+        "C": "The local government is inefficient.",
+        "B": "She cannot avoid rush-hour traffic.",
+        "D": "The city is too big to move around easily."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Upgrading subway carriages.",
+        "C": "Air conditioning the city's subway.",
+        "B": "Increasing the number of bus routes.",
+        "D": "Learning from other big cities."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He suffers from rush-hour crowding too.",
+        "C": "He takes a half-hour bus ride to work.",
+        "B": "He is fortunate to live very near to work.",
+        "D": "He is going to move closer to his office."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Recommend to her a good house near his office.",
+        "B": "Send her his housing agent's telephone number.",
+        "C": "Tell her exactly what kind of property to look for.",
+        "D": "Make sure the agent finds something good for her."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He was remembered for the scar on his cheek.",
+        "C": "He used to wear a sad face in school.",
+        "B": "He received a heart operation a few days ago.",
+        "D": "He had some plastic surgery done."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The man's deep sympathy for Johnny.",
+        "C": "The man's covering up of what happened.",
+        "B": "The man's use of the expression ‘fixed'.",
+        "D": "The man's good memory of his childhood."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It gave him a noticeable smartness.",
+        "C": "It seemed to give him a certain uniqueness.",
+        "B": "It made him appear even more manly.",
+        "D": "It seemed to make up for his physical defects."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Liberal.",
+        "C": "Indifferent.",
+        "B": "Hostile.",
+        "D": "Critical."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Through deliberation.",
+        "C": "Through invention.",
+        "B": "Through evolution.",
+        "D": "Through collaboration."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "With people imitating sounds around them.",
+        "C": "With people showing each other things nearby.",
+        "B": "With people interacting with animals close by.",
+        "D": "With people trying to string sounds together."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Making sounds can free one's hands for doing other things.",
+        "B": "Making sounds proves markedly easier than sign languages.",
+        "C": "Making sounds enables one to express their ideas more explicitly.",
+        "D": "Making sounds helps one communicate with people they can't see."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Well disciplined.",
+        "C": "Somewhat selfish.",
+        "B": "Quite confident.",
+        "D": "Highly intelligent."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "When they wanted to have a competitive team member.",
+        "B": "When they were looking for a cooperative workmate.",
+        "C": "When they found collaboration essential to them.",
+        "D": "When they were seeking someone to help them."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Avoid frightening competitors.",
+        "C": "Adopt persuasive strategies.",
+        "B": "Make clear their social goal.",
+        "D": "Consider the consequences."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Much evidence of humans capturing animals.",
+        "C": "Fewer images of buildings than animals.",
+        "B": "More images of animals than humans.",
+        "D": "Little proof of human fascination with animals."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "They were open to the public.",
+        "C": "They were kept by royalty.",
+        "B": "They were primarily native.",
+        "D": "They were hardly injured."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "To enable the public to watch animals close by.",
+        "C": "To protect the endangered animals.",
+        "B": "To introduce to Egyptians animals from Punt.",
+        "D": "To show off her riches and power."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It was part of the royal estate.",
+        "C": "It was the kingdom's best-equipped zoo.",
+        "B": "It was a shelter for wild animals.",
+        "D": "It was the first public exhibit of animals."
+      },
+      "answer": "A"
+    }
+  ]
+}

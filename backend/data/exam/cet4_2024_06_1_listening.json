@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 6,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2024-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "Due to a fire alarm in their apartments.",
+        "C": "Due to the water used to extinguish the flames.",
+        "B": "Because of the smoke and heat damage",
+        "D": "Because of the collapse of the three-story building."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "Investigating the cause of the incident.",
+        "C": "Rescuing he businessmen trapped in the building.",
+        "B": "Helping search for the suspect of the crime.",
+        "D": "Checking town records for the property developer."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "It plays a less important role in one's health than nutrient intake.",
+        "B": "It impacts people's health to a lesser degree than sun exposure.",
+        "C": "It is associated with people's mental health conditions.",
+        "D": "It is linked with older adult's symptoms of depression."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "It was indefinite.",
+        "C": "It was straightforward.",
+        "B": "It was systematic.",
+        "D": "It was insignificant."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "It has helped solve several murder cases.",
+        "C": "It has surpassed its mother in performance.",
+        "B": "It has become a star police dog in Beijing.",
+        "D": "it has done better than naturally born dogs."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "To speed up investigation into criminal cases.",
+        "C": "To cut down training expenses.",
+        "B": "To test the feasibility of cloning technology.",
+        "D": "To reduce their training time."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Cloning is too complicated a process.",
+        "C": "Cloning is ethically controversial.",
+        "B": "The technology is yet to be accepted.",
+        "D": "The technology is too expensive."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He read it somewhere online.",
+        "C": "He read an article reviewing it.",
+        "B": "He heard about it from a coworker.",
+        "D": "He watched a TV series based on it."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "His publications.",
+        "C": "His address.",
+        "B": "His first book.",
+        "D": "His name."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Collect a lot more data.",
+        "C": "Clarify many new concepts.",
+        "B": "Relax a bit less often.",
+        "D": "Read more reference books."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Find out the show's most interesting episodes.",
+        "C": "Get an e-Copy of the book to read.",
+        "B": "Watch the series together with the woman.",
+        "D": "Check to see when the show starts."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "To check the prices of his farm produce.",
+        "C": "To inquire about the vegetarian food festival.",
+        "B": "To ask the way to the Newcastle City Hall.",
+        "D": "To seek the man's help with her work on the farm."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Bakers.",
+        "C": "Vegetarians.",
+        "B": "Vendors.",
+        "D": "Organisers."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The issuing of certificates to vendors.",
+        "C": "The festival they are organising.",
+        "B": "The completion of the baking task.",
+        "D": "The deadline for application."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The closing date of submission.",
+        "C": "The details of the ceremony.",
+        "B": "The website of his company.",
+        "D": "The organiser's address."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Most scenic sites have been closed.",
+        "C": "Health experts advise going outdoors.",
+        "B": "Access to official campsites is limited.",
+        "D": "People have more time during the summer."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "It is strongly opposed by nearby residents.",
+        "C": "It has caused environmental concerns.",
+        "B": "It leads to much waste of public money.",
+        "D": "It has created conflicts among campers."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Look for open land in Scotland.",
+        "C": "Avoid getting close to wilderness.",
+        "B": "Leave no trace of their camping.",
+        "D": "Ask for permission from authorities."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "They outcompete mythical creatures.",
+        "C": "They truly exist in the Amazon region.",
+        "B": "They usually mind their own business.",
+        "D": "They resemble alarmingly large snakes."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Scar tissue from dolphins' fighting.",
+        "C": "Unhealed wounds from snake bites.",
+        "B": "Skin infection from water pollution.",
+        "D": "Swimming along in seasonal floods."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "It has been shrinking at an astonishing pace.",
+        "B": "It has been placed under international protection.",
+        "C": "It has been appealing to both freshwater and sea dolphins.",
+        "D": "It has been abandoned as a battleground for male dolphins."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "About 58% of young adults call parental support the new normal.",
+        "B": "Most adult children enjoy increasing sources of financial support.",
+        "C": "A full 70% of the young adults cannot afford to buy a car by themselves.",
+        "D": "Most early adults cannot sustain their lifestyles without parental support."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It renders them dependent.",
+        "C": "It makes them mentally immature.",
+        "B": "It causes them to lose dignity.",
+        "D": "It hinders them from getting ahead."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "It challenges one's willpower.",
+        "C": "It calls for due assistance.",
+        "B": "It results from education.",
+        "D": "It defines adulthood."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Current lifestyles.",
+        "C": "College loans.",
+        "B": "Poor budgeting.",
+        "D": "Emergency expenses."
+      },
+      "answer": "C"
+    }
+  ]
+}

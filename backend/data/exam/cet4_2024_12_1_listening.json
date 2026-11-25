@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 12,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2024-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "She is making a special effort to be recognized.",
+        "B": "She has been living in Fayetteville for 25 years.",
+        "C": "She has been driving a school bus ever since 2009.",
+        "D": "She is the longest-serving bus driver in Fayetteville."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "The importance of their service to the city.",
+        "C": "The new proclamation issued early this week.",
+        "B": "The number of riders they serve in the city.",
+        "D": "The significance of the event to take place March 18."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "Budgeted $56.7 million for the coming school year.",
+        "C": "Proposed a spending increase by 5.99 percent.",
+        "B": "Requested to raise teachers' salaries by 3 percent.",
+        "D": "Kept raising funds for at least 8 budget cycles."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "Decrease in salaries for school administrators.",
+        "C": "Firing of less qualified faculty members.",
+        "B": "Reduction in federal and state funding.",
+        "D": "Closing down of some less competitive schools."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "They often take place in the Scottish Highlands.",
+        "C": "Their damage can be as serious as that of bombs.",
+        "B": "They usually happen in the middle of the night.",
+        "D": "Their loud claps can be confused with explosions."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "They sent out a message to calm them down.",
+        "C": "They told them the military exercise was over.",
+        "B": "They promised to stop the construction work.",
+        "D": "They set off to inspect the site of the plane crash."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Keep warm.",
+        "C": "Avoid driving.",
+        "B": "Take caution.",
+        "D": "Use rail service."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Why the man is so anxious to buy a new phone.",
+        "C": "How the man got into the habit of being wasteful.",
+        "B": "How the man could possibly afford a new phone.",
+        "D": "Why the man is so fond of using his credit card."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It is not in fashion any more.",
+        "C": "It is not as fancy as his colleagues'.",
+        "B": "It goes out of order frequently.",
+        "D": "It lacks functions office work requires."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It enables him to buy a new phone at a more favorable price.",
+        "B": "It is a special offer to recent college graduates working in offices.",
+        "C": "It is available to office workers who have a good enough credit score.",
+        "D": "It allows him to borrow money without paying interest for six months."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "She borrowed money to pay her debt.",
+        "B": "She developed a habit of overspending.",
+        "C": "She enjoys buying a lot of fancy things.",
+        "D": "She regrets ignoring the woman's advice."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Blog writing and natural resources saving.",
+        "B": "Joint efforts to improve the local community.",
+        "C": "Audience participation in The Morning Show.",
+        "D": "Home ownership and environmental protection."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Not a realistic size for families.",
+        "C": "Only fit for families of four or less.",
+        "B": "Not welcomed by most Americans.",
+        "D": "Only suitable for renting to the poor."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It should be changed.",
+        "C": "It will come true sooner or later.",
+        "B": "It isn't easy to realize.",
+        "D": "It doesn't appeal to average families."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "They help to lower housing prices.",
+        "C": "They are a good choice for many people.",
+        "B": "They help to save up for larger houses.",
+        "D": "They are vital to reducing waste worldwide."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Play outdoors and enjoy themselves.",
+        "C": "Take care of their well-being.",
+        "B": "Beat challenges and take risks.",
+        "D": "Grow up strong and healthy."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Enable them to develop their motor skills.",
+        "C": "Reduce their stress and depression.",
+        "B": "Help them to conceal their frustration.",
+        "D": "Prevent them from feeling lonely."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "It begins early.",
+        "C": "It calls for lifelong efforts.",
+        "B": "It proves demanding.",
+        "D": "It lies in nature experiences."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "When companies share their information online.",
+        "C": "When companies embrace greater diversity",
+        "B": "When their job search criteria are met fully.",
+        "D": "When they find job postings visually attractive."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Emails in the normal format.",
+        "C": "All companies in the same sector",
+        "B": "Major companies in one location.",
+        "D": "Various aspects of a company's workforce."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Job security",
+        "C": "Minimum base salary.",
+        "B": "Potential pay raises.",
+        "D": "Information about diversity."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Positive.",
+        "C": "Important.",
+        "B": "Original.",
+        "D": "Surprising."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Dogs match their behavior with kids as much as with adults.",
+        "B": "Kids and adults alike find in dogs a source of attachment.",
+        "C": "Kids' attitude to dogs is influenced by adults.",
+        "D": "Dogs can help kids in many ways."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Dogs pay much attention to the kids they live with.",
+        "B": "Dogs view both adults and kids as social companions.",
+        "C": "Kids differ from adults in their behavior towards dogs.",
+        "D": "Kids need to be aware of the risks in playing with dogs."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Understanding dogs.",
+        "C": "Taking care of dogs.",
+        "B": "Training dogs.",
+        "D": "Associating with dogs."
+      },
+      "answer": "B"
+    }
+  ]
+}
