@@ -1,7 +1,9 @@
+import json
+
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ..ai import ask_ai
+from ..ai import ask_ai, ask_ai_stream
 from ..models.conversation import Conversation, Message
 from ..repositories.conversation import (
     create,
@@ -70,3 +72,38 @@ def create_message(db: Session, conversation_id: int, user_id: int, content: str
         "userMessage": _message_out(user_message),
         "assistantMessage": _message_out(assistant_message),
     }
+
+
+def _sse(obj: dict) -> str:
+    return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
+
+
+def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str):
+    conversation = get_by_id(db, conversation_id, user_id)
+    if conversation is None:
+        raise HTTPException(status_code=404, detail="会话不存在")
+    if "赌博" in content:
+        raise HTTPException(status_code=400, detail="消息包含不允许的内容")
+
+    user_message = add_message(db, conversation_id, "user", content)
+    db.commit()
+    db.refresh(user_message)
+
+    def event_stream():
+        yield _sse({"userMessage": _message_out(user_message)})
+        full = ""
+        try:
+            for delta in ask_ai_stream(content):
+                full += delta
+                yield _sse({"delta": delta})
+        except Exception:
+            if not full:
+                full = "AI 服务暂时不可用，请稍后再试。"
+                yield _sse({"delta": full})
+        assistant_message = add_message(db, conversation_id, "assistant", full)
+        touch_conversation(db, conversation, content[:20])
+        db.commit()
+        db.refresh(assistant_message)
+        yield _sse({"done": True, "assistantMessage": _message_out(assistant_message)})
+
+    return event_stream

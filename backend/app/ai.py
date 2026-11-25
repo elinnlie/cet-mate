@@ -18,3 +18,18 @@ def ask_ai(question: str) -> str:
         ],
     )
     return response.choices[0].message.content
+
+
+def ask_ai_stream(question: str):
+    stream = client.chat.completions.create(
+        model="deepseek-flash",
+        messages=[
+            {"role": "user", "content": question},
+        ],
+        stream=True,
+    )
+    for chunk in stream:
+        if chunk.choices:
+            delta = chunk.choices[0].delta.content
+            if delta:
+                yield delta

@@ -16,7 +16,7 @@ import type { User } from './api/auth'
 import { getToken, clearToken, getCurrentUser } from './api/auth'
 import {
   getMessages,
-  sendMessage,
+  sendMessageStream,
   createConversation,
   getConversations,
 } from './api/chat'
@@ -106,26 +106,43 @@ function App() {
 
   async function handleSend(content: string) {
     if (!activeId) return
-    const newMessage: Message = {
+    const userMsg: Message = {
       id: tempMessageId--,
       content: content,
       role: 'user',
       status: 'pending',
       createdAt: Date.now(),
     }
-    setMessages((prev) => [...prev, newMessage])
+    const assistantMsg: Message = {
+      id: tempMessageId--,
+      content: '',
+      role: 'assistant',
+      status: 'streaming',
+      createdAt: Date.now(),
+    }
+    setMessages((prev) => [...prev, userMsg, assistantMsg])
 
     try {
-      const result = await sendMessage(content, activeId)
-
-      setMessages((prev) => {
-        const updatedMessages = prev.map((item) =>
-          item.id === newMessage.id ? result.userMessage : item,
+      const result = await sendMessageStream(content, activeId, (delta) => {
+        setMessages((prev) =>
+          prev.map((item) =>
+            item.id === assistantMsg.id
+              ? { ...item, content: item.content + delta }
+              : item,
+          ),
         )
-        return [...updatedMessages, result.assistantMessage]
       })
+
+      setMessages((prev) =>
+        prev.map((item) => {
+          if (item.id === userMsg.id) return result.userMessage
+          if (item.id === assistantMsg.id) return result.assistantMessage
+          return item
+        }),
+      )
     } catch (error) {
-      updateMessageStatus(newMessage.id, 'error')
+      updateMessageStatus(userMsg.id, 'error')
+      setMessages((prev) => prev.filter((item) => item.id !== assistantMsg.id))
       console.log('发送消息失败', error)
     }
   }

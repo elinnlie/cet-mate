@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -14,6 +15,7 @@ from ..services.conversation import (
     list_conversations,
     list_messages,
     create_message,
+    create_message_stream,
 )
 
 router = APIRouter()
@@ -58,3 +60,14 @@ def create_message_route(
     current_user: User = Depends(get_current_user),
 ):
     return create_message(db, conversation_id, current_user.id, payload.content)
+
+
+@router.post("/api/conversations/{conversation_id}/messages/stream")
+def create_message_stream_route(
+    conversation_id: int,
+    payload: MessageCreate,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    event_stream = create_message_stream(db, conversation_id, current_user.id, payload.content)
+    return StreamingResponse(event_stream(), media_type="text/event-stream")

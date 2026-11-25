@@ -33,6 +33,59 @@ export async function sendMessage(
   return data as ChatResponse
 }
 
+export async function sendMessageStream(
+  content: string,
+  conversationId: number,
+  onDelta: (delta: string) => void,
+): Promise<ChatResponse> {
+  const response = await fetch(
+    `/api/conversations/${conversationId}/messages/stream`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...authHeaders(),
+      },
+      body: JSON.stringify({ content }),
+    },
+  )
+  if (!response.ok || !response.body) {
+    throw new Error('发送消息失败')
+  }
+
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let userMessage: Message | null = null
+  let assistantMessage: Message | null = null
+
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const parts = buffer.split('\n\n')
+    buffer = parts.pop() ?? ''
+    for (const part of parts) {
+      const line = part.trim()
+      if (!line.startsWith('data:')) continue
+      const event = JSON.parse(line.slice(5)) as {
+        delta?: string
+        done?: boolean
+        userMessage?: Message
+        assistantMessage?: Message
+      }
+      if (event.userMessage) userMessage = event.userMessage
+      if (event.delta) onDelta(event.delta)
+      if (event.assistantMessage) assistantMessage = event.assistantMessage
+    }
+  }
+
+  if (!userMessage || !assistantMessage) {
+    throw new Error('发送消息失败')
+  }
+  return { userMessage, assistantMessage }
+}
+
 export async function getMessages(conversationId: number): Promise<Message[]> {
   const response = await fetch(
     `/api/conversations/${conversationId}/messages`,
