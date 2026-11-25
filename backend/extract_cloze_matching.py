@@ -80,7 +80,8 @@ def parse_bank(text: str) -> dict[str, str]:
             label, word = m.group(1), clean(m.group(2))
             if word:
                 bank[label] = word
-    return bank
+    # PDF 文本层是两栏并排(A)…I) 同一行)，按行读会插成 A,I,B,J…；按标签重排
+    return {k: bank[k] for k in sorted(bank)}
 
 
 def cloze_stems(passage: str) -> dict[int, str]:
@@ -240,7 +241,8 @@ def main() -> None:
                         "section": "cloze",
                         "material": "cloze_passage",
                         "stem": data["stems"][no],
-                        "options": data["bank"],
+                        # 词库已在 word_bank material，题目只留字母作答
+                        "options": {},
                         "answer": answers[no],
                         "page": data["pages"][no],
                     }
@@ -252,7 +254,8 @@ def main() -> None:
                         "section": "matching",
                         "material": "matching_passage",
                         "stem": data["statements"][no],
-                        "options": data["paragraphs"],
+                        # 段落全文已在 matching_passage material，题目不再重复挂
+                        "options": {},
                         "answer": answers[no],
                         "page": data["pages"][no],
                     }
