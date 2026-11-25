@@ -1,6 +1,17 @@
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class OptionResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, from_attributes=True)
+
+    label: str = Field(serialization_alias="label")
+    content: str = Field(serialization_alias="content")
+
+    @classmethod
+    def build(cls, option):
+        return cls(label=option.option_label, content=option.option_content)
+
+
 class QuestionResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True, from_attributes=True)
 
@@ -11,6 +22,9 @@ class QuestionResponse(BaseModel):
     question_type: str | None = Field(serialization_alias="questionType")
     pdf_file: str | None = Field(serialization_alias="pdfFile")
     page_no: int | None = Field(serialization_alias="pageNo")
+    content: str | None = None
+    material_id: int | None = Field(default=None, serialization_alias="materialId")
+    options: list[OptionResponse] = Field(default_factory=list)
 
 
 class QuestionListResponse(BaseModel):
@@ -18,6 +32,46 @@ class QuestionListResponse(BaseModel):
 
     questions: list[QuestionResponse]
     total: int
+
+
+class MaterialResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, from_attributes=True)
+
+    id: int
+    kind: str
+    title: str
+    content: str
+    translation: str | None = None
+
+
+class TranslationResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    material_id: int = Field(serialization_alias="materialId")
+    translation: str
+    source: str
+
+
+class PaperResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, from_attributes=True)
+
+    id: int
+    exam_type: str = Field(serialization_alias="examType")
+    year: int
+    month: int
+    title: str
+    source_pdf: str | None = Field(serialization_alias="sourcePdf")
+    answer_pdf: str | None = Field(serialization_alias="answerPdf")
+    total_questions: int = Field(serialization_alias="totalQuestions")
+    materials: list[MaterialResponse] = Field(default_factory=list)
+
+
+class ExplanationResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    question_id: int = Field(serialization_alias="questionId")
+    explanation: str
+    source: str
 
 
 class SubmitAnswerItem(BaseModel):
@@ -59,6 +113,7 @@ class WrongQuestionResponse(BaseModel):
     question_id: int = Field(serialization_alias="questionId")
     question_no: int = Field(serialization_alias="questionNo")
     question_type: str | None = Field(serialization_alias="questionType")
+    content: str | None = None
     pdf_file: str | None = Field(serialization_alias="pdfFile")
     page_no: int | None = Field(serialization_alias="pageNo")
     wrong_count: int = Field(serialization_alias="wrongCount")

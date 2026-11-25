@@ -1,15 +1,60 @@
 from sqlalchemy.orm import Session
 
-from ..models.question import Question, StudyRecord, WrongQuestion
+from ..models.question import ExamPaper, Material, Question, QuestionOption, StudyRecord, WrongQuestion
 
 
-def list_questions(db: Session, exam_type: str | None, question_type: str | None) -> list[Question]:
+def list_questions(
+    db: Session, exam_type: str | None, question_type: str | None, paper_id: int | None = None
+) -> list[Question]:
     q = db.query(Question)
     if exam_type:
         q = q.filter(Question.exam_type == exam_type)
     if question_type:
         q = q.filter(Question.question_type == question_type)
+    if paper_id:
+        q = q.filter(Question.paper_id == paper_id)
     return q.order_by(Question.question_no).all()
+
+
+def list_papers(db: Session) -> list[ExamPaper]:
+    return (
+        db.query(ExamPaper)
+        .order_by(ExamPaper.year.desc(), ExamPaper.month.desc(), ExamPaper.set_no.asc())
+        .all()
+    )
+
+
+def get_paper(db: Session, paper_id: int) -> ExamPaper | None:
+    return db.query(ExamPaper).filter(ExamPaper.id == paper_id).first()
+
+
+def list_materials(db: Session, paper_id: int) -> list[Material]:
+    return db.query(Material).filter(Material.paper_id == paper_id).order_by(Material.id).all()
+
+
+def options_by_question(db: Session, question_ids: list[int]) -> dict[int, list[QuestionOption]]:
+    if not question_ids:
+        return {}
+    rows = (
+        db.query(QuestionOption)
+        .filter(QuestionOption.question_id.in_(question_ids))
+        .order_by(QuestionOption.option_label)
+        .all()
+    )
+    grouped: dict[int, list[QuestionOption]] = {}
+    for row in rows:
+        grouped.setdefault(row.question_id, []).append(row)
+    return grouped
+
+
+def get_material(db: Session, material_id: int | None) -> Material | None:
+    if not material_id:
+        return None
+    return db.query(Material).filter(Material.id == material_id).first()
+
+
+def get_question(db: Session, question_id: int) -> Question | None:
+    return db.query(Question).filter(Question.id == question_id).first()
 
 
 def get_by_ids(db: Session, ids: list[int]) -> dict[int, Question]:

@@ -10,7 +10,7 @@ from .vocabulary import (
     VocabularyArticleWord,
     UserWrongVocabulary,
 )
-from .question import Question, QuestionOption, StudyRecord, WrongQuestion
+from .question import ExamPaper, Material, Question, QuestionOption, StudyRecord, WrongQuestion
 from .study_plan import StudyPlan, StudyTask
 from .conversation import Conversation, Message
 from .agent import AgentTask, AgentExecutionLog
@@ -31,6 +31,8 @@ __all__ = [
     "UserWrongVocabulary",
     "Question",
     "QuestionOption",
+    "ExamPaper",
+    "Material",
     "StudyRecord",
     "WrongQuestion",
     "StudyPlan",

@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 6,
+    "set_no": 2,
+    "title": "2025年6月大学英语四级真题（第二套）",
+    "source_pdf": "cet4_2025_06_2.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2025-06-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "We all take a little extra effort to look nice for special occasions. But most of us have conflicting feelings about dressing up and feel guilty about taking the time to focus on clothes. Science now suggests the right dress may give ourselves the extra edge in our professional and personal lives.\n\nWe hear sayings like “dress for the job you want, not the job you have”. Most people don’t really believe in them, but research into the impact of clothes on behavior now suggests that there may actually be a gra in of truth in these sayings.\n\nScience says that the clothes we wear affect our behavior, our mood and even the way we interact with others because of the symbolic meaning that we assign to different types of clothing.\n\nWe consider some clothes to be powerful some to be fun, and so on. We even evaluate people whom we have just met based on their clothes. We also evaluate ourselves based on what we are wearing because of the way they make us feel. This means that the experience of wearing something affects our attitudes and our choice of behavior.\n\nThere’s a reason tailored jackets are associated with being “dressed for success”. It seems that wearing formal office wear puts us in the right frame of mind to conduct business. Wearing power clothing makes us feel more confident and even increases hormones needed for displaying dominance. This in turn helps us become better negotiators and abstract thinkers.\n\nWhile a good suit works wonders for our performance in the boardroom, wearing formal wear isn ’t a great idea when we want to socialize. Studies have found that people tend to be less open and less able to relax when they wear formal clothes.\n\nOn the other hand, a casual dress helps us become more friendly and creative. These findings support the idea of wearing business casuals on a Friday, since colleagues are most likely to take out time to socialize on the last work day of the week. I mean, who wants to hang out with people in their suits?"
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "With the rise of pop music, jazz, and electronic music, both opera and classical music started to fade away from the public eye. Some people are beginning to wonder whether opera and classical music are still relevant to the modern world of music. Granted, you will not typically see today's teenagers lending their ears to Bach anytime soon, but there are some major indicators that both opera and classical music are now still quite alive.\n\nThe most major indicator of classical music’s importance in society today is the fact that much of the popular music that is currently being produced uses similar beats, harmonies, an d melodies (旋律) as those that were used in some of classical music’s best works. Even so, it can be difficult for those who do not study music theory to see this as an indicator, since it is subtle and just shows the impact symphonic (交响乐的) orchestras have had on society’s taste in music.\n\nA better example for the relevance of opera and classical music can be seen in the invention of the rock opera. Opera, in its simplest definition, is telling a story using music as its form. The art of telling a story using music has not faded in the least bit. In fact, sometimes actual orchestras are used for maj or parts of the opera itself. Some of the world ’s greatest hits have been parts of rock operas.\n\nFans of classical music can also tell you that there are few types of music that are more expressive. So, it should come as no surprise to anyone that classical music pieces are still used as background music in modern movies. Symphonic orchestra compositions have also been created solely for the purpose of being included in major motion pictures. These are often very well received amongst mainstream music fans.\n\nClassical music and opera are the very foundation of what our modern music is based upon. Considering the huge impact they have had on our current society, it is without doubt that we can expect them to continue to remain important for centuries to come."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What does science suggest the right dress may do?",
+      "options": {
+        "A": "Add to our advantage in work and life.",
+        "C": "Help us to enjoy a fuller personal life.",
+        "B": "Enable us to look a lot more attractive.",
+        "D": "Provide extra energy for what we do."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "Why does science say the clothes one wears may affect their interaction with others?",
+      "options": {
+        "A": "Clothes usually represent one’s social and economic status.",
+        "B": "Clothes largely determine one’s likability by people around.",
+        "C": "Different types of clothing markedly reflect different personalities.",
+        "D": "Different types of clothing convey different messages symbolically."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "How do the clothes we wear sway our evaluation of ourselves?",
+      "options": {
+        "A": "By exerting an effect on our power of judgment.",
+        "B": "By impacting how we feel about ourselves.",
+        "C": "By affecting what we take as the basis for assessment.",
+        "D": "By influencing our interpretation of symbolic messages."
+      },
+      "answer": "B",
+      "page": 5
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "Why does the author say tailored jackets are associated with being “dressed for success”?",
+      "options": {
+        "A": "They are necessary for formal business dealings.",
+        "B": "They may help people concentrate on their business.",
+        "C": "They are vital to keeping a dominant position in business transactions.",
+        "D": "They may enable people to have the right mentality for doing business."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What are people advised to do when they want to socialize?",
+      "options": {
+        "A": "Focus on clothing.",
+        "C": "Dress casually.",
+        "B": "Wear a good suit.",
+        "D": "Look unusual."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What does the author think of classical music and opera in today’s world?",
+      "options": {
+        "A": "They still make their presence felt.",
+        "C": "They will not fade away from the public eye.",
+        "B": "They have given way to electronic music.",
+        "D": "They are no longer relevant to teenagers’ lives."
+      },
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What do we learn about much of the popular music currently produced?",
+      "options": {
+        "A": "It can be difficult for many classical music fans to appreciate.",
+        "B": "It can be seen as an indicator of refinement on classical music.",
+        "C": "It caters to society’s taste in music in a more subtle way than classical music.",
+        "D": "It contains elements similar to those in some masterpieces of classical music."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "Why does the author mention the invention of the rock opera?",
+      "options": {
+        "A": "To illustrate how to tell a story using music.",
+        "B": "To present the simplest definition of opera.",
+        "C": "To show the relevance of opera and classical music.",
+        "D": "To justify the necessity of using orchestras in opera."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "Why are classical music pieces still used as background music in modern movies?",
+      "options": {
+        "A": "There are few types of music for movie producers to choose from.",
+        "B": "They are considered to be the most expressive type of music.",
+        "C": "They are well received by movie fans from all over the world.",
+        "D": "They are essential for movies to become the world’s greatest hits."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What do we learn about our modern music?",
+      "options": {
+        "A": "It could not have come into being without classical music and opera as its foundation.",
+        "B": "It cannot outcompete classical music and opera in its impact on our current society.",
+        "C": "It will not enjoy as much popularity as classical music and opera among music fans.",
+        "D": "It might not be able to rival classical music and opera in importance for centuries to come."
+      },
+      "answer": "A",
+      "page": 6
+    }
+  ]
+}

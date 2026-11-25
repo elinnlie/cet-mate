@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 12,
+    "set_no": 1,
+    "title": "2024年12月大学英语四级真题（第一套）",
+    "source_pdf": "cet4_2024_12_1.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2024-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "The weakening of the human connection to nature might be good for economic growth but is bad for people. A tipping point was reached in 2020 when human-made materials — such as steel, concrete and plastic — were found to weigh more than all life on Earth. Continuing to grow concrete forests rather than real ones is shortsighted. Simply being in the nearest wood has such health benefits that the Woodland Trust successfully lobbied for it to be prescribed by doctors.\n\nYet slipping from popular culture is the wonder and beauty of the natural world. For every three nature-related words in hit songs of the 1950s, researchers found, there was only slightly more than one 50 years later. It is not a moment too soon that teenagers will be able to take a natural history test given that for decades children have been able to name more video game characters than wildlife species.\n\nPart of remedying this social disease would be for parliament to pass a “right to grow ” law, allowing anyone to turn underused public spaces into vegetable and fruit gardens. The idea is for people to get back in touch with the soil — while producing food sustainably.\n\nVegetable planting has a respectable tradition. In April 1649, locals responded to high prices and food shortages by cultivating vegetables on common land in Southern England. The practice of throwing seed bombs to turn vacant plots of land green took off in 1970s New York, and has been revived (使复活) by green-thumbed (有园艺才能的) social media influencers who defy local US regulations in a war on ugly spots in cities.\n\nApart from the urgent ta sk of providing more healthy nutrients to those who increasingly ca n’t afford them. Publicly accessible fruit and vegetable gardens connect what we eat to where it comes from —the means of production, if you will.\n\nThey can make unlovely spaces lovely, and marry use and beauty as well as help promote a sense of community. Plants are also, of course, our first defense against species loss and climate change. Such planting is a small step for humanity — in the right direction."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Engineering in the U.S. has long been a male-dominated profession. Fifty years ago, it looked like that might change.\n\nIn 1970, the percentage of women majoring in engineering was less than 1%. In 1979, that number was 9%. Many hoped women would continue to enter the field at the same rate. But that ’s not what happened. Today, only 21% of engineering majors are women, a number largely unchanged since 2000.\n\nI am a historian who, along with my colleague s, surveyed 251 women engineers who graduated from college in the 1970s. These pioneers reflected on the challenges they faced — and had advice for women entering the field today.\n\nOne survey taker explained, “The greatest challenge for me was continuing to believe in myself, when all the messages I was getting were that I would never be taken seriously or promoted or given raises at the same rate as men, who were clearly less qualified and not as smart as I was.”\n\nA chemical engineer who worked in manufact uring agreed, “You have to prove yourself just because you are female.\n\nAnd you have to work twice as hard!”\n\nA civil engineer said, “We are ‘women engineers.’ People don’t refer to a man as a ‘man engineer’ — he’s an engineer.\n\nWe are constantly reminded that we don’t truly belong.” Another civil engineer stated, “On many levels, you’re never quite one of the groups.”\n\nWomen also talked about family caregiving responsibilities. A retired vice president from a major chemical company stated, “Young women engineers are on an equal footing until they have children, then they struggle to balance work and family—and compete with men who don’t have the same household responsibilities.”\n\nBut over the years, things have changed a lot. Young women engineers are more accepted mostly because there are just more of them. Many women engineers hailed the benefits of their chosen career. A program manager in manufacturing stated that engineering is the best degree. A mechanical engineer said, “It will give you the flexibility to do almost anything. It is also satisfying to see the effects of what you have done.”"
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What does the author want to emphasize in the first paragraph?",
+      "options": {
+        "A": "The year 2020 was a big turning point in human history.",
+        "B": "Economic growth benefits people little in the long run.",
+        "C": "It is unwise to weaken the human connection to nature.",
+        "D": "It is harmful to mankind to use human-made materials."
+      },
+      "answer": "C",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What did researchers find about popular culture?",
+      "options": {
+        "A": "It is increasingly detached from the natural world.",
+        "B": "It is filled with all kinds of video game characters.",
+        "C": "It is especially appealing to the taste of teenagers.",
+        "D": "It is still impacted by the hit songs of the 1950s."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What does the author propose people do?",
+      "options": {
+        "A": "Take measures to ensure sustainable food development",
+        "B": "Reconnect with nature through the right to grow.",
+        "C": "Stand by the parliament in fighting social diseases.",
+        "D": "Cover public spaces with fruit trees and vegetable plants."
+      },
+      "answer": "B",
+      "page": 5
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What do we learn from the passage about vegetable planting?",
+      "options": {
+        "A": "It all started in 1649 in Southern England.",
+        "B": "It is protected by US government regulations.",
+        "C": "It has long been used to increase food supply and improve urban landscape.",
+        "D": "It has been popularized worldwide with the increasing influence of social media."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What can publicly accessible fruit and vegetable gardens do apart from their practical functions?",
+      "options": {
+        "A": "Raise people’s environmental awareness.",
+        "C": "Act as the first defense against natural disasters.",
+        "B": "Add to the great variety of plant species.",
+        "D": "Enhance people’s community spirit."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What does the passage say about the engineering profession in the United States?",
+      "options": {
+        "A": "It has seen a change in attitude towards women engineers since 1979.",
+        "B": "It witnessed a significant increase in women engineers in the 1970s.",
+        "C": "It has experienced the gradual weakening of male dominance.",
+        "D": "It boasted the largest number of engineering majors in 2000."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What does one survey taker say was her greatest challenge?",
+      "options": {
+        "A": "Not to feel superior to less qualified male engineers.",
+        "B": "Not to take seriously all the messages she was getting.",
+        "C": "Not to think highly of her qualifications when promoted or given a pay raise.",
+        "D": "Not to lose self-confidence though constantly discouraged or unfairly treated."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "How do women engineers frequently feel according to the two civil engineers?",
+      "options": {
+        "A": "Disqualified on many levels.",
+        "C": "Overworked by their organizations.",
+        "B": "Excluded from the group.",
+        "D": "Looked down upon by male colleagues."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What probably makes young women engineers more accepted nowadays?",
+      "options": {
+        "A": "Their success in gaining an equal footing.",
+        "C": "The change in their responsibilities.",
+        "B": "Their ability to balance work and family.",
+        "D": "The increase in their number."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What can we conclude about many female engineers from the statement of a mechanical engineer?",
+      "options": {
+        "A": "They take great pride in their chosen career.",
+        "B": "They have reaped the benefits of being flexible.",
+        "C": "They enjoy doing engineering to the best degree.",
+        "D": "They have proved capable of doing almost anything."
+      },
+      "answer": "A",
+      "page": 7
+    }
+  ]
+}

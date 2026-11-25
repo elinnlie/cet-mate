@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse
@@ -10,27 +11,43 @@ from ..deps import get_current_user
 from ..repositories.user import get_by_id
 from ..security import decode_access_token
 from ..schemas.question import (
+    ExplanationResponse,
+    PaperResponse,
     QuestionListResponse,
     SubmitRequest,
     SubmitResponse,
+    TranslationResponse,
     WrongQuestionResponse,
 )
 from ..services import question as service
 
 router = APIRouter(prefix="/api/questions", tags=["questions"])
+paper_router = APIRouter(prefix="/api/papers", tags=["papers"])
+material_router = APIRouter(prefix="/api/materials", tags=["materials"])
 
 EXAM_DIR = Path(__file__).parent.parent.parent / "data" / "exam"
-ALLOWED_PDFS = {"cet4_2024_06_1.pdf", "cet4_2024_06_1_ans.pdf"}
+PDF_NAME_RE = re.compile(r"^cet4_\d{4}_\d{2}_\d(_ans)?\.pdf$")
+
+
+@paper_router.get("", response_model=list[PaperResponse])
+def list_papers(db: Session = Depends(get_db), user=Depends(get_current_user)):
+    return service.get_paper_list(db)
+
+
+@paper_router.get("/{paper_id}", response_model=PaperResponse)
+def get_paper(paper_id: int, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    return service.get_paper_detail(db, paper_id)
 
 
 @router.get("", response_model=QuestionListResponse)
 def list_questions(
     exam_type: str | None = Query(None),
     question_type: str | None = Query(None),
+    paper_id: int | None = Query(None),
     db: Session = Depends(get_db),
     user=Depends(get_current_user),
 ):
-    return service.get_questions(db, exam_type, question_type)
+    return service.get_questions(db, exam_type, question_type, paper_id)
 
 
 @router.get("/pdf/{filename}")
@@ -46,12 +63,32 @@ def get_pdf(filename: str, request: Request, db: Session = Depends(get_db)):
     if user is None:
         raise HTTPException(status_code=401, detail="登录已失效")
 
-    if filename not in ALLOWED_PDFS:
+    if not PDF_NAME_RE.match(filename):
         raise HTTPException(status_code=404, detail="文件不存在")
     path = EXAM_DIR / filename
     if not path.is_file():
+        path = EXAM_DIR / "papers" / filename
+    if not path.is_file():
         raise HTTPException(status_code=404, detail="文件不存在")
     return FileResponse(path, media_type="application/pdf")
+
+
+@material_router.post("/{material_id}/translation", response_model=TranslationResponse)
+def translate_material(
+    material_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    return service.generate_translation(db, material_id)
+
+
+@router.post("/{question_id}/explanation", response_model=ExplanationResponse)
+def explain(
+    question_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    return service.generate_explanation(db, question_id)
 
 
 @router.post("/submit", response_model=SubmitResponse)

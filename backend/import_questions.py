@@ -82,7 +82,7 @@ def main():
                 year=YEAR,
                 section="Part III Reading Comprehension",
                 question_type=section,
-                content=f"{YEAR}年6月四级第{no}题（{section}）",
+                content="",
                 answer=answers[no],
                 question_no=no,
                 pdf_file=PDF_FILE,

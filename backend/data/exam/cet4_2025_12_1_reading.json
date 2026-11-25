@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 12,
+    "set_no": 1,
+    "title": "2025年12月大学英语四级真题（第一套）",
+    "source_pdf": "cet4_2025_12_1.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2025-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "All living organisms on Earth are exposed to a 24-hour day-night cycle. This cycle is the reason why people rest at night and are active during the day. Consequently, all human body functions also follow this daily rhythm, and the timing of behaviors like exercise or food intake can significantly influence your health. For example, eating at night can lead to weight gain over time because food intake at night leads to increased fat storage.\n\nMany drug targets in the body follow a 24-hour cycle, too. This means that the specific proteins a drug is designed to modify can react differently to the medicine over the course of a 24-hour time period. Because how the body responds to a drug can differ depending on the time it is taken, it logically follows that taking medicines at specific times could help increase their effectiveness and reduce unwanted side effects.\n\nWhen doctors prescribe medicine for people, they rarely consider the best time to take it. There are two main reasons for that oversight. First, many physicians are not aware that some drugs work better during a specific time of the day. And second, most drugs have not been studied for possible different effects during a 24-hour cycle. Therefore, patients are directed to take most drugs during the morning or evening primarily to ensure compliance.\n\nOver 50 years ago, researchers found that the cholesterol drug simvastatin is more effective at lowering cholesterol levels when taken at night rather than during the day. This is because the liver enzyme (酶) these drugs target is more active at night.\n\nTaking medicine at the wrong time can even cause harm. My colleagues and I wondered whether midazolam, the most common sedative (镇静剂) used in surgical procedures worldwide, might interfere with the internal clock that protects the heart at night. Currently, there are no guidelines regarding when midazolam should be administered.\n\nMore research is needed to determine the best times to administer treatments for different diseases. I believe taking drug timing into account could help make treatments more effective and help more people worldwide."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Katharine Abraham, an economics professor, was chatting with her hairdresser ( 理发师) about retirement plans. The economist said she plans to continue working because she wants to. The hairdresser agreed but f or a different reason: She needs the money.\n\nBoth scenarios (情况) are contributing to a big increase in the number of people in the US working into their 70s. Over the past 20 years, the share of Americans working in their 70s has risen from less than 10% to nearly 15%.\n\nIn addition to people being healthier and living much longer, economists say that a combination of financial considerations such as years of slow rise in real wages and a shi ft away from traditional pensions in the private sector are some of the reasons people delay retirement. The decline of manufacturing and the increase in the number of people working in less labor-intensive occupations also has contributed to the trend, sa ys Abraham, who researches work and retirement decisions of older Americans.\n\n“Which matters more depends on what your history up until that point has been in the type of work you ’re doing,” Abraham says.\n\nThe overall trend is hitting Americans of all different levels of educational attainment, although the percentages vary by category. The share of Americans with bachelor's degrees who were working into their 70s reached nearly 20% in 2018. For those with a high school degree or less, the proportion of tho se working in their 70s had risen to around 10%, while those with some college education were in the middle at around 15%.\n\nMartin Neil Baily, an economist who is leading a research project on retirement security, notes that quitting a career can lead to feelings of isolation and loneliness, particularly for men. He suggests that many college-educated workers are choosing to stay in the labor force more f or social benefits than for financial reasons. They’re also more likely to be in professional occupations where they tend to enjoy their work more.\n\nWorkers in more physical jobs, meanwhile, may be more likely to look forward to retiring, Baily says, suggesting those who stay on are more likely doing so for financial reasons."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What do we learn from the passage about the timing of our behaviors?",
+      "options": {
+        "A": "It has a considerable impact on our health.",
+        "C": "It requires us to follow a particular rhythm.",
+        "B": "It confines us to a 24-hour day-night cycle.",
+        "D": "It holds the key to all human body functions."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What does the author say about the proteins in our body?",
+      "options": {
+        "A": "They can modify the effects of medicines in different ways.",
+        "B": "They can reduce unwanted side effects of certain medicines.",
+        "C": "Their reaction to medicines changes during the day-night cycle.",
+        "D": "Their design determines how differently they react to medicines."
+      },
+      "answer": "C",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What do doctors do when prescribing medicine for people?",
+      "options": {
+        "A": "They give little thought to the time of taking it for maximum effect.",
+        "B": "They rarely consider which medicine works better for which patient.",
+        "C": "They tell patients its possible side effects during a period of 24 hours.",
+        "D": "They tell patients to comply with the directions of drug manufacturers."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "Why do doctors advise patients to take most drugs in the morning or in the evening?",
+      "options": {
+        "A": "To discourage them from making complaints.",
+        "C": "To comply with new research findings strictly.",
+        "B": "To ensure they take the drugs as instructed.",
+        "D": "To guarantee the maximum effect of the drugs."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What does the author suggest near the end of the passage?",
+      "options": {
+        "A": "Considering drug-taking timing when prescribing drugs for patients.",
+        "B": "Making treatments less complex by taking drug timing into account.",
+        "C": "Conducting more studies to find out the best timing for treating different diseases.",
+        "D": "Finding out the most effective drugs for treating diseases through further research."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What do we learn from the passage about the economics professor and her hairdresser?",
+      "options": {
+        "A": "They differ in their reasons for continuing to work.",
+        "B": "They are both committed to working into their 70s.",
+        "C": "They are happy about their current financial situation.",
+        "D": "They hold different views about postponing retirement."
+      },
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What is one of the reasons for people to delay retirement?",
+      "options": {
+        "A": "More and more people have switched to less intellectually challenging jobs.",
+        "B": "The number of jobs suitable for older people has increased in the private sector.",
+        "C": "The rate of wage increase in terms of purchasing power has slowed down for years.",
+        "D": "More and more people in the workplace find it hard to rely on traditional pensions."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What is the general trend in people delaying retirement?",
+      "options": {
+        "A": "The higher their earnings, the more likely they are tempted to delay retirement.",
+        "B": "Those who have more job satisfaction tend to retire later than those who have less.",
+        "C": "More men than women are likely to stay in the labor force until their late seventies.",
+        "D": "The higher their educational level, the more likely they are to delay retirement."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What is the chief reason for college-educated workers delaying retirement according to an economist?",
+      "options": {
+        "A": "Enjoying financial security.",
+        "C": "Contributing more professionally.",
+        "B": "Staying connected socially.",
+        "D": "Increasing social security payments."
+      },
+      "answer": "B",
+      "page": 7
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What does the passage say about people doing manual work?",
+      "options": {
+        "A": "They are eager to enjoy life after retiring.",
+        "C": "They generally don't enjoy doing it.",
+        "B": "They are likely to have financial troubles.",
+        "D": "They tend to anticipate retirement.\n."
+      },
+      "answer": "D",
+      "page": 7
+    }
+  ]
+}

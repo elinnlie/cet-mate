@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 12,
+    "set_no": 3,
+    "title": "2024年12月大学英语四级真题（第三套）",
+    "source_pdf": "cet4_2024_12_3.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2024-12-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "Research in human-vehicle interaction has shown even systems designed to automate driving are far from being error - proof. Recent evidence points to drivers ’ limited understanding of what these systems can and cannot do as a co ntributing factor to system misuse. A recent study tackles the issue of over-trusting drivers and the resulting system misuse from a legal viewpoint. It looks at what the manufacturers of self-driving cars should legally do to ensure that drivers understand how to use the vehicles appropriately.\n\nOne solution suggested in the study involves requiring buyers to sign end-user license agreements (EULAs), similar to the terms and conditions that require agreement when using new software products. But this is far from ideal. The agreement may not provide enough information to the driver, leading to confusion about the nature of the requests for agreement and their implications. Further, most end users don’t read EULAs. A 2017 study shows 91 percent of people agree to them without reading. Among young people, 97 percent agree without reviewing the terms.\n\nThe issue is that, unlike using a smartphone app, operating a car has serious safety risks, whether the driver is human or software. And human drivers need to consent to take responsibility for the outcomes of the software and hardware.\n\n“Warning fatigue” and distracted driving are also causes for concern. For example, a driver, annoyed after receiving continuous warnings, could decide to just ignore the message. Or, if the message is presented while the vehicle is in motion, it could represent a distraction. Given these limitations and concerns, even if this mode of obtaining consent is to move forward, it likely won’t fully protect automakers from their legal liab ility should the system malfunction ( 发生故障) or an accident occur.\n\nDriver training for self-driving vehicles can help ensure that drivers fully understand system capabilities and limitations. This needs to occur beyond the vehicle purchase. Recent evidence shows even relying on the information provided by the seller is not going to answer many questions. All of this considered, the road forward for self-driving cars is not going to be a smooth ride after all."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Do you ever blend up a protein drink for breakfast or grab a protein bar following an afternoon workout? If so, you are likely among the millions of people in search of more protein-rich diets.\n\nProtein-enriched products are found everywhere. But contrary to all the publicity that everyone needs more protein, most Americans get twice as much as they need.\n\nMany of us living in the most developed countries are buying into a myth of protein deficiency created by food companies and self-identified health experts. Global retail sales of protein supplement products reached an astonishing US$18.9 billion in 2020.\n\nBut are we really in need of more protein? Physicians in the U.S. have never actually examined a patient with prote in deficiency because simply by eating an adequate number of daily calories we are also most likely getting enough protein.\n\nIn fact, Americans currently consume almost twice the National Academy of Medicine’s recommended daily intake of protein although the most desirable protein intake may vary depending on age and activity level.\n\nFor example, if you’re a dedicated athlete you might need to consume higher quantities of protein. Generally, though, a 140-pound person should not exceed 120 grams of protein per day, particularly because a high protein diet can strain kidney and liver function and increase risks of developing heart disease and cancer.\n\nWhile fats and sugar have taken the beating in turns since over a century ago, protein has managed to remain our red-hot favorite.\n\nIn the 1970s through the 1990s, protein products remained visible but moved back somewhat with the dietary spotlight firmly fixed on low-calorie, low-fat, sugar-free snack foods and beverages following the publication of studies linking sugar and saturated (饱和的) fat consumption to heart disease.\n\nLater research in 2003, however, suggested high-protein diets could aid in weight loss, and protein quickly regained its former nutrient-superstar status.\n\nNow most people living in high-income nations are consuming enough protein. When we replace meals with a protein bar or drink, we also risk missing out on the rich sources of antioxidants ( 抗氧化剂), vitamins and many other benefits of real food."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What do we learn from research in human-vehicle interaction?",
+      "options": {
+        "A": "Automatic driving systems are by no means immune to errors.",
+        "B": "Driverless vehicles are likely to be misused by some people.",
+        "C": "Self-driving car manufacturers are not aware of the legal matters involved.",
+        "D": "There is a long way to go before humans can interact with driverless vehicles."
+      },
+      "answer": "A",
+      "page": 3
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What is the problem with requiring buyers to sign end-user license agreements?",
+      "options": {
+        "A": "End users, young and old alike, find the terms complex to interpret.",
+        "B": "Most end users sign them without bothering to read the terms.",
+        "C": "Many people are often confused by the wording of the terms.",
+        "D": "Most end users do not understand the terms after reading them through."
+      },
+      "answer": "B",
+      "page": 4
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What would drivers do when they suffer from “warning fatigue”?",
+      "options": {
+        "A": "Waste no time keeping the car moving.",
+        "C": "Take no action despite repeated warnings.",
+        "B": "Rest a while to avoid fatigue driving.",
+        "D": "Take note of the message though fatigued."
+      },
+      "answer": "C",
+      "page": 4
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What does the author think of continuing to ask buyers to sign end-user license agreements?",
+      "options": {
+        "A": "It will probably not guarantee the safety of drivers in case of accidents.",
+        "B": "It likely won’t ensure that the automatic driving system functions properly.",
+        "C": "It likely won’t fully protect automakers against accusations of deliberate cheating.",
+        "D": "It will probably not provide manufacturers adequate protection from legal responsibilities."
+      },
+      "answer": "D",
+      "page": 4
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What should be done to help drivers fully understand system capabilities and limitations?",
+      "options": {
+        "A": "Training them to be experts in vehicle automation.",
+        "B": "Familiarizing them with the systems through training,",
+        "C": "Broadening their knowledge of accident-prevention mechanisms.",
+        "D": "Facilitating their access to the information provided by the seller."
+      },
+      "answer": "B",
+      "page": 4
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What do we learn about publicity over protein in America?",
+      "options": {
+        "A": "It has helped to create the myth of protein deficiency.",
+        "B": "It has helped Americans in search of protein-rich diets.",
+        "C": "It has raised a lot of health concerns among the public.",
+        "D": "It has been funded by food companies and health experts."
+      },
+      "answer": "A",
+      "page": 4
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "Why have physicians in the U.S. never actually examined a patient with protein deficiency?",
+      "options": {
+        "A": "Americans can purchase many kinds of protein-rich foods everywhere.",
+        "B": "Americans can absorb the number of calories recommended by food experts.",
+        "C": "Americans can get sufficient protein just by eating adequate foods daily.",
+        "D": "Americans can rely on food supplements to prevent protein deficiency."
+      },
+      "answer": "C",
+      "page": 5
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What should people take into consideration in deciding on the most preferable protein intake?",
+      "options": {
+        "A": "How healthy they are and what food they eat.",
+        "B": "How old they are and what activities they do.",
+        "C": "How much protein they consume and what their body weight is.",
+        "D": "How serious their protein deficiency is and what remedies they use."
+      },
+      "answer": "B",
+      "page": 5
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What foods have been largely out of favor for more than a century?",
+      "options": {
+        "A": "Sugar-free snacks.",
+        "C": "Both red and white meats.",
+        "B": "Protein-rich foods.",
+        "D": "Sugary and fatty foods."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What does the author imply people in developed countries should do to keep healthy?",
+      "options": {
+        "A": "Enjoy natural food.",
+        "C": "Consume enough protein daily.",
+        "B": "Eat vegetarian diets.",
+        "D": "Replace meals with protein bars."
+      },
+      "answer": "A",
+      "page": 5
+    }
+  ]
+}

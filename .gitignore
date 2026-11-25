@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 .workbuddy/
 .env
+# 真题语料原卷与参考库不入库（版权+大文件，见 docs/15）
+backend/data/exam/papers/
+backend/data/exam/ref/

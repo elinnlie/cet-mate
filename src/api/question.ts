@@ -1,6 +1,12 @@
 import { getToken } from './auth'
 
 const API = '/api/questions'
+const PAPER_API = '/api/papers'
+
+export interface QuestionOption {
+  label: string
+  content: string
+}
 
 export interface Question {
   id: number
@@ -10,6 +16,29 @@ export interface Question {
   questionType: string | null
   pdfFile: string | null
   pageNo: number | null
+  content: string | null
+  materialId: number | null
+  options: QuestionOption[]
+}
+
+export interface Material {
+  id: number
+  kind: string
+  title: string
+  content: string
+  translation: string | null
+}
+
+export interface Paper {
+  id: number
+  examType: string
+  year: number
+  month: number
+  title: string
+  sourcePdf: string | null
+  answerPdf: string | null
+  totalQuestions: number
+  materials: Material[]
 }
 
 export interface AnswerResult {
@@ -32,15 +61,28 @@ export interface WrongQuestion {
   questionId: number
   questionNo: number
   questionType: string | null
+  content: string | null
   pdfFile: string | null
   pageNo: number | null
   wrongCount: number
   status: string
 }
 
-async function request<T>(path: string, options?: RequestInit): Promise<T> {
+export interface Explanation {
+  questionId: number
+  explanation: string
+  source: string
+}
+
+export interface Translation {
+  materialId: number
+  translation: string
+  source: string
+}
+
+async function request<T>(path: string, options?: RequestInit, base = API): Promise<T> {
   const token = getToken()
-  const res = await fetch(`${API}${path}`, {
+  const res = await fetch(`${base}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -56,13 +98,22 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return res.json()
 }
 
-export async function fetchQuestions(examType?: string, questionType?: string) {
+export async function fetchQuestions(examType?: string, questionType?: string, paperId?: number) {
   const params = new URLSearchParams()
   if (examType) params.set('exam_type', examType)
   if (questionType) params.set('question_type', questionType)
+  if (paperId) params.set('paper_id', String(paperId))
   const qs = params.toString()
   const data = await request<{ questions: Question[]; total: number }>(qs ? `?${qs}` : '')
   return data.questions
+}
+
+export async function fetchPapers() {
+  return request<Paper[]>('', undefined, PAPER_API)
+}
+
+export async function fetchPaper(paperId: number) {
+  return request<Paper>(`/${paperId}`, undefined, PAPER_API)
 }
 
 export function pdfUrl(filename: string) {
@@ -74,6 +125,14 @@ export async function submitAnswers(answers: { questionId: number; answer: strin
     method: 'POST',
     body: JSON.stringify({ answers }),
   })
+}
+
+export async function explainQuestion(questionId: number) {
+  return request<Explanation>(`/${questionId}/explanation`, { method: 'POST' })
+}
+
+export async function translateMaterial(materialId: number) {
+  return request<Translation>(`/${materialId}/translation`, { method: 'POST' }, '/api/materials')
 }
 
 export async function fetchWrongQuestions() {

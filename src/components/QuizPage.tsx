@@ -1,18 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  explainQuestion,
+  fetchPaper,
+  fetchPapers,
   fetchQuestions,
   fetchWrongQuestions,
   pdfUrl,
   removeWrongQuestion,
   submitAnswers,
+  translateMaterial,
   type AnswerResult,
+  type Explanation,
+  type Paper,
   type Question,
   type WrongQuestion,
 } from '../api/question'
 
 const QUESTION_TYPES = ['仔细阅读', '长篇阅读匹配', '选词填空']
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O']
-const ANSWER_PDF = 'cet4_2024_06_1_ans.pdf'
+// 答案册 PDF 目前只有 2024.06 第一套入库，页码映射也只对它有效
+const ANSWER_PDF_OF: Record<string, string> = { 'cet4_2024_06_1.pdf': 'cet4_2024_06_1_ans.pdf' }
 
 function answerPageOf(no: number): number {
   if (no >= 55) return 18
@@ -28,30 +35,62 @@ function answerPageOf(no: number): number {
 
 function QuizPage() {
   const [tab, setTab] = useState<'practice' | 'wrong'>('practice')
+  const [paperList, setPaperList] = useState<Paper[]>([])
+  const [paper, setPaper] = useState<Paper | null>(null)
   const [questions, setQuestions] = useState<Question[]>([])
   const [questionType, setQuestionType] = useState('仔细阅读')
   const [answers, setAnswers] = useState<Record<number, string>>({})
   const [result, setResult] = useState<AnswerResult[] | null>(null)
   const [accuracy, setAccuracy] = useState<number | null>(null)
+  const [explanations, setExplanations] = useState<Record<number, Explanation>>({})
+  const [loadingExplain, setLoadingExplain] = useState<number | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [wrongList, setWrongList] = useState<WrongQuestion[]>([])
-  const [pdfFile, setPdfFile] = useState('')
+  const [showPdf, setShowPdf] = useState(false)
   const [pdfMode, setPdfMode] = useState<'exam' | 'answer'>('exam')
+  const [activeMaterialId, setActiveMaterialId] = useState<number | null>(null)
+  const [translations, setTranslations] = useState<Record<number, string>>({})
+  const [translating, setTranslating] = useState<number | null>(null)
+  const [showTranslation, setShowTranslation] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
-    fetchQuestions(undefined, questionType)
+    fetchPapers()
+      .then((list) => {
+        setPaperList(list)
+        if (list.length) void loadPaper(list[0].id)
+      })
+      .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
+  }, [])
+
+  async function loadPaper(id: number) {
+    try {
+      const detail = await fetchPaper(id)
+      setPaper(detail)
+      const cached: Record<number, string> = {}
+      detail.materials.forEach((m) => {
+        if (m.translation) cached[m.id] = m.translation
+      })
+      setTranslations(cached)
+      setActiveMaterialId(null)
+      setShowTranslation(false)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '加载试卷失败')
+    }
+  }
+
+  useEffect(() => {
+    if (!paper) return
+    fetchQuestions(undefined, questionType, paper.id)
       .then((list) => {
         setQuestions(list)
         setAnswers({})
         setResult(null)
         setAccuracy(null)
-        setPdfMode('exam')
-        if (list.length && list[0].pdfFile) setPdfFile(list[0].pdfFile)
       })
       .catch((err) => setError(err instanceof Error ? err.message : '加载失败'))
-  }, [questionType])
+  }, [questionType, paper])
 
   async function refreshWrong() {
     try {
@@ -65,23 +104,29 @@ function QuizPage() {
     if (tab === 'wrong') refreshWrong()
   }, [tab])
 
-  function jumpTo(questionNo: number, pageNo: number | null, file: string) {
-    if (file) setPdfFile(file)
+  function jumpTo(questionNo: number, pageNo: number | null) {
+    setShowPdf(true)
     setPdfMode('exam')
+    const file = paper?.sourcePdf || ''
     const src = pdfUrl(file)
     const url = pageNo ? `${src}#page=${pageNo}` : src
-    if (iframeRef.current) iframeRef.current.src = url
+    setTimeout(() => {
+      if (iframeRef.current) iframeRef.current.src = url
+    }, 0)
   }
 
-  function showAnswer(questionNo: number) {
+  function showAnswerPdf(questionNo: number) {
+    const file = paper?.sourcePdf ? ANSWER_PDF_OF[paper.sourcePdf] : undefined
+    if (!file) {
+      setError('该套卷暂无答案册 PDF，请以 AI 解析为准')
+      return
+    }
+    setShowPdf(true)
     setPdfMode('answer')
-    const src = `${pdfUrl(ANSWER_PDF)}#page=${answerPageOf(questionNo)}`
-    if (iframeRef.current) iframeRef.current.src = src
-  }
-
-  function showExam() {
-    setPdfMode('exam')
-    if (iframeRef.current) iframeRef.current.src = pdfUrl(pdfFile)
+    const src = `${pdfUrl(file)}#page=${answerPageOf(questionNo)}`
+    setTimeout(() => {
+      if (iframeRef.current) iframeRef.current.src = src
+    }, 0)
   }
 
   function pickAnswer(questionId: number, letter: string) {
@@ -102,11 +147,39 @@ function QuizPage() {
       const res = await submitAnswers(payload)
       setResult(res.results)
       setAccuracy(res.accuracy)
-      if (tab === 'wrong') refreshWrong()
     } catch (err) {
       setError(err instanceof Error ? err.message : '提交失败')
     } finally {
       setBusy(false)
+    }
+  }
+
+  async function handleExplain(questionId: number) {
+    setLoadingExplain(questionId)
+    setError('')
+    try {
+      const data = await explainQuestion(questionId)
+      setExplanations((prev) => ({ ...prev, [questionId]: data }))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '解析生成失败')
+    } finally {
+      setLoadingExplain(null)
+    }
+  }
+
+  async function handleTranslate(materialId: number) {
+    setShowTranslation(true)
+    if (translations[materialId]) return
+    setTranslating(materialId)
+    setError('')
+    try {
+      const data = await translateMaterial(materialId)
+      setTranslations((prev) => ({ ...prev, [materialId]: data.translation }))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '翻译失败')
+      setShowTranslation(false)
+    } finally {
+      setTranslating(null)
     }
   }
 
@@ -121,12 +194,108 @@ function QuizPage() {
 
   const resultMap = result ? new Map(result.map((r) => [r.questionId, r])) : null
   const answeredCount = Object.keys(answers).length
+  const withStem = questions.filter((q) => (q.content || '').trim())
+  const withoutStem = questions.filter((q) => !(q.content || '').trim())
+  const hasAnswerPdf = Boolean(paper?.sourcePdf && ANSWER_PDF_OF[paper.sourcePdf])
+  const materialGroups = (paper?.materials || [])
+    .map((m) => ({ material: m, items: withStem.filter((q) => q.materialId === m.id) }))
+    .filter((g) => g.items.length > 0)
+  const activeGroup = materialGroups.find((g) => g.material.id === activeMaterialId) || materialGroups[0]
+  const translationText = activeGroup ? translations[activeGroup.material.id] : ''
+  const isTranslating = activeGroup ? translating === activeGroup.material.id : false
+
+  function renderChoices(q: Question) {
+    const r = resultMap?.get(q.id)
+    if (q.options.length) {
+      return (
+        <div className="quiz-choices">
+          {q.options.map((o) => {
+            const picked = answers[q.id] === o.label
+            const isRight = r && o.label === r.correctAnswer
+            const isWrongPick = r && picked && !r.isCorrect
+            return (
+              <button
+                key={o.label}
+                className={`quiz-choice${picked ? ' selected' : ''}${isRight ? ' right' : ''}${
+                  isWrongPick ? ' wrong-pick' : ''
+                }`}
+                onClick={() => pickAnswer(q.id, o.label)}
+              >
+                <span className="quiz-choice-label">{o.label}</span>
+                <span>{o.content}</span>
+              </button>
+            )
+          })}
+        </div>
+      )
+    }
+    return (
+      <div className="quiz-options">
+        {LETTERS.slice(0, q.questionType === '仔细阅读' ? 4 : 15).map((letter) => (
+          <button
+            key={letter}
+            className={answers[q.id] === letter ? 'quiz-option selected' : 'quiz-option'}
+            onClick={() => pickAnswer(q.id, letter)}
+          >
+            {letter}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  function renderQuestion(q: Question) {
+    const r = resultMap?.get(q.id)
+    const exp = explanations[q.id]
+    return (
+      <div key={q.id} className="quiz-q">
+        <div className="quiz-q-head">
+          <span className="quiz-q-no">第 {q.questionNo} 题</span>
+          {r && (
+            <span className={r.isCorrect ? 'quiz-right' : 'quiz-wrong'}>
+              {r.isCorrect ? '正确' : `答错，正确答案 ${r.correctAnswer}`}
+            </span>
+          )}
+        </div>
+        {(q.content || '').trim() && <p className="quiz-stem">{q.content}</p>}
+        {renderChoices(q)}
+        {r && !r.isCorrect && !exp && (
+          <div className="quiz-explain-actions">
+            <button
+              className="quiz-explain"
+              onClick={() => handleExplain(q.id)}
+              disabled={loadingExplain === q.id}
+            >
+              {loadingExplain === q.id ? 'AI 正在分析…' : 'AI 解析'}
+            </button>
+            {hasAnswerPdf && (
+              <button
+                className="quiz-explain-ghost"
+                onClick={() => showAnswerPdf(q.questionNo)}
+              >
+                看原卷解析
+              </button>
+            )}
+          </div>
+        )}
+        {exp && (
+          <div className="quiz-explain-body">
+            <div className="quiz-explain-head">
+              <span className="quiz-explain-tag">AI 生成</span>
+              <span className="hint">仅供参考，以官方解析为准</span>
+            </div>
+            <p>{exp.explanation}</p>
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
-    <div className="study-app">
+    <div className="study-app quiz-app">
       <header className="page-head">
         <h1>真题练习</h1>
-        <p>原卷看题、答题卡作答与错题解析</p>
+        <p>{paper ? `${paper.title} · 已结构化 ${paper.totalQuestions} 题` : '按题型练习，答错可看 AI 解析'}</p>
       </header>
 
       <div className="study-tabs">
@@ -141,35 +310,19 @@ function QuizPage() {
       {error && <p className="quiz-error">{error}</p>}
 
       {tab === 'practice' ? (
-        <div className="quiz-layout">
-          <div className="quiz-pdf-panel">
-            <div className="quiz-pdf-head">
-              <span>{pdfMode === 'exam' ? '真题原卷' : '答案解析'}</span>
-              <div className="quiz-pdf-actions">
-                <button className={pdfMode === 'exam' ? 'active' : ''} onClick={showExam}>
-                  原卷
-                </button>
-                <button className={pdfMode === 'answer' ? 'active' : ''} onClick={() => showAnswer(26)}>
-                  解析
-                </button>
-                {pdfMode === 'exam' && pdfFile && (
-                  <a href={pdfUrl(pdfFile)} target="_blank" rel="noreferrer">
-                    新窗口打开
-                  </a>
-                )}
-              </div>
-            </div>
-            {pdfFile ? (
-              <iframe ref={iframeRef} src={pdfUrl(pdfFile)} title="真题PDF" className="quiz-pdf" />
-            ) : (
-              <div className="empty">暂无 PDF</div>
-            )}
-          </div>
-
-          <div className="quiz-answer-panel">
-            <h2>今日练习</h2>
-            <p className="hint">先在左侧原卷看题，再在下面作答，点题号可跳到对应页。</p>
-
+        <div className="quiz-main">
+          <div className="quiz-toolbar">
+            <select
+              className="quiz-paper-select"
+              value={paper?.id ?? ''}
+              onChange={(e) => void loadPaper(Number(e.target.value))}
+            >
+              {paperList.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.title}
+                </option>
+              ))}
+            </select>
             <div className="quiz-type-tabs">
               {QUESTION_TYPES.map((t) => (
                 <button
@@ -181,24 +334,136 @@ function QuizPage() {
                 </button>
               ))}
             </div>
+            <button className="quiz-explain-ghost" onClick={() => setShowPdf((v) => !v)}>
+              {showPdf ? '收起原卷' : '看原卷 PDF'}
+            </button>
+          </div>
 
-            {accuracy !== null && (
-              <div className="quiz-score">
-                本次正确率 {Math.round(accuracy * 100)}%（{answeredCount} 题中答对{' '}
-                {result?.filter((r) => r.isCorrect).length || 0} 题）
+          {showPdf && (
+            <div className="quiz-pdf-panel inline">
+              <div className="quiz-pdf-head">
+                <span>{pdfMode === 'exam' ? '真题原卷' : '答案解析'}</span>
+                <div className="quiz-pdf-actions">
+                  <button
+                    className={pdfMode === 'exam' ? 'active' : ''}
+                    onClick={() => {
+                      setPdfMode('exam')
+                      if (iframeRef.current && paper?.sourcePdf) iframeRef.current.src = pdfUrl(paper.sourcePdf)
+                    }}
+                  >
+                    原卷
+                  </button>
+                  <button
+                    className={pdfMode === 'answer' ? 'active' : ''}
+                    onClick={() => {
+                      setPdfMode('answer')
+                      const file = paper?.sourcePdf ? ANSWER_PDF_OF[paper.sourcePdf] : undefined
+                      if (iframeRef.current && file) iframeRef.current.src = `${pdfUrl(file)}#page=10`
+                    }}
+                  >
+                    解析
+                  </button>
+                </div>
               </div>
-            )}
+              <iframe
+                ref={iframeRef}
+                src={pdfUrl(paper?.sourcePdf || '')}
+                title="真题PDF"
+                className="quiz-pdf"
+              />
+            </div>
+          )}
 
-            <div className="quiz-question-list">
-              {questions.map((q) => {
+          {accuracy !== null && (
+            <div className="quiz-score">
+              本次正确率 {Math.round(accuracy * 100)}%（{answeredCount} 题中答对{' '}
+              {result?.filter((r) => r.isCorrect).length || 0} 题）
+            </div>
+          )}
+
+          {activeGroup && (
+            <div className="quiz-workbench">
+              <section className="quiz-doc">
+                <div className="quiz-doc-head">
+                  <div className="quiz-doc-tabs">
+                    {materialGroups.map((g) => (
+                      <button
+                        key={g.material.id}
+                        className={g.material.id === activeGroup.material.id ? 'active' : ''}
+                        onClick={() => {
+                          setActiveMaterialId(g.material.id)
+                          setShowTranslation(Boolean(translations[g.material.id]))
+                        }}
+                      >
+                        {g.material.title}
+                      </button>
+                    ))}
+                  </div>
+                  <button
+                    className="quiz-translate"
+                    onClick={() =>
+                      showTranslation
+                        ? setShowTranslation(false)
+                        : handleTranslate(activeGroup.material.id)
+                    }
+                  >
+                    {showTranslation ? '看原文' : '翻译'}
+                  </button>
+                </div>
+                <div className="quiz-doc-body">
+                  {showTranslation ? (
+                    isTranslating ? (
+                      <p className="quiz-doc-loading">正在翻译，约需 20 秒…</p>
+                    ) : (
+                      <div className="quiz-translation">
+                        {translationText.split('\n\n').map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+                    )
+                  ) : (
+                    <div className="quiz-passage">
+                      {activeGroup.material.content.split('\n\n').map((para, i) => (
+                        <p key={i}>{para}</p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              <div className="quiz-answer-col">
+                <div className="quiz-answer-head">
+                  <span>
+                    第 {activeGroup.items[0].questionNo}–{activeGroup.items[activeGroup.items.length - 1].questionNo} 题
+                  </span>
+                  <span className="hint">共 {activeGroup.items.length} 题</span>
+                </div>
+                {activeGroup.items.map(renderQuestion)}
+                <div className="quiz-submit-bar">
+                  <button className="primary-btn quiz-submit" onClick={handleSubmit} disabled={busy}>
+                    {busy ? '判分中…' : `提交答案（已选 ${answeredCount} 题）`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {withStem.length === 0 && questions.length > 0 && (
+            <p className="empty">该题型暂未结构化，可点「看原卷 PDF」直接在原卷上作答。</p>
+          )}
+
+          {withoutStem.length > 0 && (
+            <section className="quiz-material">
+              <div className="quiz-material-head">
+                <h2>未结构化题目</h2>
+                <span className="hint">这些题只有题号和答案，需要在原卷上看题</span>
+              </div>
+              {withoutStem.map((q) => {
                 const r = resultMap?.get(q.id)
                 return (
-                  <div key={q.id} className="quiz-question">
-                    <div className="quiz-question-head">
-                      <button
-                        className="quiz-jump"
-                        onClick={() => jumpTo(q.questionNo, q.pageNo, q.pdfFile || pdfFile)}
-                      >
+                  <div key={q.id} className="quiz-q compact">
+                    <div className="quiz-q-head">
+                      <button className="quiz-jump" onClick={() => jumpTo(q.questionNo, q.pageNo)}>
                         第 {q.questionNo} 题 ↗
                       </button>
                       {r && (
@@ -206,38 +471,19 @@ function QuizPage() {
                           {r.isCorrect ? '正确' : `答案 ${r.correctAnswer}`}
                         </span>
                       )}
-                      {r && !r.isCorrect && (
-                        <button className="quiz-explain" onClick={() => showAnswer(q.questionNo)}>
-                          看解析
-                        </button>
-                      )}
                     </div>
-                    <div className="quiz-options">
-                      {LETTERS.slice(0, q.questionType === '仔细阅读' ? 4 : 15).map((letter) => (
-                        <button
-                          key={letter}
-                          className={
-                            answers[q.id] === letter
-                              ? 'quiz-option selected'
-                              : r && r.userAnswer === letter && !r.isCorrect
-                                ? 'quiz-option wrong-pick'
-                                : 'quiz-option'
-                          }
-                          onClick={() => pickAnswer(q.id, letter)}
-                        >
-                          {letter}
-                        </button>
-                      ))}
-                    </div>
+                    {renderChoices(q)}
                   </div>
                 )
               })}
-            </div>
+            </section>
+          )}
 
+          {!activeGroup && (
             <button className="primary-btn quiz-submit" onClick={handleSubmit} disabled={busy}>
               {busy ? '判分中…' : `提交答案（已选 ${answeredCount} 题）`}
             </button>
-          </div>
+          )}
         </div>
       ) : (
         <div className="study-main">
@@ -250,18 +496,18 @@ function QuizPage() {
               wrongList.map((w) => (
                 <div key={w.id} className="wrong-item">
                   <div>
-                    <button
-                      className="quiz-jump"
-                      onClick={() => jumpTo(w.questionNo, w.pageNo, w.pdfFile || pdfFile)}
-                    >
+                    <button className="quiz-jump" onClick={() => jumpTo(w.questionNo, w.pageNo)}>
                       第 {w.questionNo} 题（{w.questionType}）
                     </button>
                     <span className="quiz-wrong-count"> · 错 {w.wrongCount} 次</span>
+                    {w.content && <p className="wrong-stem">{w.content}</p>}
                   </div>
                   <div>
-                    <button className="quiz-explain" onClick={() => showAnswer(w.questionNo)}>
-                      看解析
-                    </button>
+                    {w.pdfFile && ANSWER_PDF_OF[w.pdfFile] && (
+                      <button className="quiz-explain" onClick={() => showAnswerPdf(w.questionNo)}>
+                        看解析
+                      </button>
+                    )}
                     <button onClick={() => handleRemoveWrong(w.questionId)}>移除</button>
                   </div>
                 </div>

@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 6,
+    "set_no": 1,
+    "title": "2025年6月大学英语四级真题（第一套）",
+    "source_pdf": "cet4_2025_06_1.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2025-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "New research suggests that pandas may be at risk of dying out because they are too comfortable. Experts say too much happiness can stop the bears from searching for new mates.\n\nEnvironmentalists have long believed that building roads or homes near the bears may threaten their survival by “reducing or fragmenting their natural habitats”, The Times reported. But the new research suggests that a “modest degree of discomfort and fragmentation” may actually help preserve panda populations.\n\nThe research was conducted by scientists from Michigan State University. It concluded that pandas fail to wander off in search of new mates if they find their habitat too comfortable, resulting in a lack of vital genetic diversity.\n\nFor their study — outlined in a paper in the journal Conservation Biology — the team looked at genetic diversity and spread among a Chinese panda population. The ideal level of perfectly livable habitat was found to be only 80% of an area, with the remainder either too harsh or too affected by human activity.\n\nThe experts concluded that pandas should ideally “be happy enough to thrive, but not so content that they don’t want to move around and find new mates”.\n\nTheir conclusions about what The Guardian described as this “sweet spot” are in line with the so-called Goldilocks principle: that there can be just the right amount of something. The concept has been applied to a wide range of disciplines, from developmental psychology to economics and engineering.\n\nClaudio Sillero, a professor of conservation biology at Oxford University, told the newspaper that the new findings could have implications beyond panda conservation.\n\n“Most large animals that eat meat live in increasingly fragmented landscapes,” said Sillero, who was not involved in the research. “It may well be that the messy nature of their relationship with human efforts induces more animals to scatter or travel further, and might result in greater genetic connectivity and enhanced population persistence.”\n\nThe most recent count of pandas found that there were more than 1,800 left in the wild, putting them on the list of vulnerable, but not endangered, species."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "With those born with natural talents, it feels as if they excel without really trying. But what about those of us who don ’t have a natural talent? We’ve been told all our lives that if you work hard, you too can succeed. But with the release of Angela Duckworth’s Grit, we are given a new key to success.\n\n“As much as talent counts, effort counts twice,” says Duckworth in Grit. She introduces a new concept that talent may be overrated, and if you want real success, what you need is grit the perfect combination of passion and persistence. Even if you have natural talent it’s nothing without grit.\n\nDuckworth says grit is the difference between success and failure. A person who has grit is more likely to succeed than a person who does not. When we think about attaining success — whether it’s landing that job or learning that new skill — our thoughts are immediately burdened by all the things we must first learn. If you want that new job, you have to learn the job skills, then the interview skills, then the dress part — and you must be perfect at all of them. Grit is different because it tells us that perfection isn’t the goal.\n\nGrit lifts the unreasonable expectations off our shoulders. Grit tells us that the door is open wider than we first thought possible. Grit allows us to redefine our goals. Think about it: what’s something you ’ve always wanted to do, but gave up because you “don’t have the skills for it”? What’s something you love but aren’t good at?\n\nThe real workings of grit are to have sustainable passion and continue to try. Effort means more than yo ur natural ability.\n\nEven if you haven’t mastered a skill, grit tells you that you can still succeed if you can transform your passion into action. In a way, Duckworth is giving new hope to people who have shut the doors on their dreams. She is saying it is possible that you can accomplish anything. If at first you fail, then try one more time with grit."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What do we learn from new research about pandas?",
+      "options": {
+        "A": "They are losing habitat due to the building of roads and houses.",
+        "B": "They have stopped seeking new mates for reproduction.",
+        "C": "They may not adapt to the fragmentation of their habitat.",
+        "D": "They may cease to exist as a result of enjoying too good a life."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What can we conclude from the new research by scientists at Michigan State University?",
+      "options": {
+        "A": "Environmentalists’ long-time belief regarding panda conservation may be misleading.",
+        "B": "Housing development near pandas’ homes may threaten their survival.",
+        "C": "Pandas’ natural habitats are becoming less suitable for reproduction.",
+        "D": "The increased panda population is attributed to the fragmentation of their habitat."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What is the experts’ conclusion regarding pandas?",
+      "options": {
+        "A": "It is urgent to provide an ideal habitat for them to thrive.",
+        "B": "It is very important to preserve their genetic diversity.",
+        "C": "Their chances of finding new mates have a lot to do with their habitat.",
+        "D": "Their environment for survival has been continuously worsening."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What can we infer from the passage about the Goldilocks principle?",
+      "options": {
+        "A": "It needs to be confirmed by more studies on pandas.",
+        "B": "It applies to the preservation of pandas too.",
+        "C": "It has implications for future panda research.",
+        "D": "It can be used to locate the right spot for pandas."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What can the new findings do according to Professor Sillero?",
+      "options": {
+        "A": "Help discover new ways for the conservation of pandas.",
+        "B": "Help remove pandas from the list of endangered species.",
+        "C": "Shed light on the conservation of most large meat-eating animals.",
+        "D": "Show the complexity of interactions between humans and animals."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What does the passage say about people born with natural talents?",
+      "options": {
+        "A": "They seem to outdo others without hard work.",
+        "C": "They feel it only too logical to succeed.",
+        "B": "They appear to know all the secrets to success.",
+        "D": "They are bound to excel effortlessly."
+      },
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What does Duckworth say about talent?",
+      "options": {
+        "A": "It is a new concept much too overrated.",
+        "C": "It plays a lesser role in one’s success.",
+        "B": "It proves necessary for big achievements.",
+        "D": "It is a guarantee for real success in life."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What does the passage say about people thinking of attaining success?",
+      "options": {
+        "A": "They are puzzled how to present their best to the employer.",
+        "B": "They are burdened by their expectation of perfection.",
+        "C": "They will try hard to land a job that fits their skills best.",
+        "D": "They will find themselves lacking in all the skills they need."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "How does the author think grit can be helpful to us?",
+      "options": {
+        "A": "It allows us to know what we are good at.",
+        "C": "It focuses our attention on what we do.",
+        "B": "It opens our eyes to new opportunities.",
+        "D": "It lets us reconsider the goals to achieve."
+      },
+      "answer": "D",
+      "page": 7
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What message does Duckworth try to convey in her book Grit?",
+      "options": {
+        "A": "We should perfect ourselves to ensure success.",
+        "B": "We should stay persistent even in face of failures.",
+        "C": "We can never master a skill without constant practice.",
+        "D": "We can never expect to reach our goals without passion."
+      },
+      "answer": "B",
+      "page": 7
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 6,
+    "set_no": 3,
+    "title": "2024年6月大学英语四级真题（第三套）",
+    "source_pdf": "cet4_2024_06_3.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2024-06-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "It may sound surprising, but you don't have to be interested in fashion, or even in history, to enjoy Dress Codes: How the Laws of Fashion Made History. I happen to be interested in both, and ended up enjoying the book for completely different reasons.\n\nRichard Thompson Ford is a law professor, and you probably won't forget that for even one page. His carefully reasoned arguments, packed with examples, sound almost like reading a court opinion, only maybe wordier. You will probably never think of fashion as a trifle again.\n\nFord's thesis is that the best way to understand what particular fashions meant in any given era is to look at the restrictions placed on them. Through this lens, he shows us that the first laws passed in the 1200s to ensure that only the nobility were allowed to wear certain fabrics, colors and ornaments reflected the rise of the middle class, who were now able to imitate some of these fashions. The status of the upper classes was threatened: fashion was a tool to preserve it.\n\nFord takes the reader through the evolution of fashion while examining the underlying motivations of status: sex, power, and personality, which, he assumes, influenced all innovations in fashion in the past and which continue to influence us today.\n\nHis writing is more than a little dense — dense with research, clauses, and precise adjectives and nouns. But there's also humor and enough interesting episodes to make the writing appealing. No one is spared his sharp analysis: not the easy targets of 19th century women's crippling (伤害身体的) fashions nor the modern uniforms of Silicon Valley T-shirts.\n\nBut the greatest strength of this book (on fashion!) is its intellectual profoundness. Ford asks us to question unconscious beliefs, to realize that we almost never do so, to understand that the simplest choices are charged with meaning, and yet that meaning can and does change all the time. Consider the fact that a 1918 catalog insisted that boys and girls be dressed in the appropriate color. We believe our thinking today is evolved. Ford shows us it’s not."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "The art of persuasion means convincing others to agree with your point of view or to follow your course of action. For some of us, persuasion is an instinctive quality and the power of influencing comes naturally. For the rest of us, persuasion skills can be learned and developed over time.\n\nEmployers place a great value on employees with persuasion skills because they can impact several aspects of job performance. Besides, teamwork and leadership rely heavily on the power of persuasion to get thi ngs done. Without persuasion skills, employees may not be as committed to or convinced of the importance of an organization's vision and long- term mission. Effective use of persuasion skills will not only help get your coworkers excited about your ideas, it’ll also help you motivate them to achieve a common goal.\n\nIn order to learn the art of persuasion at the workplace, you need to understand how to handle conflicts and reach agreements. Good communication is the first step in effective persuasion, but logic and reasoning are just as important. Before you can get somebody on-board with your goal, you should help them understand why they should pursue it. Using visual aids to back up your ideas can help communicate your ideas better and make compelling arguments so your listeners will come to a logical choice and become fully committed to your ideas and plans.\n\nSuccessful persuasion skills are based on your ability to have positive interactions and maintain meaningful relationships with people. In order to sustain those relationships, you must be able to work in their best interests as we ll. Your coworkers are more likely to agree with you when they succeed alongside you. The more they achieve and the greater progress they make, the more they trust your judgement and strength.\n\nWe persuade and get persuaded every day — were either convincing or being convinced. A vast majority of people prefer collaboration and teamwork over traditional organizational structures, no one likes to be told what to do or to be pushed around. Therefore, organizations and leaders should adopt powerful persuasion skills to bring about necessary changes."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What does the author think of the book Dress Codes: How the Laws of Fashion Made History?",
+      "options": {
+        "A": "It is read by people for entirely different reasons",
+        "C": "It makes enjoyable as well as informative reading.",
+        "B": "It is meant for those interested in fashion history",
+        "D": "It converts fashion into something for deliberation."
+      },
+      "answer": "C",
+      "page": 3
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "How can people best understand a particular fashion in an era, according to Ford?",
+      "options": {
+        "A": "By examining the restraints imposed on it.",
+        "C": "By glancing at its fabrics, colors, and ornaments.",
+        "B": "By looking at what the nobility were wearing.",
+        "D": "By doing a survey of the upper and middle classes."
+      },
+      "answer": "A",
+      "page": 4
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What was the aim of the first laws passed regarding fashion in the 1200s?",
+      "options": {
+        "A": "To facilitate the rise of the middle class.",
+        "C": "To help initiate some novel fashions.",
+        "B": "To loosen restrictions on dress codes.",
+        "D": "To preserve the status of the nobles."
+      },
+      "answer": "D",
+      "page": 4
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What does the author think of Ford's writing?",
+      "options": {
+        "A": "It uses comparison and contrast in describing fashions of different eras",
+        "B": "It makes heavy reading but is not lacking in humor or appeal",
+        "C": "It is filled with interesting episodes to spare readers intolerable boredom.",
+        "D": "It is characteristic of academics in presenting arguments."
+      },
+      "answer": "B",
+      "page": 4
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What does the author say is the greatest strength of Ford's book?",
+      "options": {
+        "A": "Plentiful information.",
+        "C": "Evolved thinking.",
+        "B": "Meaningful choices.",
+        "D": "Intellectual depth."
+      },
+      "answer": "D",
+      "page": 4
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What does the author say about the ability to be persuasive in the first paragraph?",
+      "options": {
+        "A": "People may cither be born with it or be able to cultivate it.",
+        "B": "It proves crucial in making others follow one's course of action.",
+        "C": "It refers to the natural and instinctive power of influencing one’s coworkers.",
+        "D": "People may view it as both a means to convince others and an art of communication."
+      },
+      "answer": "A",
+      "page": 4
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "Why are persuasion skills greatly valued in the workplace?",
+      "options": {
+        "A": "They enable employees to be convinced of their long-term gains.",
+        "B": "They enable employees to trust their leaders unconditionally.",
+        "C": "They help motivate coworkers to strive for a common goal.",
+        "D": "They help an organization to broaden its vision effectively."
+      },
+      "answer": "C",
+      "page": 4
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What should people do to learn the art of persuasion at the workplace?",
+      "options": {
+        "A": "Acquire effective communication skills.",
+        "C": "Understand the reason for pursuing their goals",
+        "B": "Avoid getting involved in conflicts with others.",
+        "D": "Commit themselves fully to their ideas and plans"
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "When are you more likely to succeed in persuading your coworkers?",
+      "options": {
+        "A": "When they are convinced you work in their interests while sacrificing your own.",
+        "B": "When they become aware of the potential strength of the judgements you make.",
+        "C": "When they become aware of the meaningful relationships you keep with them.",
+        "D": "When they are convinced they will make achievements together with you."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "Why are organizations and leaders advised to adopt powerful persuasion skills to bring about necessary changes?",
+      "options": {
+        "A": "To convince employees of the value of collaboration.",
+        "B": "To allow for the preferences of most people of today",
+        "C": "To improve on traditional organizational structures",
+        "D": "To adapt to employees’ ever-changing working styles."
+      },
+      "answer": "B",
+      "page": 5
+    }
+  ]
+}

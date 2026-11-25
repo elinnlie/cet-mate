@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2024,
+    "month": 12,
+    "set_no": 2,
+    "title": "2024年12月大学英语四级真题（第二套）",
+    "source_pdf": "cet4_2024_12_2.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2024-12-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "As a university student I've come to realise just how little I know about money. I’ve come to the brutal realisation that Australia’s youth are being done a great disservice by not receiving any consistent financial education.\n\nDiving headfirst into the crash course of starting university, I’ve quickly tried to get myself up to speed with the financial terms of the modern era to help manage my personal finances.\n\nI’ve read some financ ial education books, done some online lea rning, and have spoken to my nearest and dearest for their pearls of financial wisdom.\n\nThere are undoubtedly hundreds of great resources out there for those wishing to improve their financial literacy, but while I was researching, I still kept wishing that I didn’t have to play catch-up with the money world. I felt that L was sailing the financial seas with no skills and no life jacket!\n\nHowever, after talking to my friends who felt the same, I quickly realised that it wasn’t my ignorance but the lack of financial education in our schooling system that is leaving high schoolers seriously behind in the modern world of money.\n\nLet’s compare a theoretical financial education subject to the standard compulsory English cl ass. On average, English may not be the most popular subject, but it’s consistently on the schedule throughout high school, with all students graduating fluent in English.\n\nA financial education subject should do just the same. It shouldn ’t be just a one-day event but a course integrated throughout the whole of high school that would allow students to gradually expand their financial literacy, and would prevent the need for a ‘catch up’ phase once we’re out on our own after graduation.\n\nIn the same way that learning a language or new skills takes time, building financial skills requires practice and years to gradually accumulate bits and pieces of knowledge.\n\nGiving young people the opportunity to become familiar with the world of money would provide them wi th a great advantage to enter adulthood with confidence and security so that they are able to manage their own money and look after themselves."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Chocolates save us from many things, especially emotional distress. They comfort us in times of trouble, calming down a racing heart by channeling happy calories inside us. We all have faith in chocolates to delight us in an instant!\n\nRecently, chocolate lovers were heartbroken as scientists claimed that they can become extinct by 2050! But hey, we have some happy news for you. Scientists can still help save chocolates from dying out! If you are not aware as to why scientists made the statement about the death of this wonderful thing, let us tell you the facts. Chocolate trees, whose seeds are used to make chocolate, grow in the tropical plant world and require very specific weather conditions to prosper.\n\nNow, fifty percent of the world’s cocoa (可可) beans come from two countries in West Africa: Cote d’Ivoire and Ghana.\n\nScientists believe that both of these countries will experience a 3.8F temperature increase by 2050 due to global warming, endangering the cacao (可可树) farms in the rainforests. These farms will then have to be shifted to cooler mountainous areas, which are the natural habitat of wildlife. This will lead to some tough decisions: whether to grow chocolate or save wildlife.\n\nUnfortunately, the crisis of global warming has already had a serious negative impact on cacao farms’ yields, leading to the prices of chocolates skyrocketing.\n\nScientists, however, are trying to find a long-term and eco-friendly solution to this problem! They are trying to modify the species with a gene-editing technology, which will transform the seedlings into a species that survives even in a drier and warmer climate.\n\nAccording to a report by The Business Insider, in the University of California ’s new bio-sciences building, tiny green cacao seedlings ar e lined up in refrigerated greenhouses for a new experiment by using a technology called CRISPR. By manipulating the DNA of plants, this technology is already being used across the world to make plants tougher and cheaper.\n\nSimilarly, in this unconventional experiment, scientists will make tiny, precise changes to the DNA of the seedlings to make the cocoa crops survive in warmer and drier climates."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What has the author come to realise since entering university?",
+      "options": {
+        "A": "He needs a crash course on financial terms.",
+        "B": "He is very much lacking in financial literacy.",
+        "C": "It requires consistent education to be financially independent.",
+        "D": "It is unrealistic to give all Australian youth a financial education."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "How did the author feel in today’s money world?",
+      "options": {
+        "A": "Badly equipped to survive.",
+        "C": "Barely capable of moving ahead.",
+        "B": "Ignorant of financial literature.",
+        "D": "Overwhelmed by the resources online."
+      },
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What did the author realise after talking to his friends?",
+      "options": {
+        "A": "They were as keen as he was on financial matters.",
+        "B": "The schooling system was to blame for his trouble.",
+        "C": "High schoolers knew nothing about the modern financial world.",
+        "D": "Financial courses were as unpopular as compulsory English classes."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What is the author’s idea of a financial education course?",
+      "options": {
+        "A": "It should foresee students’ needs after graduation.",
+        "B": "It should provide students with some basic knowledge.",
+        "C": "It should be taught the same way as English is taught.",
+        "D": "It should be integrated into high school education."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What would financial literacy do to young people?",
+      "options": {
+        "A": "Allow them to enter adulthood with financial security.",
+        "B": "Enable them to look after themselves without worrying about money.",
+        "C": "Render them confident and secure in terms of money management.",
+        "D": "Help them become familiar with the world of money."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What do people believe chocolates can do?",
+      "options": {
+        "A": "Cheer them up instantly.",
+        "C": "Conceal emotional distress.",
+        "B": "Create happy calories.",
+        "D": "Relieve them of heart trouble."
+      },
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What was scientists’ recent assertion about chocolates?",
+      "options": {
+        "A": "They could become a rare treat in the near future.",
+        "B": "They could calm people down a bit in times of crisis.",
+        "C": "They could prevent people from getting heartbroken.",
+        "D": "They could become unavailable in less than 30 years."
+      },
+      "answer": "D",
+      "page": 7
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What would happen if the cacao farms were shifted to cooler mountainous areas?",
+      "options": {
+        "A": "The natural habitat of wildlife there would be ruined.",
+        "B": "The cacao farmers would have a tough time to adapt.",
+        "C": "The rainforests would be shrinking dramatically.",
+        "D": "The quality of cocoa beans would suffer greatly."
+      },
+      "answer": "A",
+      "page": 7
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What do we learn about the cacao farms in the crisis of global warming?",
+      "options": {
+        "A": "They try to seek help from gene-editing scientists.",
+        "B": "They decide to move to cooler mountainous areas.",
+        "C": "They have suffered a lot due to a decrease in produce.",
+        "D": "They have benefited by raising prices of cocoa beans."
+      },
+      "answer": "C",
+      "page": 7
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What are scientists trying to do in the University of California’s new bio-sciences building?",
+      "options": {
+        "A": "Build rows of refrigerated greenhouses for research on cacao seedlings.",
+        "B": "Gene-edit cacao seedlings for them to withstand a drier, warmer climate.",
+        "C": "Produce chocolates with the latest gene-editing technology.",
+        "D": "Transplant the genes of tougher plants to cacao seedlings."
+      },
+      "answer": "B",
+      "page": 7
+    }
+  ]
+}

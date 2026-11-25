@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2025,
+    "month": 12,
+    "set_no": 2,
+    "title": "2025年12月大学英语四级真题（第二套）",
+    "source_pdf": "cet4_2025_12_2.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2025-12-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "Junk food is now a staple of many Americans ’ diets. Advertising campaigns from the snack food companies, often featuring sports stars, send the message that we can neutralize any negative effects of consuming their products simply by getting more physical exercise. But recent studies show a lack of exercise is not to blame for rising obesity rates. Bad diet s are.\n\nInterventions ( 干预 ) to help reduce junk food consumptio n are especially important for children and teenagers.\n\nPrevention is better than cure because obesity is so difficult to treat. Unfortunately, while health education has shown some success among young children, teens have been harder to reach.\n\nNow a large-scale study has tried an innovative approach to change teenagers’ attitudes towards healthy eating, and the results are promising. The researchers argued that previous interventions have probably been unsuccessful because of a major flaw: they focused on a future, healthier you and assumed that this would be enough motivation for teenagers. In contrast, the new intervention cleverly exploits teenagers ’ instinct for rebelliousness and autonomy, and the value they place on social justice.\n\nTo do this, researchers had students read an article on the food industry. It revealed a secret about the manipulative and deceptive strategies used to make junk food more addictive and characterize the products as healthy. The article also explained how advertising campaigns specifically target very young and poor people, causing harm for these vulnerable groups.\n\nAfterwards, the participants read a fictional survey of teens who wanted to “fight back against the companies by buying and eating less processed food”.\n\nAfter the intervention, participants associated healthy eating with autonomy and social justice. The teenagers also rated healthy eating as being more appealing. Importantly, there were also some promising effects of the new intervention on actual behavior. A day later the students were offered a choice of snacks and drinks in a seemingly unrelated context. The teens chose healthy snacks and drinks (such as fruit or water) more often over unhealthy options (like biscuits and soda). Apparently associating a healthy diet with teenagers’ own values seems to be a promising avenue to prevent obesity."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Adults dream during REM (rapid eye movement) sleep and infants have loads of REM. So, it might be fair to assume that babies have tons of dreams.\n\nBut scientists believe REM serves a completely different purpose for newborns and infants than dreaming. When babies are in REM, it allows their brain to develop pathways, connections, and eventually, learn languages.\n\nSince your baby doesn’t dream at this stage of brain development, i t’s safe to assume babies do not have nightmares, either. Nightmares stem from exposure to trauma (创伤)，an overactive imagination, and the normal stresses of everyday life.\n\nAre you wondering, what do babies dream about? Good question, but the answer is nothing!\n\nSo, when do babies start dreaming? The general consensus is that they start dreaming around the age of two. Psychologist David Foulkes studies children (from very small kids to teens) to bring the secrets of their dreams to the light of day. In his lab, he lets kids fall asleep and then wakes them 3 times a night and asks them to describe what they recall.\n\nFoulkes’ findings are unsurprising. Basically, little kids have little dreams. But exactly what kids see while dreaming depends on their age. As children develop and grow, their dreams do too.\n\nDreams of very small kids are usually just snapshots (快照), looking much more like a slideshow than a movie, when compared to the dreams of adults. They heavily feature animals and other familiar sights, like images of people eating.\n\nAccording to Foulkes, “Children’s dream life...seems to be similar to their waking imagination and narration.” Kids ages 5 — 9 begin seeing moving images and characters in action. Dreams now include multiple events strung together, one after the other. They also start developing greater ability to remember dreams. Still, that’s not always the case: When roused during REM sleep, 25% of the kids in Foulkes’ studies had no recollection of dreaming, a trend that continues through age 9.\n\nSo, if your baby seems to be in a stressful state while sleeping or is upset upon waking, there may be other factors at play."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What do we learn about advertising campaigns from the snack food companies?",
+      "options": {
+        "A": "They convey the idea that their products are ok if consumers exercise more.",
+        "B": "They send the message that bad diets are responsible for Americans’ obesity.",
+        "C": "They usually feature sports stars to emphasize the benefits of their snack foods.",
+        "D": "They claim that lack of exercise is to blame for the increasing obesity rates."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What does the passage say about health education?",
+      "options": {
+        "A": "It has shed light on teens’ instinct for rebellion and autonomy.",
+        "B": "It has placed much more emphasis on cure than on prevention.",
+        "C": "It has contributed little to the campaigns against obesity.",
+        "D": "It has largely failed to turn teens away from junk food."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What is a major flaw in previous interventions to help reduce junk food consumption?",
+      "options": {
+        "A": "They motivated teens to stay away from junk food only temporarily.",
+        "B": "They focused on the benefits young people would reap in the future.",
+        "C": "They were based on the assumption that motivation was the only key.",
+        "D": "They were incapable of appealing to teens’ instinct for rebelliousness."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "In what way is the new intervention innovative?",
+      "options": {
+        "A": "It emphasizes people’s sense of social responsibility.",
+        "B": "It cleverly exploits teenagers’ personal weaknesses.",
+        "C": "It takes advantage of teenagers’ natural inclination.",
+        "D": "It promises immediate rather than future benefit"
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What conclusion can be drawn from the new research?",
+      "options": {
+        "A": "A totally different approach could be adopted to combat advertising campaigns for snack food.",
+        "B": "An effective intervention has to be found to persuade teenagers to switch to a healthier lifestyle.",
+        "C": "Obesity can be hopefully prevented by building links between teenagers’ values and healthy eating.",
+        "D": "An innovative way to beat obesity is to expose food companies’ manipulative and deceptive practices"
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What do scientists think of REM?",
+      "options": {
+        "A": "It is a sign of dreaming in adults and infants alike.",
+        "B": "It is essential to human beings’ language learning.",
+        "C": "It determines the formation of connections in the brain.",
+        "D": "It performs a different function in babies than in adults."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What can we infer about nightmares from the passage?",
+      "options": {
+        "A": "They occur often in people with an active imagination.",
+        "B": "They occur in people suffering from emotional stress.",
+        "C": "They vary in different stages of brain development.",
+        "D": "They appear in the sleep of both adults and infants."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What is the aim of psychologist David Foulkes’ study?",
+      "options": {
+        "A": "To reveal the secrets of children's dreams.",
+        "B": "To see if children start dreaming at age two.",
+        "C": "To solve the mystery of dreaming and brain growth.",
+        "D": "To confirm the general consensus on when kids dream."
+      },
+      "answer": "A",
+      "page": 7
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What are Foulkes’ findings about kids’ dreams?",
+      "options": {
+        "A": "They feature strange animals.",
+        "C": "They grow and evolve with age.",
+        "B": "They are unsurprising to adults.",
+        "D": "They reflect kids’ waking life."
+      },
+      "answer": "C",
+      "page": 7
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What can we assume about babies who appear upset upon waking?",
+      "options": {
+        "A": "They have been roused against their will.",
+        "B": "They have been disturbed by a nightmare.",
+        "C": "They have trouble recollecting the images of their dreams.",
+        "D": "They have been affected by something other than dreaming."
+      },
+      "answer": "D",
+      "page": 7
+    }
+  ]
+}
