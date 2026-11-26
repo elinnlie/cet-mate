@@ -116,3 +116,27 @@ class WrongWordResponse(BaseModel):
     meaning: str
     note: str | None
     created_at: int = Field(serialization_alias="createdAt")
+
+
+class BookResponse(BaseModel):
+    key: str
+    title: str
+    description: str
+    word_count: int = Field(serialization_alias="wordCount")
+
+
+class BookWordItem(BaseModel):
+    id: int
+    word: str
+    phonetic: str | None
+    meaning: str
+    example: str | None
+    frequency: int | None
+
+
+class BookWordsResponse(BaseModel):
+    total: int
+    page: int
+    page_size: int = Field(serialization_alias="pageSize")
+    has_more: bool = Field(serialization_alias="hasMore")
+    items: list[BookWordItem]

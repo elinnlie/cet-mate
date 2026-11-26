@@ -112,3 +112,35 @@ export function addWrongWord(wordId: number, note?: string): Promise<WrongWord> 
 export function removeWrongWord(wordId: number): Promise<void> {
   return request(`/api/vocabulary/wrong-words/${wordId}`, { method: 'DELETE' })
 }
+
+export interface WordBook {
+  key: string
+  title: string
+  description: string
+  wordCount: number
+}
+
+export interface BookWord {
+  id: number
+  word: string
+  phonetic: string | null
+  meaning: string
+  example: string | null
+  frequency: number | null
+}
+
+export interface BookWordsPage {
+  total: number
+  page: number
+  pageSize: number
+  hasMore: boolean
+  items: BookWord[]
+}
+
+export function listBooks(): Promise<WordBook[]> {
+  return request('/api/vocabulary/books')
+}
+
+export function listBookWords(key: string, page: number): Promise<BookWordsPage> {
+  return request(`/api/vocabulary/books/${key}/words?page=${page}`)
+}

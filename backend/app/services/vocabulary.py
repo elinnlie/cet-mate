@@ -1,5 +1,7 @@
+import json
 import re
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
@@ -9,6 +11,83 @@ from ..models.vocabulary import UserVocabulary, Vocabulary
 from ..repositories import vocabulary as repo
 
 REVIEW_INTERVALS = [1, 2, 4, 7, 15, 30]
+
+BASIC_WORDS_PATH = Path(__file__).resolve().parents[2] / "data" / "basic_words.json"
+with BASIC_WORDS_PATH.open(encoding="utf-8") as f:
+    BASIC_WORDS = set(json.load(f))
+
+BLEACHED_WORDS = {
+    "have", "not", "will", "would", "can", "could", "may", "might", "must",
+    "shall", "should", "do", "did", "does", "there", "here", "well", "more",
+    "most", "much", "many", "some", "any", "all", "no", "up", "down", "out",
+    "off", "only", "just", "so", "such", "very", "too", "also", "even",
+    "still", "then", "than", "own", "other", "another", "same",
+}
+
+BOOKS = [
+    {"key": "cet4_high", "title": "四级高频词", "exam_type": "CET4", "by_frequency": True,
+     "description": "按真题出现频次排序，剔除中学已学基础词"},
+    {"key": "cet6_high", "title": "六级高频词", "exam_type": "CET6", "by_frequency": True,
+     "description": "按真题出现频次排序，剔除中学已学基础词"},
+    {"key": "cet4_all", "title": "四级词汇", "exam_type": "CET4", "by_frequency": False,
+     "description": "全部四级大纲词，按字母排序"},
+    {"key": "cet6_all", "title": "六级词汇", "exam_type": "CET6", "by_frequency": False,
+     "description": "全部六级大纲词，按字母排序"},
+]
+
+HIGH_FREQ_EXCLUDE = BLEACHED_WORDS | BASIC_WORDS | {"accord"}
+
+PAGE_SIZE = 50
+
+
+def list_books(db: Session) -> list[dict]:
+    result = []
+    for book in BOOKS:
+        exclude = HIGH_FREQ_EXCLUDE if book["by_frequency"] else set()
+        count = repo.count_book_words(db, book["exam_type"], exclude)
+        result.append({
+            "key": book["key"],
+            "title": book["title"],
+            "description": book["description"],
+            "word_count": count,
+        })
+    return result
+
+
+def list_book_words(db: Session, key: str, page: int) -> dict:
+    book = next((b for b in BOOKS if b["key"] == key), None)
+    if book is None:
+        raise HTTPException(status_code=404, detail="单词书不存在")
+    if page < 1:
+        raise HTTPException(status_code=400, detail="页码不合法")
+
+    exclude = HIGH_FREQ_EXCLUDE if book["by_frequency"] else set()
+    total = repo.count_book_words(db, book["exam_type"], exclude)
+    rows = repo.list_book_words(
+        db,
+        book["exam_type"],
+        book["by_frequency"],
+        exclude,
+        (page - 1) * PAGE_SIZE,
+        PAGE_SIZE,
+    )
+    items = []
+    for word, occurrence in rows:
+        items.append({
+            "id": word.id,
+            "word": word.word,
+            "phonetic": word.phonetic,
+            "meaning": word.meaning,
+            "example": word.example,
+            "frequency": occurrence if book["by_frequency"] else None,
+        })
+    return {
+        "total": total,
+        "page": page,
+        "page_size": PAGE_SIZE,
+        "has_more": page * PAGE_SIZE < total,
+        "items": items,
+    }
 
 
 def _to_ms(value: datetime | None) -> int:

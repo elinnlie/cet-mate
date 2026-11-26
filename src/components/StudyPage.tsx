@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { StudySession, Article, WrongWord } from '../api/vocabulary'
+import WordBookTab from './WordBook'
 import {
   getSettings,
   updateSettings,
@@ -13,7 +14,7 @@ import {
   removeWrongWord,
 } from '../api/vocabulary'
 
-type Tab = 'study' | 'article' | 'wrong' | 'settings'
+type Tab = 'study' | 'book' | 'article' | 'wrong' | 'settings'
 
 interface Props {
   tab: Tab
@@ -53,6 +54,7 @@ function StudyPage({ tab, onTab }: Props) {
         {tab === 'study' && (
           <StudyTab session={session} loading={loading} onReviewed={loadSession} />
         )}
+        {tab === 'book' && <WordBookTab />}
         {tab === 'article' && <ArticleTab />}
         {tab === 'wrong' && <WrongWordsTab session={session} />}
         {tab === 'settings' && <SettingsTab session={session} onSaved={loadSession} />}

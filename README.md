@@ -60,6 +60,7 @@ python import_cloze_matching.py   # 26–45 结构化词库/段落
 - 真题题目与原卷 PDF 整理自 [0609x/CET46-Resources](https://github.com/0609x/CET46-Resources)
 - 答案校对参考 [ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)（Apache-2.0）
 - 词库数据来自 [exam-data/CETVocabulary](https://github.com/exam-data/CETVocabulary)（CC BY-NC-SA 4.0），基于四六级考试大纲 5278 词与真题语料词频，本项目使用其智能重排版
+- 高频词筛选参考 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT)（MIT）的 `zk`/`gk` 标签，仅提取中学基础词列表用于过滤，原始词库不随仓库分发
 - 听力音频来源同上（因体积与版权未随仓库分发）
 
 CET 真题版权归教育部教育考试院及相关权利方所有，本项目仅作个人学习与技术展示用途，不提供商业使用；如涉侵权请联系删除。

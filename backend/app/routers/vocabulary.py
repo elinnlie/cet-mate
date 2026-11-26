@@ -16,10 +16,30 @@ from ..schemas.vocabulary import (
     ArticleResponse,
     WrongWordRequest,
     WrongWordResponse,
+    BookResponse,
+    BookWordsResponse,
 )
 from ..services import vocabulary as service
 
 router = APIRouter()
+
+
+@router.get("/api/vocabulary/books", response_model=list[BookResponse])
+def list_books_route(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return service.list_books(db)
+
+
+@router.get("/api/vocabulary/books/{key}/words", response_model=BookWordsResponse)
+def list_book_words_route(
+    key: str,
+    page: int = 1,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    return service.list_book_words(db, key, page)
 
 
 @router.get("/api/vocabulary/search", response_model=list[WordResponse])

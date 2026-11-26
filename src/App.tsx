@@ -31,7 +31,7 @@ function App() {
   const [user, setUser] = useState<User | null>(null)
   const [checkingAuth, setCheckingAuth] = useState<boolean>(true)
   const [view, setView] = useState<View>('analytics')
-  const [studyTab, setStudyTab] = useState<'study' | 'article' | 'wrong' | 'settings'>('study')
+  const [studyTab, setStudyTab] = useState<'study' | 'book' | 'article' | 'wrong' | 'settings'>('study')
   const [quizTab, setQuizTab] = useState<'practice' | 'wrong'>('practice')
   const [quizView, setQuizView] = useState<'shelf' | 'practice'>('shelf')
   const [questionType, setQuestionType] = useState('仔细阅读')
@@ -198,8 +198,9 @@ function App() {
   let topbarTools = null
   let content
   if (view === 'study') {
-    const tabs: ['study' | 'article' | 'wrong' | 'settings', string][] = [
+    const tabs: ['study' | 'book' | 'article' | 'wrong' | 'settings', string][] = [
       ['study', '今日任务'],
+      ['book', '单词书'],
       ['article', 'AI 阅读'],
       ['wrong', '易错词本'],
       ['settings', '学习设置'],

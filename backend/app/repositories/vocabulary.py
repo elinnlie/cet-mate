@@ -1,5 +1,6 @@
 from datetime import date, datetime
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..models.user import UserProfile
@@ -97,6 +98,41 @@ def pick_new_words(db: Session, user_id: int, exam_type: str, count: int) -> lis
         .limit(count)
         .all()
     )
+
+
+def count_book_words(db: Session, exam_type: str, exclude: set[str]) -> int:
+    query = (
+        db.query(Vocabulary)
+        .join(VocabularyFrequency, VocabularyFrequency.vocabulary_id == Vocabulary.id)
+        .filter(VocabularyFrequency.exam_type == exam_type)
+    )
+    if exclude:
+        query = query.filter(Vocabulary.word.notin_(exclude))
+    return query.count()
+
+
+def list_book_words(
+    db: Session,
+    exam_type: str,
+    by_frequency: bool,
+    exclude: set[str],
+    offset: int,
+    limit: int,
+) -> list[tuple[Vocabulary, int]]:
+    query = (
+        db.query(Vocabulary, VocabularyFrequency.occurrence_count)
+        .join(VocabularyFrequency, VocabularyFrequency.vocabulary_id == Vocabulary.id)
+        .filter(VocabularyFrequency.exam_type == exam_type)
+    )
+    if exclude:
+        query = query.filter(Vocabulary.word.notin_(exclude))
+    if by_frequency:
+        query = query.order_by(
+            VocabularyFrequency.occurrence_count.desc(), Vocabulary.word
+        )
+    else:
+        query = query.order_by(func.lower(Vocabulary.word), Vocabulary.word)
+    return query.offset(offset).limit(limit).all()
 
 
 def pick_review_words(db: Session, user_id: int, today: date) -> list[UserVocabulary]:
