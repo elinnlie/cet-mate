@@ -48,6 +48,7 @@ python import_reading.py          # 建 12 套卷 + 导入 46–55 仔细阅读
 python import_listening.py        # 导入 1–25 听力题
 python import_stubs.py            # 26–45 占位题（依赖参考答案库，见下）
 python import_cloze_matching.py   # 26–45 结构化词库/段落
+python import_explanations.py     # 2316 条真题解析（从 data/explanations.json）
 ```
 
 `import_stubs.py` 依赖参考答案库 `data/exam/ref/cet4_v2.db`（约 10MB，不入库），可从
@@ -58,7 +59,7 @@ python import_cloze_matching.py   # 26–45 结构化词库/段落
 ## 资料来源与版权
 
 - 真题题目与原卷 PDF 整理自 [0609x/CET46-Resources](https://github.com/0609x/CET46-Resources)
-- 答案校对参考 [ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)（Apache-2.0）
+- 答案与真题解析校对参考 [ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)（Apache-2.0），解析经整理后存于 `data/explanations.json` 随仓库分发
 - 词库数据来自 [exam-data/CETVocabulary](https://github.com/exam-data/CETVocabulary)（CC BY-NC-SA 4.0），基于四六级考试大纲 5278 词与真题语料词频，本项目使用其智能重排版
 - 高频词筛选参考 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT)（MIT）的 `zk`/`gk` 标签，仅提取中学基础词列表用于过滤，原始词库不随仓库分发
 - 听力音频来源同上（因体积与版权未随仓库分发）
