@@ -1,7 +1,9 @@
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ..ai import ask_ai
+import json
+
+from ..ai import ask_ai, ask_ai_stream
 from ..repositories.question import (
     add_study_record,
     get_by_ids,
@@ -109,6 +111,44 @@ def generate_translation(db: Session, material_id: int) -> dict:
     material.translation = text
     db.commit()
     return {"material_id": material.id, "translation": text, "source": "ai"}
+
+
+def _sse(obj: dict) -> str:
+    return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
+
+
+def generate_translation_stream(db: Session, material_id: int):
+    material = get_material(db, material_id)
+    if material is None:
+        raise HTTPException(status_code=404, detail="材料不存在")
+
+    prompt = (
+        "把下面这篇英语短文翻译成中文。要求：\n"
+        "1. 保留原文的段落，段落之间空一行；\n"
+        "2. 译文通顺自然，符合中文表达习惯，不要逐词硬译；\n"
+        "3. 只输出译文，不要加任何解释、标题或英文原文。\n\n"
+        f"{material.content}"
+    )
+
+    def event_stream():
+        if material.translation:
+            yield _sse({"done": True, "translation": material.translation, "source": "ai"})
+            return
+        full = ""
+        try:
+            for delta in ask_ai_stream(prompt):
+                full += delta
+                yield _sse({"delta": delta})
+        except Exception:
+            if not full:
+                full = "翻译服务暂时不可用，请稍后再试。"
+                yield _sse({"delta": full})
+        text = full.strip()
+        material.translation = text
+        db.commit()
+        yield _sse({"done": True, "translation": text, "source": "ai"})
+
+    return event_stream()
 
 
 def generate_explanation(db: Session, question_id: int) -> dict:

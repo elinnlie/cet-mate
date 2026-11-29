@@ -2,7 +2,7 @@ from pathlib import Path
 import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from jwt import PyJWTError
 from sqlalchemy.orm import Session
 
@@ -80,6 +80,18 @@ def translate_material(
     user=Depends(get_current_user),
 ):
     return service.generate_translation(db, material_id)
+
+
+@material_router.post("/{material_id}/translation/stream")
+def translate_material_stream(
+    material_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    return StreamingResponse(
+        service.generate_translation_stream(db, material_id),
+        media_type="text/event-stream",
+    )
 
 
 @router.post("/{question_id}/explanation", response_model=ExplanationResponse)

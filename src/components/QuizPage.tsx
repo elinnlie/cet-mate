@@ -8,7 +8,7 @@ import {
   pdfUrl,
   removeWrongQuestion,
   submitAnswers,
-  translateMaterial,
+  translateMaterialStream,
   type AnswerResult,
   type Explanation,
   type Paper,
@@ -191,8 +191,10 @@ function QuizPage({
     setTranslating(materialId)
     setError('')
     try {
-      const data = await translateMaterial(materialId)
-      setTranslations((prev) => ({ ...prev, [materialId]: data.translation }))
+      setTranslations((prev) => ({ ...prev, [materialId]: '' }))
+      await translateMaterialStream(materialId, (text) => {
+        setTranslations((prev) => ({ ...prev, [materialId]: text }))
+      })
     } catch (err) {
       setError(err instanceof Error ? err.message : '翻译失败')
       setShowTranslation(false)

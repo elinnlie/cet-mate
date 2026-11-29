@@ -62,6 +62,56 @@ export function gradeWriting(kind: string, prompt: string, text: string) {
   })
 }
 
+export async function gradeWritingStream(
+  kind: string,
+  prompt: string,
+  text: string,
+  onComment: (comment: string) => void,
+): Promise<{ result: GradeResult; score: number | null }> {
+  const res = await fetch(`${API}/grade/stream`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${getToken()}`,
+    },
+    body: JSON.stringify({ kind, prompt, text }),
+  })
+  if (!res.ok || !res.body) throw new Error('批改失败')
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let comment = ''
+  let out: { result: GradeResult; score: number | null } | null = null
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const parts = buffer.split('\n\n')
+    buffer = parts.pop() ?? ''
+    for (const part of parts) {
+      const line = part.trim()
+      if (!line.startsWith('data:')) continue
+      const event = JSON.parse(line.slice(5)) as {
+        delta?: string
+        done?: boolean
+        result?: GradeResult
+        score?: number | null
+        error?: string
+      }
+      if (event.error) throw new Error(event.error)
+      if (event.delta) {
+        comment += event.delta
+        onComment(comment)
+      }
+      if (event.done && event.result) {
+        out = { result: event.result, score: event.score ?? null }
+      }
+    }
+  }
+  if (!out) throw new Error('批改失败')
+  return out
+}
+
 export function savePractice(data: {
   kind: string
   prompt: string

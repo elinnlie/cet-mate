@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import {
   fileToBase64,
   getPractice,
-  gradeWriting,
+  gradeWritingStream,
   listPractices,
   recognizeImage,
   savePractice,
@@ -25,6 +25,7 @@ function WritingPage({ kind, onKind }: Props) {
   const [text, setText] = useState('')
   const [stage, setStage] = useState<'input' | 'result'>('input')
   const [result, setResult] = useState<GradeResult | null>(null)
+  const [comment, setComment] = useState('')
   const [score, setScore] = useState<number | null>(null)
   const [history, setHistory] = useState<WritingPractice[]>([])
   const [activeHistory, setActiveHistory] = useState<WritingPractice | null>(null)
@@ -74,8 +75,9 @@ function WritingPage({ kind, onKind }: Props) {
     }
     setBusy('批改中…')
     setError('')
+    setComment('')
     try {
-      const res = await gradeWriting(kind, prompt, text)
+      const res = await gradeWritingStream(kind, prompt, text, (c) => setComment(c))
       setResult(res.result)
       setScore(res.score)
       setStage('result')
@@ -125,6 +127,7 @@ function WritingPage({ kind, onKind }: Props) {
     setActiveHistory(null)
     setResult(null)
     setScore(null)
+    setComment('')
     setText('')
     setStage('input')
     setError('')
@@ -135,7 +138,13 @@ function WritingPage({ kind, onKind }: Props) {
 
 
       {error && <p className="error-text">{error}</p>}
-      {busy && <p className="writing-busy">{busy}</p>}
+      {busy === '批改中…' && (
+        <div className="writing-stream-comment">
+          <p className="writing-busy">批改中…</p>
+          {comment && <p className="writing-comment-text">{comment}</p>}
+        </div>
+      )}
+      {busy && busy !== '批改中…' && <p className="writing-busy">{busy}</p>}
 
       <div className="writing-layout">
         <section className="writing-main">

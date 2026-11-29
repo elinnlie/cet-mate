@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..db import get_db
@@ -31,6 +32,14 @@ def grade(
     current_user: User = Depends(get_current_user),
 ):
     return service.grade(current_user.id, payload.kind, payload.prompt, payload.text)
+
+
+@router.post("/grade/stream")
+def grade_stream(
+    payload: GradeRequest,
+    current_user: User = Depends(get_current_user),
+):
+    return service.grade_stream(current_user.id, payload.kind, payload.prompt, payload.text)
 
 
 @router.post("", response_model=PracticeResponse)

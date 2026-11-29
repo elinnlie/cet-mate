@@ -3,6 +3,7 @@ from collections import defaultdict
 from datetime import date
 
 from fastapi import HTTPException
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from .. import writing_ai
@@ -39,6 +40,29 @@ def grade(user_id: int, kind: str, prompt: str, text: str) -> dict:
         return writing_ai.grade_writing(kind, prompt, text)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"批改失败：{exc}")
+
+
+def grade_stream(user_id: int, kind: str, prompt: str, text: str):
+    _check_limit(user_id)
+    if kind not in ("writing", "translation"):
+        raise HTTPException(status_code=400, detail="类型只能是 writing 或 translation")
+    if not text.strip():
+        raise HTTPException(status_code=400, detail="作答内容为空")
+
+    def sse(obj: dict) -> str:
+        return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
+
+    def event_stream():
+        try:
+            for kind_event, payload in writing_ai.grade_writing_stream(kind, prompt, text):
+                if kind_event == "delta":
+                    yield sse({"delta": payload})
+                elif kind_event == "done":
+                    yield sse({"done": True, **payload})
+        except Exception as exc:
+            yield sse({"error": f"批改失败：{exc}"})
+
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
 def _practice_dict(item) -> dict:

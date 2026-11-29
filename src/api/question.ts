@@ -136,6 +136,42 @@ export async function translateMaterial(materialId: number) {
   return request<Translation>(`/${materialId}/translation`, { method: 'POST' }, '/api/materials')
 }
 
+export async function translateMaterialStream(
+  materialId: number,
+  onDelta: (text: string) => void,
+): Promise<Translation> {
+  const res = await fetch(`/api/materials/${materialId}/translation/stream`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${getToken()}`,
+    },
+  })
+  if (!res.ok || !res.body) throw new Error('翻译失败')
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let translation = ''
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const parts = buffer.split('\n\n')
+    buffer = parts.pop() ?? ''
+    for (const part of parts) {
+      const line = part.trim()
+      if (!line.startsWith('data:')) continue
+      const event = JSON.parse(line.slice(5)) as { delta?: string; done?: boolean; translation?: string }
+      if (event.delta) {
+        translation += event.delta
+        onDelta(translation)
+      }
+      if (event.done && event.translation) translation = event.translation
+    }
+  }
+  return { materialId, translation, source: 'ai' }
+}
+
 export async function fetchWrongQuestions() {
   return request<WrongQuestion[]>('/wrong')
 }
