@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2026,
+    "month": 6,
+    "set_no": 3,
+    "title": "2026年6月大学英语四级真题（第三套）",
+    "source_pdf": "cet4_2026_06_3.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2026-06-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "Disgust is a universal human emotion. One type of disgust is called physical disgust, which protects us from eating or touching things that could be dangerous for us, such as raw meat or insects. Children experience physical disgust from a very early age, but do not achieve an understanding of the concept until they are around four years old.\n\nSome researchers maintain that there is another type of disgust, called moral disgust, that protects us from engaging in activities that can be perceived as morally wrong. Examples of moral disgust are stealing, lying or cheating.\n\nHowever, not all academics think that moral disgust really exists. Some say that when we refer to disgust in relation to moral issues, we are using disgust as a metaphor (隐喻), and what we are feeling is in reality anger.\n\nIf moral disgust appears quite late in development, it makes sense to think that there is actually a social component to it. Children learn about emotions in many different ways. Of special relevance are parents-children conversations about emotions. Indeed, children whose parents talk about emotions often have a better emotional understanding than children whose parents do not discuss emotions often.\n\nHowever, there are no studies that have examined how parents and children talk about disgust. This is what we set up to examine in our study.\n\nWe asked 68 English-speaking mothers and their four-, six- or eight-year-old children to discuss some stories about moral and physical disgust. Our preliminary findings show mothers and children do talk about disgust, but mainly about physical disgust and not so much about moral disgust.\n\nWhen we asked mothers and children to discuss moral issues, such as whether it is OK to play with a child who has stolen someone else’s snack, they linked this type of moral wrongdoing with the emotion of 2026 年 6 月大学英语四级考试真题(第 3 套)  4 anger and not disgust.\n\nDoes this mean that moral disgust does not exist? Some researchers suggest moral disgust exists in adults. Our findings suggest that moral disgust is either understood at a later age or is only used metaphorically, if at all, in children as old as eight years."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "After finding out details about a stranger, we mistakenly think that they also know about us. As a result, we act more honestly around them, according to a recent study in Nature.\n\nPast research has found that we tend to assume social relationships are reciprocal (相互的). Most of the time, this assumption is accurate: someone you think of as a friend will usually consider you a friend too. But sometimes our social ties are more one-sided: for example, you might learn something about a stranger who doesn’t know you at all. Researchers Anuj Shah and Michael LaForest wondered whether our tendency to believe that social ties are reciprocal could lead us to mistakenly feel that a stranger does actually know us.\n\nIn a series of lab-based studies, this is exactly what the researchers found. When we know about strangers, we erroneously think they also know about us. But the really interesting finding came when the researchers stepped out of the lab, to conduct a field experiment. The team developed leaflets (传单) 2026 年 6 月大学英语四级考试真题(第 3 套)  5 containing fairly ordinary information about local community police officers, such as their favourite food, hobbies, or reasons for joining the police force. They then sent out these leaflets to every apartment in a number of housing developments in disadvantaged areas. The officers themselves also dropped off cards to local residents containing similar information.\n\nTwo months later, the researchers surveyed residents at these housing developments as well as control areas that did not receive leaflets or outreach cards. Residents were asked to imagine that they had committed a crime and how likely it would be that local officers would find out about it. They also rated how well the officers in the area knew them.\n\nThe team found that residents of the developments that had received the leaflets believed it more likely that local officers would find out about illegal activity than residents of the control areas. Even more strikingly, the team found that immediately after the leaflet distribution, there were fewer criminal complaints and arrests in the areas around the developments that had received the leaflets than around the control developments."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What does the passage tell us about physical disgust?",
+      "options": {
+        "A": "It is an emotion as contrasted with thoughts.",
+        "B": "It is a concept beyond children’s understanding.",
+        "C": "It is a mechanism to keep us from being harmed.",
+        "D": "It is an experience gained from any form of danger."
+      },
+      "answer": "C",
+      "page": 5
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "How do some researchers perceive moral disgust?",
+      "options": {
+        "A": "It tends to appear in various forms of wrongdoing.",
+        "B": "It is just as annoying to people as physical disgust.",
+        "C": "It is a term used by common folk to describe anger.",
+        "D": "It stops people from doing anything morally wrong."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "Why does moral disgust appear quite late in children’s development?",
+      "options": {
+        "A": "It needs to be learnt through social interactions.",
+        "B": "They have little control over its learning process.",
+        "C": "It is too complex for them to acquire.",
+        "D": "Their parents seldom talk about emotions."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What did the author and his colleagues want to examine in their experiment?",
+      "options": {
+        "A": "What parents tell children against moral wrongdoing.",
+        "B": "What parents and children link moral wrongdoing to.",
+        "C": "How moral disgust is seen by children aged 4, 6 and 8.",
+        "D": "How disgust is discussed between parents and children."
+      },
+      "answer": "D",
+      "page": 5
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What can we infer about moral disgust from the author and his colleagues’ findings?",
+      "options": {
+        "A": "It is a notion hardly comprehensible to children.",
+        "B": "It rarely exists in children younger than eight.",
+        "C": "It is a term most parents use when talking to children.",
+        "D": "It exists in adults with a strong sense of justice."
+      },
+      "answer": "A",
+      "page": 5
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "What is the finding of a recent study in Nature?",
+      "options": {
+        "A": "People are more honest with those who know them than with total strangers.",
+        "B": "People we want to have detailed information about are keen to know about us.",
+        "C": "People who get to know about a person wrongly assume the person knows them too.",
+        "D": "People who are familiar with each other tend to behave honestly in their everyday dealings."
+      },
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "What does the passage say about the assumption that social relationships are reciprocal?",
+      "options": {
+        "A": "It is more the exception than the rule.",
+        "C": "It does not apply to complex relationships.",
+        "B": "It does not hold true in every situation.",
+        "D": "It is more accurate in one-sided social ties."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What did Anuj Shah and Michael LaForest want to find out about the belief that social relationships are\nreciprocal?",
+      "options": {
+        "A": "Whether it may resolve misunderstandings about social ties.",
+        "B": "Whether it could help develop one’s relationships with strangers.",
+        "C": "Whether it could help strengthen interpersonal relationships.",
+        "D": "Whether it may lead to false assumptions about a stranger."
+      },
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "When did Anuj Shah and Michael LaForest find something really interesting in their research?",
+      "options": {
+        "A": "During lab-based studies.",
+        "C": "While investigating local residents’ crime.",
+        "B": "During a field experiment.",
+        "D": "While talking to police officers nearby."
+      },
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "What happened in the areas around the housing developments subjected to the studies?",
+      "options": {
+        "A": "They saw fewer crimes than the control developments.",
+        "B": "They witnessed a swifter elimination of illegal activities.",
+        "C": "Local police responded more quickly to criminal complaints than before.",
+        "D": "Local police related better to residents there than to those in other areas."
+      },
+      "answer": "A",
+      "page": 6
+    }
+  ]
+}

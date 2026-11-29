@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2022,
+    "month": 12,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2022-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Part of its dam wall collapsed.",
+        "B": "It released a lot of harmful gases.",
+        "C": "It was destroyed by an earthquake.",
+        "D": "Some miners were trapped underground."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "It posed a safety threat to the miners.",
+        "B": "It caused damage too heavy to assess.",
+        "C": "It brought the mine's operations to a halt.",
+        "D": "It was followed by two more earthquakes."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It prepared beds for all the six new citizens.",
+        "B": "It assigned a team of doctors for each expected baby.",
+        "C": "It made ample preparations for various possibilities.",
+        "D": "It brought in the most advanced instruments."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "They had to undergo 2-3 physical checkups.",
+        "B": "They were all of normal size except the sixth.",
+        "C": "They could go home together with their mother a day later.",
+        "D": "They needed to stay in the hospital for a couple of months."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It is owned by the local government.",
+        "B": "It has been turned into a public park.",
+        "C": "It has been bought by an American.",
+        "D": "It is a perfect tourist destination."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Its seafood.",
+        "B": "Its unusual coastline.",
+        "C": "Its unspoiled beaches.",
+        "D": "Its architecture."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It has an unmatched location.",
+        "B": "It is worth over 18 million euros.",
+        "C": "It has beautiful weather all year round.",
+        "D": "It is an ideal place to meet famous stars."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She has been attending some group classes.",
+        "B": "She has registered for two new gym classes.",
+        "C": "She became a member of the gym two months ago.",
+        "D": "She is entitled to a discount on all the gym exercises"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Considering the promotion of its regular classes.",
+        "B": "Taking measures to expand its exercise programs.",
+        "C": "Recruiting coaches for hot yoga and advanced spinning.",
+        "D": "Offering existing members a discount off two new classes."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She missed the deadline for the l0-week course.",
+        "B": "She missed out on the gym's general discount.",
+        "C": "She didn't sign up for membership in time.",
+        "D": "She wasn't so much interested in hot yoga."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She doesn't want to reveal her card details over the phone.",
+        "B": "She doesn't think it wise to pay before attending any class.",
+        "C": "She might have to cancel her registration any minute.",
+        "D": "She prefers to have the fee added to her monthly bill."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "To make investments.",
+        "B": "To sign a business contract.",
+        "C": "To research new markets.",
+        "D": "To open a new office."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Dubai.",
+        "B": "Beijing.",
+        "C": "Amsterdam.",
+        "D": "Earl's Court."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Rent a bike for him to get around the town.",
+        "B": "Reserve a meeting room in the head office.",
+        "C": "Help him prepare his presentation.",
+        "D": "Send him a map of the hotel area."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Bring his projector.",
+        "B": "Keep all his receipts.",
+        "C": "Submit his claims form.",
+        "D": "Pay with his credit card."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Whether a country's educational level is linked to women's rights.",
+        "B": "Whether women's rights are making good progress around the world.",
+        "C": "Whether a country's protection of women's rights is related to its public health.",
+        "D": "Whether women's rights are more often overlooked in less-developed countries."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Their people still have better health if women's rights are respected.",
+        "B": "They must make efforts to increase women's access to health care.",
+        "C": "Their people tend to attach importance to women's rights.",
+        "D": "They need to invest more in hospital staff and facilities."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Their link with a country's public health.",
+        "B": "Their potential impact on social progress.",
+        "C": "Their value to a country's international image.",
+        "D": "Their positive effect on economic development."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It creates a wonderful setting for dating.",
+        "B": "It may cause strange physical reactions.",
+        "C": "It turns parks into picnic sites.",
+        "D": "It may result in a crowded beach."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Breathing difficulty.",
+        "B": "Bad breath.",
+        "C": "Excessive sweating.",
+        "D": "High blood pressure."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It protects people against bacteria.",
+        "B": "It enables people to build up endurance.",
+        "C": "It accelerates people's blood circulation.",
+        "D": "It provides people with extra energy."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They are more likely to win in combat sports.",
+        "B": "They are in the minority among the population.",
+        "C": "They have a higher chance of joining sports teams.",
+        "D": "They have more disadvantages in getting ahead."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Their brain is more powerful than that of right-handed people.",
+        "B": "The left side of their brain is more powerful than its right side.",
+        "C": "They tend to be a lot more aggressive than right-handed people.",
+        "D": "Their brain has a stronger connection between its two sides."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They have a larger brain.",
+        "B": "It still remains unknown.",
+        "C": "It is related to their genes.",
+        "D": "They are better at reasoning."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Teach them how to perform tasks with their right hand.",
+        "B": "Help them fully develop their mathematical abilities.",
+        "C": "Encourage them to play fast-paced interactive sports.",
+        "D": "Advise them to choose jobs that require quick reactions."
+      },
+      "answer": "C"
+    }
+  ]
+}

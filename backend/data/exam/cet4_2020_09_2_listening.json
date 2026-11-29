@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2020,
+    "month": 9,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2020-09-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Ship traffic in the Atlantic.",
+        "B": "Warm currents in the ocean.",
+        "C": "Exhaust from cars in Europe.",
+        "D": "Particles emitted by power plants."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "They need to be taken seriously.",
+        "B": "They have a huge effect on fishery.",
+        "C": "They might be causing trouble to air flights.",
+        "D": "They may be affecting the world's climate."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "To appeal for higher wages.",
+        "B": "To demand better health care.",
+        "C": "To call for a permanent security guard.",
+        "D": "To dismiss the bad-tempered supervisor."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It had already taken strong action.",
+        "B": "It would put customers' needs first.",
+        "C": "It would take their appeal seriously",
+        "D": "It was seeking help from the police."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "The road was flooded.",
+        "B": "The road was blocked.",
+        "C": "The road was frozen with snow.",
+        "D": "The road was covered with spilled gas."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "A truck plunged into a pool of liquid chocolate.",
+        "B": "The heavy snow made driving very difficult.",
+        "C": "The truck driver dozed off while driving.",
+        "D": "A truck hit a barrier and overturned."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It was a long time before the cleanup was finished.",
+        "B": "It was a hard task to remove the spilled substance.",
+        "C": "It was fortunate that no passenger got injured.",
+        "D": "It was difficult to contact the manufacturer.\n四级2020年25"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She wanted to save for a new phone.",
+        "B": "She found it much safer to use cash.",
+        "C": "She could enjoy discounts with cash.",
+        "D": "She had been cheated using phone apps"
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "They can save a lot more time and trouble.",
+        "B": "They find it less difficult to make purchases.",
+        "C": "They derive greater pleasure from buying things.",
+        "D": "They are less aware of the value of their money."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "More valuable items.",
+        "B": "More non-essential things.",
+        "C": "Everyday necessities.",
+        "D": "Electronic devices."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "It can improve shopping efficiency.",
+        "B": "It is altering the way of shopping.",
+        "C": "It may lead to excessive spending.",
+        "D": "It appeals more to younger people."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "He wanted to order some wooden furniture.",
+        "B": "He had to change the furniture delivery time.",
+        "C": "He had a problem with the furniture delivered.",
+        "D": "He wanted the furniture store to give him a refund."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Send the furniture back to the store.",
+        "B": "Describe the furniture he received.",
+        "C": "Collect the furniture he ordered.",
+        "D": "Buy another brand of furniture."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Correct their mistake.",
+        "B": "Improve their service.",
+        "C": "Apologize to his wife.",
+        "D": "Give the money back"
+      },
+      "answer": "A"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "She recommended a new style.",
+        "B": "She offered some gift to the man.",
+        "C": "She apologized to the man once more.",
+        "D": "She checked all the items with the man."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Reading books of wisdom.",
+        "B": "Tidying up one's home.",
+        "C": "Sharing with others.",
+        "D": "Donating to charity."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Things that make one happy.",
+        "B": "Things that are becoming rare.",
+        "C": "Things that occupy little space.",
+        "D": "Things that cost a lot of money."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "It joined the city's clean-up campaign.",
+        "B": "It sold as many as fifty boxes of books.",
+        "C": "It received an incredibly large number of donated books.",
+        "D": "It did little business because of the unusual cold weather.\n四级2020年26"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Give free meals to the homeless.",
+        "B": "Provide shelter for the homeless.",
+        "C": "Help the vulnerable to cook lunches.",
+        "D": "Call for change in the local government."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Strengthen co-operation.",
+        "B": "Promote understanding.",
+        "C": "Win national support.",
+        "D": "Follow his example."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Spreading news of his deeds.",
+        "B": "Writing him thank-you notes.",
+        "C": "Following the example he sets.",
+        "D": "Sending him hand-made bags."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "To solve word search puzzles.",
+        "B": "To send smartphone messages.",
+        "C": "To test their eyesight using a phone app.",
+        "D": "To install some audio equipment in a lab."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They could not go on until the ringing stopped.",
+        "B": "They could no longer concentrate on their task.",
+        "C": "They grabbed the phone and called back right away.",
+        "D": "They asked their experimenter to hang up the phone."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "A rise in emotional problems.",
+        "B": "A decline in sports activities.",
+        "C": "A reduction in the amount of sleep.",
+        "D": "A decline in academic performance."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Protect the eyesight of the younger generation.",
+        "B": "Take effective measures to raise productivity.",
+        "C": "Realize the disruptive effects of technology.",
+        "D": "Ensure they have sufficient sleep every day."
+      },
+      "answer": "C"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2023,
+    "month": 3,
+    "set_no": 3,
+    "answer_source": "ref/cet4_v2.db:2023-03-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": []
+}

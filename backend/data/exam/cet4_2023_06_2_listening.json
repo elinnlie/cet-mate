@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2023,
+    "month": 6,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2023-06-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "A man was bitten by a snake.",
+        "B": "A man was taken to a hospital.",
+        "C": "A man kept a 4-foot snake as a pet.",
+        "D": "A man fell off his toilet seat."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Where the snake had been taken.",
+        "B": "Whether the snake was infected.",
+        "C": "How the snake was captured.",
+        "D": "Who owned the snake."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Taking her trash out in fancy dresses.",
+        "B": "Amusing herself by going to ball parties.",
+        "C": "Sharing her photos with famous movie stars.",
+        "D": "Posting her daughter's photos on social media."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "To make herself popular.",
+        "B": "To amuse people.",
+        "C": "To please her daughter.",
+        "D": "To record her achievements."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Eat as much as they want for $10.",
+        "B": "Have a chance of winning a $ 100 prize.",
+        "C": "Have a meal even if they have no money.",
+        "D": "Get a free meal after answering some questions."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It was brought up by two staffers.",
+        "B": "It helped to popularize her restaurant.",
+        "C": "It originated from a donation to her staff.",
+        "D": "It was suggested by some of her customers."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Fifty customers have offered donations.",
+        "B": "More people have been giving than taking.",
+        "C": "Many people have come to eat at the restaurant.",
+        "D": "Most staffers have received messages of kindness."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "He is a psychologist.",
+        "B": "He is a famous writer.",
+        "C": "He is a host for a TV program.",
+        "D": "He is a primary school teacher."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Why social media accounts vanish without a trace.",
+        "B": "Why parents raise their children in different ways.",
+        "C": "Why people fail to respond to emails promptly.",
+        "D": "Why friends break off contact all of a sudden."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "They simply shut themselves down.",
+        "B": "They avoid showing their emotions.",
+        "C": "They scream to get their parents back.",
+        "D": "They attempt to ignore the whole situation."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "They may regard any difference as the end of a relationship.",
+        "B": "They are on better terms with friends and romantic partners.",
+        "C": "They try to express their feelings and thoughts effectively.",
+        "D": "They attach more value to their relationships with others."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Their price.",
+        "B": "Their color.",
+        "C": "Their quality.",
+        "D": "Their design."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Jeans are a typical American garment.",
+        "B": ". America makes the best-known brands of jeans.",
+        "C": "America has the best weaving tools in the world.",
+        "D": "Jeans are available in a greater variety in America."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "They are artificial.",
+        "B": "They are natural.",
+        "C": "They are unique.",
+        "D": "They are special."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "They are for casual wearing.",
+        "B": "They are popular with boys.",
+        "C": "They are much too pricey.",
+        "D": "They are worth the price."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "He desires more in life.",
+        "B": "He wants to see it again.",
+        "C": "He feels as inspired as other audience members.",
+        "D": "He longs to become a superstar himself."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "It is rather unrealistic.",
+        "B": "It is extremely artistic.",
+        "C": "It is somewhat complicated.",
+        "D": "It is relatively predictable."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They are biased against women.",
+        "B": "They are basically misleading.",
+        "C": "They are full of shootings.",
+        "D": "They are too simple."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It can highlight leadership.",
+        "B": "It can help connect people.",
+        "C": "It is a means to inspire creative thinking.",
+        "D": "It is an intuitive way to solidify friendship."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Allow them to recite data points.",
+        "B": "Make them more open to learning.",
+        "C": "Enable them to remember the main idea.",
+        "D": "Stimulate them to engage in discussions."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Inspire listeners' imagination.",
+        "B": "Enrich their own experience.",
+        "C": "Convey fundamental values.",
+        "D": "Explain insightful ideas."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Immigrants outnumber U.S.-born Americans.",
+        "B": "Immigrants have been contributing to the U.S.",
+        "C": "Another wave of immigrants is hitting the U.S.",
+        "D": "The number of immigrants to the U.S. is declining."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "More of them expect their children to succeed in business.",
+        "B": "They have fewer chances to be hired by U.S. companies.",
+        "C": "They have founded most Fortune 500 companies.",
+        "D": "More of them are successful business people."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They have higher installment loan debt than native-born Americans.",
+        "B": "Nineteen percent of them borrow money from friends and family.",
+        "C": "Their level of debt is lower than that of native-born Americans.",
+        "D": "Thirty-four percent of them use credit for their daily purchases."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Keep their traditional values and old habits.",
+        "B": "Find employment in competitive businesses.",
+        "C": "Borrow money from financial institutions.",
+        "D": "Collaborate with native-born Americans."
+      },
+      "answer": "A"
+    }
+  ]
+}

@@ -10,6 +10,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from extra_answers import merge
+
 DATA = Path(__file__).parent / "data" / "exam"
 PAPERS = DATA / "papers"
 REF_DB = DATA / "ref" / "cet4_v2.db"
@@ -67,7 +69,7 @@ def load_answers() -> dict[str, dict[int, str]]:
     for source, no, ans in rows:
         out.setdefault(source, {})[no] = ans
     db.close()
-    return out
+    return merge(out)
 
 
 def extract(pdf: Path) -> dict:
@@ -165,12 +167,20 @@ def main() -> None:
         for (key, no), ans in MANUAL_ANSWERS.items():
             if key == ref_key:
                 answers[no] = ans
-        data = extract(pdf)
-        errs = validate(pdf.name, data, answers)
-        if errs:
+        try:
+            data = extract(pdf)
+            errs = validate(pdf.name, data, answers)
+            if errs:
+                failed += 1
+                for e in errs:
+                    print("FAIL", e)
+                continue
+            for q in data["questions"]:
+                if q["no"] not in answers:
+                    raise ValueError(f"缺答案 {q['no']}")
+        except Exception as exc:
             failed += 1
-            for e in errs:
-                print("FAIL", e)
+            print("FAIL", pdf.name, type(exc).__name__, exc)
             continue
 
         cn_month = f"{month}月"

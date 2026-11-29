@@ -10,6 +10,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from extra_answers import merge
+
 DATA = Path(__file__).parent / "data" / "exam"
 PAPERS = DATA / "papers"
 REF_DB = DATA / "ref" / "cet4_v2.db"
@@ -55,12 +57,12 @@ def load_answers() -> dict[str, dict[int, str]]:
     out: dict[str, dict[int, str]] = {}
     for source, no, ans in rows:
         out.setdefault(source, {})[no] = ans.strip().upper()
-    return out
+    return merge(out)
 
 
 def page_of(pages: list[str], no: int, kind: str) -> int | None:
     pat = (
-        re.compile(r"_{2,}\s*%d\s*_{2,}" % no)
+        re.compile(r"(?:_{2,}\s*%d\s*_{2,}|(?<!\d)%d(?!\d))" % (no, no))
         if kind == "cloze"
         else re.compile(r"(?m)^[ \t]*%d[.]?[ \t]*(?=[A-Z])" % no)
     )
@@ -147,6 +149,9 @@ def extract(pdf: Path) -> dict:
     if not bank_start:
         raise ValueError("找不到词库 A)")
     passage_raw = body[: bank_start.start()]
+    if "____" not in passage_raw:
+        for no in range(26, 36):
+            passage_raw = re.sub(r"(?<!\d)%d(?!\d)" % no, "____%d____" % no, passage_raw)
     bank = parse_bank(body[bank_start.start() :])
     passage = numbered_markers(reflow(passage_raw))
     stems = cloze_stems(passage_raw)

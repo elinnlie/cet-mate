@@ -1,0 +1,230 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2026,
+    "month": 6,
+    "set_no": 1,
+    "title": "2026年6月大学英语四级真题（第一套）",
+    "source_pdf": "cet4_2026_06_1.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2026-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "cloze",
+      "title": "选词填空",
+      "question_type": "选词填空",
+      "from_no": 26,
+      "to_no": 35
+    },
+    {
+      "code": "matching",
+      "title": "长篇阅读匹配",
+      "question_type": "长篇阅读匹配",
+      "from_no": 36,
+      "to_no": 45
+    }
+  ],
+  "materials": [
+    {
+      "key": "cloze_passage",
+      "kind": "cloze_passage",
+      "title": "Cloze Passage",
+      "content": "One of the biggest controversies over the Industrial Revolution is how it affected the working class. The oldest debates were over whether the standards of living rose or fell. Those that believed they fell claimed that the capitalists ____26____ every ounce of surplus they could from the working class. Those that believed the standards of living rose claimed that the environment was consumer-friendly, with more and more goods ____27____ to the working class every year. Today’s historians agree that overall, the standards of living ____28____ . They do not agree, however, on when this improvement ____29____ . 2026 年 6 月大学英语四级考试真题(第 1 套) 3 In an effort to solve this controversy, historians have attempted to define ____30____ what “standard of living” means. They all seem to agree that it should mean happiness, but happiness is impossible to measure. Instead, historians ____31____ use “real income” as the measure for the standards of living. Real income is money ____32____ and then adjusted according to the cost of living. However, it does not take into account unemployment, pollution, health, life expectancy, or free time. After ____33____ debate and analysis of the average income, historians have agreed to disagree on whether there was rapid or slow economic growth during the Industrial Revolution. Instead, they have decided to ____34____ how the Industrial Revolution was affected by other events. They have determined that the Industrial Revolution had an overall positive ____35____ , but it quite possibly was neutralized by negative events such as wars, high taxes, and rapid population growth."
+    },
+    {
+      "key": "word_bank",
+      "kind": "word_bank",
+      "title": "Word Bank",
+      "content": "A. available\nB. deteriorating\nC. earned\nD. effect\nE. enhance\nF. exactly\nG. exhausting\nH. experience\nI. increased\nJ. interpret\nK. occurred\nL. peculiar\nM. probably\nN. squeezed\nO. typically"
+    },
+    {
+      "key": "matching_passage",
+      "kind": "matching_passage",
+      "title": "Matching Passage",
+      "content": "The Star Quality of New Zealand’s Great Barrier Island\n\nA) I was glad I had such terrible jetlag. Wide awake at 3:30 am with our nine-year-old daughter on our lodge balcony, I stared for hours at the most incredible night sky I’ve ever seen before the dawn slowly started to rub out the stars on the horizon and the multiple shooting stars faded away.\n\nB) We were going to my wife’s big family reunion in Auckland, New Zealand, but when we found out that Great Barrier Island, just off the coast, had been recently awarded Dark Sky Sanctuary status—a typically remote area that has an “exceptional or distinguished quality of starry nights”—we thought it would be the perfect place to relax before our busy schedule. It’s the first island and only the fourth location in the world to achieve this status.\n\nC) After a 28-hour flight with two travel-sick children, our hearts sank when we saw the tiny twin engine 10-seater that was to take us the 90 km across the Hauraki Gulf to Great Barrier Island. But we needn’t have worried. Whether it was the gravity force of the plane climbing or the noise of the engine, it put our three-year-old daughter instantly to sleep until we bumped down on the grass at Claris Airport. Our first empty sick bag against all the odds... Things were looking up.\n\nD) Great Barrier Island has no public facilities and the 950 people living there (though only about half permanently) rely on solar and wind energy, and bottled gas for cooking. There are no streetlights. There are no cash machines or banks. The police force comprises a husband and wife, and there’s one postman. It’s not just the lack of light but the lack of noise that’s so delightful on this unique and gorgeous scene. It was first discovered by East Polynesians about 700 years ago and the Maori name for the island is Aotea. Captain Cook gave the island its European name, because it acts as a barrier between the Pacific and the Hauraki Gulf. 2026 年 6 月大学英语四级考试真题(第 1 套) 4\n\nE) The climate here is subtropical (亚热带的) like Auckland’s. The island boasts a beautiful wilderness with dense forests, glorious, unspoilt sandy beaches and plenty of bays and a few mountainous areas where there are good walking tracks among the wetlands and valleys. You can birdwatch, dive, surf and boat. The best beaches are on the eastern side of the island where the surf is better, too. The sheltered western side is where you'll find the best diving and boating. Lots of people come here for the fantastic fishing spots around the island. Like a lot of spots in New Zealand, there are whale- watching trips and you might just catch sight of sharks.\n\nF) It’s rare to find an island that really does feel undiscovered—but this is it. When one of my wife’s relations, who comes here regularly, found out that we’d been there, he whispered to us, only half- joking: “Shh—don’t tell anyone!” The locals are a relaxed and friendly bunch—a lot of them told us that it’s like what Waiheke Island (now in effect a suburb of Auckland) was in the 1970s when it was a commune of artists and people wanting to escape the city.\n\nG) Our guide for some of our stay was the inestimable Hilde Hoven, a Dark Sky ambassador who runs Good Heavens with Deborah Kilgallon and Orla Cumisky. They bring their Dobsonian telescope and beanbags (it’s hard work staring up wide-eyed in wonder without neck support) and, our elder daughter was glad to hear, hot chocolate to wherever you are on the island. “It’s odd but when the light readings were done,” said Hilde, explaining how the island was awarded its special status, “they found there was more light pollution on the northern side coming from Fiji, which is about 3,000 km away, than Auckland to the south. It’s pretty dark!”\n\nH) Beginning their astronomical PowerPoint demonstration using a green laser pointer, Hilde and Orla showed us the Messier 4 spherical cluster (星团) with white dwarf stars (白矮星), Saturn and its rings, the Southern Cross and the Milky Way, which stretched across the sky. Our daughter was especially taken with Hilde’s narrating of the Maori myth of Maui’s fish hook to explain the shape of Scorpius. In the fable, Maui hauled the North Island of New Zealand from the bottom of the ocean with his hook.\n\nI) We stayed at Mount St Paul’s Estate, a luxurious lodge run by the friendly Chris and Teara, both from Canada. Teara used to be a chef at the Langham in Auckland and so dinner, eaten around a huge circular table (made of one of the most ancient trees in the world), was every bit as mouth-watering as you'd expect. Eating pancakes on the balcony overlooking the unspoilt white sandy beach was a great way to start the day.\n\nJ) Another highlight was an hour-long walk to Kaitoke hot pools in the centre of the island, through wetlands and a forest, where we whiled away a good hour sitting in the pools shaded from the heat by layers of delicate umbrella-like plants.\n\nK) We also loved visiting the potter (陶艺家) Sarah Harrison, who showed us round her studio at Shoal Bay harbour, and her many pots and jugs, plates and bowls and colourful mosaics (马赛克). In her work, she also uses a lot of materials found on the beach. Our elder daughter loved the gorgeous hidden pool at Medlands beach where the water is separated from the sea in a private rock pool. Other high points were the ancient pohutukawa trees and the incredible views of Okiwi Basin and Whangapoua beach from the top of Windy Canyon, just a 10-minute hike through a narrow valley up some steep wooden steps on the eastern side of the island.\n\nL) Apparently the island council turned down famous musician Paul McCartney’s application to buy a property at Great Barrier Island because of the unwelcome attention he would have brought. You can see why he wanted to come here; equally, the island knows exactly what kind of star watching it prefers. 2026 年 6 月大学英语四级考试真题(第 1 套) 5"
+    }
+  ],
+  "questions": [
+    {
+      "no": 26,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Those that believed they fell claimed that the capitalists ____ every ounce of surplus they could from the working class.",
+      "options": {},
+      "answer": "N",
+      "page": 3
+    },
+    {
+      "no": 27,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Those that believed the standards of living rose claimed that the environment was consumer-friendly, with more and more goods ____ to the working class every year.",
+      "options": {},
+      "answer": "A",
+      "page": 3
+    },
+    {
+      "no": 28,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Today’s historians agree that overall, the standards of living ____ .",
+      "options": {},
+      "answer": "I",
+      "page": 3
+    },
+    {
+      "no": 29,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "They do not agree, however, on when this improvement ____ . 2026 年 6 月大学英语四级考试真题(第 1 套) 3 In an effort to solve this controversy, historians have attempted to define ____ what “standard of living” means.",
+      "options": {},
+      "answer": "K",
+      "page": 3
+    },
+    {
+      "no": 30,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "They do not agree, however, on when this improvement ____ . 2026 年 6 月大学英语四级考试真题(第 1 套) 3 In an effort to solve this controversy, historians have attempted to define ____ what “standard of living” means.",
+      "options": {},
+      "answer": "F",
+      "page": 1
+    },
+    {
+      "no": 31,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Instead, historians ____ use “real income” as the measure for the standards of living.",
+      "options": {},
+      "answer": "O",
+      "page": 4
+    },
+    {
+      "no": 32,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Real income is money ____ and then adjusted according to the cost of living.",
+      "options": {},
+      "answer": "C",
+      "page": 4
+    },
+    {
+      "no": 33,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "After ____ debate and analysis of the average income, historians have agreed to disagree on whether there was rapid or slow economic growth during the Industrial Revolution.",
+      "options": {},
+      "answer": "G",
+      "page": 4
+    },
+    {
+      "no": 34,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "Instead, they have decided to ____ how the Industrial Revolution was affected by other events.",
+      "options": {},
+      "answer": "J",
+      "page": 4
+    },
+    {
+      "no": 35,
+      "section": "cloze",
+      "material": "cloze_passage",
+      "stem": "They have determined that the Industrial Revolution had an overall positive ____ , but it quite possibly was neutralized by negative events such as wars, high taxes, and rapid population growth.",
+      "options": {},
+      "answer": "D",
+      "page": 4
+    },
+    {
+      "no": 36,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "The author’s daughter slept throughout the last leg of their flight to Great Barrier Island.",
+      "options": {},
+      "answer": "C",
+      "page": 6
+    },
+    {
+      "no": 37,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "The lodge where the author stayed provided very delicious food.",
+      "options": {},
+      "answer": "I",
+      "page": 6
+    },
+    {
+      "no": 38,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Many people are attracted to Great Barrier Island because of the incredible fishing sites around it.",
+      "options": {},
+      "answer": "E",
+      "page": 6
+    },
+    {
+      "no": 39,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "A well-known artist failed to purchase a house on Great Barrier Island.",
+      "options": {},
+      "answer": "L",
+      "page": 6
+    },
+    {
+      "no": 40,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Unable to fall asleep after a long flight, the author was pleased to enjoy the most gorgeous view of the night sky in his life.",
+      "options": {},
+      "answer": "A",
+      "page": 6
+    },
+    {
+      "no": 41,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Great Barrier Island is compared to another island which attracted a lot of artists and people who wished to stay away from city life half a century ago.",
+      "options": {},
+      "answer": "F",
+      "page": 6
+    },
+    {
+      "no": 42,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "One most memorable part of the author’s visit to Great Barrier Island was a one-hour walk to its centre’s hot springs.",
+      "options": {},
+      "answer": "J",
+      "page": 6
+    },
+    {
+      "no": 43,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Great Barrier Island has officially been recognized for its extraordinary starry nights.",
+      "options": {},
+      "answer": "B",
+      "page": 6
+    },
+    {
+      "no": 44,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "Great Barrier Island is not connected to any public power supply lines.",
+      "options": {},
+      "answer": "D",
+      "page": 6
+    },
+    {
+      "no": 45,
+      "section": "matching",
+      "material": "matching_passage",
+      "stem": "It is strange that light pollution on Great Barrier Island mainly comes from a faraway island to the north.",
+      "options": {},
+      "answer": "G",
+      "page": 6
+    }
+  ]
+}

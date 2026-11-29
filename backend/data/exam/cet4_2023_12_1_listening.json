@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2023,
+    "month": 12,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2023-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Their brains work in harmony.",
+        "B": "They are generally the same age.",
+        "C": "Their interests are quite similar.",
+        "D": "They have the same ethnic background."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "It can be touching.",
+        "B": "It is hard to predict.",
+        "C": "It can work both ways.",
+        "D": "It resembles family ties."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Search for their half-brothers.",
+        "B": "Identify their biological fathers.",
+        "C": "Find out more about their ancestry.",
+        "D": "See whether they are actually related."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "They were both given up for adoption.",
+        "B": "They were born to the same mother.",
+        "C": "They flew 737 airplanes as pilots.",
+        "D": "They were both 60 years of age."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "One of his friends was caught littering.",
+        "B": "Other tourists refused to join in the cleanup.",
+        "C": "The beautiful beach was spoiled with lots of trash.",
+        "D": "The kilometer-long beach was practically deserted."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "A passerby.",
+        "B": "A local woman.",
+        "C": "The beach authorities.",
+        "D": "One of the five tourists."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "The tourists' good deed was not noticed by the locals.",
+        "B": "Some natives were selling poor-quality food to tourists.",
+        "C": "The number of tourists to the beach is on a steady decline.",
+        "D": "It was tourists not natives who were cleaning up the beach."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "He has to play football with workmates.",
+        "B": "He has got some books to read.",
+        "C": "He is going to visit a friend.",
+        "D": "He is physically unfit for it."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "To teach kids about animal protection.",
+        "B": "To learn how popular zoos could be.",
+        "C": "To see some rare animals in cages.",
+        "D": "To give her little nephew a treat."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "He enjoys excellent health.",
+        "B": "He is keen on extreme sports.",
+        "C": "He coaches tennis players every week.",
+        "D": "He spends most of his time in the gym."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Tending to his swollen ankle.",
+        "B": "Concentrating on reading.",
+        "C": "Writing three book reports.",
+        "D": "Planning Christmas celebrations."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "It is being debated by hundreds of retirees.",
+        "B": "It is attracting many people's attention.",
+        "C": "It partly records his own experience.",
+        "D": "It argues for postponing retirement."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "One should foresee a financial crisis.",
+        "B": "One should trust financial planners' figures.",
+        "C": "One should have one million dollars to retire.",
+        "D": "One should start saving as early as possible."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "It doesn't need to be permanent.",
+        "B": "It shouldn't be considered risky.",
+        "C": "It helps to reduce travel expenses.",
+        "D": "It is the way to quit a job one hates."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "By keeping close contact with one's employers.",
+        "B": "By retiring when one reaches sixty years old.",
+        "C": "By investing half of one's monthly income.",
+        "D": "By following the counsel of financial planners."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They tended to be easily anticipated by those belonging to their own race.",
+        "B": "They tended to be arbitrarily judged by individuals of opposing groups.",
+        "C": "They were readily shared among members of the same social or racial group.",
+        "D": "They were influenced by the presence of someone from an outsider group."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "When they tried to make a positive impression on the researchers.",
+        "B": "When an unknown student from another university was present.",
+        "C": "When an experimenter from the research team took notice.",
+        "D": "When they were offered both candy and fruit as a snack."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "By advertising its social benefits.",
+        "B": "By teaching consumers diet strategies.",
+        "C": "By supporting struggling consumers.",
+        "D": "By maintaining its positive image."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "The academic and learning issues struggling students encounter.",
+        "B": "The risk students face due to a history of mental health problems.",
+        "C": "The effect of interacting with therapy dogs on students under pressure.",
+        "D": "The work universities are doing to help students succeed academically."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Their communicative skills.",
+        "B": "Their executive functioning.",
+        "C": "Their academic networking.",
+        "D": "Their leadership capacities."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Rid students of their anxiety.",
+        "B": "Add to some students' stress.",
+        "C": "Contribute little to typical students' success.",
+        "D": "Help students with mental issues pull through."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Work hard and plan carefully.",
+        "B": "Attempt to succeed at any cost.",
+        "C": "Aim high and expect great results.",
+        "D": "Remain optimistic even in difficulty."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Regarding failure as something inevitable.",
+        "B": "Trying out innovative marketing strategies.",
+        "C": "Venturing into sectors never explored before.",
+        "D": "Being willing to experiment with novel ideas."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Expect future success so as to move forward.",
+        "B": "Learn from our failure and forge ahead.",
+        "C": "Distinguish between good and bad risks.",
+        "D": "Examine our strategies and find out weaknesses."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Fresher offers.",
+        "B": "Safer operation.",
+        "C": "More challenges.",
+        "D": "Less competition."
+      },
+      "answer": "D"
+    }
+  ]
+}

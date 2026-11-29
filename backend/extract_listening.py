@@ -1,7 +1,7 @@
 """从 12 套四级真题文本层 PDF 提取听力题 1-25，答案取自参考库 ref/cet4_v2.db。
 
 卷面只有选项和问题导语，听力问题本身仅在音频中，故题干存导语。
-第三套卷官方不提供听力题，输出 questions 为空。
+第三套卷 PDF 不含听力部分，从参考库按题号补题目、选项与答案。
 用法: python extract_listening.py
 输出: data/exam/cet4_<year>_<month>_<set>_listening.json
 """
@@ -11,6 +11,8 @@ import sqlite3
 from pathlib import Path
 
 from pypdf import PdfReader
+
+from extra_answers import merge
 
 DATA = Path(__file__).parent / "data" / "exam"
 PAPERS = DATA / "papers"
@@ -37,21 +39,53 @@ def load_answers() -> dict[str, dict[int, str]]:
     out: dict[str, dict[int, str]] = {}
     for source, no, ans in rows:
         out.setdefault(source, {})[no] = ans
-    return out
+    return merge(out)
 
 
-def extract(pdf: Path, answers: dict[int, str]) -> dict:
+def from_ref(ref_key: str) -> dict:
+    db = sqlite3.connect(REF_DB)
+    groups = {
+        gid: title.replace("Listening: ", "")
+        for gid, title in db.execute(
+            "select id, title from question_group where source_file=? and group_type='listening'",
+            (ref_key,),
+        )
+    }
+    questions = []
+    for qid, no, ans, gid in db.execute(
+        "select q.id, q.q_number, q.correct_answer, q.group_id from question q "
+        "join question_group g on g.id=q.group_id where g.source_file=? "
+        "and g.group_type='listening' and q.q_number between 1 and 25 order by q.q_number",
+        (ref_key,),
+    ):
+        options = {
+            label: norm(text)
+            for label, text in db.execute(
+                "select label, text from option where question_id=?", (qid,)
+            )
+        }
+        questions.append({
+            "no": no,
+            "intro": groups.get(gid, ""),
+            "options": options,
+            "answer": ans,
+        })
+    db.close()
+    return {"questions": questions, "audio": None}
+
+
+def extract(pdf: Path, answers: dict[int, str], ref_key: str) -> dict:
     reader = PdfReader(str(pdf))
     text = "\n".join((p.extract_text() or "") for p in reader.pages)
     i, j = text.find("Part II"), text.find("Part III")
     if i < 0 or j < 0:
-        raise ValueError(f"{pdf.name}: 找不到 Part II/III 锚点")
+        return from_ref(ref_key)
     seg = text[i:j]
 
     marks = list(MARK.finditer(seg))
     nos = [int(m.group(1)) for m in marks]
     if not nos:
-        return {"questions": [], "audio": None}
+        return from_ref(ref_key)
 
     if sorted(set(nos)) != list(range(1, 26)):
         raise ValueError(f"{pdf.name}: 听力题号异常 {sorted(set(nos))}")
@@ -119,7 +153,10 @@ def main() -> None:
         year, month, set_no = int(m.group(1)), int(m.group(2)), int(m.group(3))
         ref_key = f"{year}-{month:02d}-CET4-{set_no}.pdf"
         answers = answers_all.get(ref_key, {})
-        data = extract(pdf, answers)
+        if not any(n in answers for n in range(1, 26)):
+            print(f"SKIP {pdf.name}: 无听力答案")
+            continue
+        data = extract(pdf, answers, ref_key)
         errs = validate(pdf.name, data, answers)
         if errs:
             print("FAIL", pdf.name)

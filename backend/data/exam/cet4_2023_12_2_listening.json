@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2023,
+    "month": 12,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2023-12-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "He noticed the driver was too young to drive.",
+        "B": "He found there was no one sitting at the wheel.",
+        "C": "He thought something must be wrong with the driver.",
+        "D": "He saw the driver changing lanes much too frequently."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Buy a sports car.",
+        "B": "Drive across town.",
+        "C": "Leave California.",
+        "D": "Visit his sister."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "How they change the way we shop.",
+        "B": "How they alter human skeletons.",
+        "C": "How they cause increased headaches.",
+        "D": "How they affect our communication."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It loosens.",
+        "B": "It brightens.",
+        "C": "It hardens.",
+        "D": "It softens."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Create Internet pages for him.",
+        "B": "Ask a local pet shop to adopt him.",
+        "C": "Name an orange tree after him.",
+        "D": "Hold a birthday party for him."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "He is a bold and aggressive pet.",
+        "B": "He pays regular visits to village shops.",
+        "C": "He once bit a doctor's receptionist.",
+        "D": "He likes to sit on the hairdresser's chair."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "He is fond of luxury cat food.",
+        "B": "He likes to stay in villagers' houses.",
+        "C": "He knows everybody in the village.",
+        "D": "He often seeks food around her pub."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Who to order the food.",
+        "B": "Whether to have sandwiches.",
+        "C": "When to go for their meal.",
+        "D": "Where to have their lunch."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "In the shopping center nearby.",
+        "B": "In the expensive Italian style diner.",
+        "C": "At the Sandwich Place on Camden Street.",
+        "D": "At the American restaurant they frequent."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "There is to be a conference call.",
+        "B": "She has to meet with her boss then.",
+        "C": "There will be crowds of people waiting for her.",
+        "D": "She will have a photo taken with Brigette Clark."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She doesn't deem homemade soup tasty.",
+        "B": "She doesn't think his wife cooks well.",
+        "C": "She feels Jeremy would rather dine out.",
+        "D": "She has found the soup smells terrible."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "A landlady.",
+        "B": "A waitress.",
+        "C": "A receptionist.",
+        "D": "A saleswoman."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "He was involved in a terrible car accident last April.",
+        "B": "He has much difficulty getting up and down stairs.",
+        "C": "He is expected to undergo a knee operation.",
+        "D": "He prefers to stay next door to the children."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "To please his parents-in-law.",
+        "B": "To find the best trip for his kids.",
+        "C": "To satisfy his curiosity.",
+        "D": "To compare prices."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Visit a local art gallery.",
+        "B": "Go on a boat trip.",
+        "C": "Take some photos of the islands.",
+        "D": "Try her hand-made clothing."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They are more intelligent than many of us.",
+        "B": "They have already become our new friends.",
+        "C": "They have begun to affect our social behavior.",
+        "D": "They play increasingly more important roles."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Whether it might have any effect on the way we negotiate.",
+        "B": "Whether it might actually outperform human negotiators.",
+        "C": "Whether it can facilitate business transactions.",
+        "D": "Whether it can speed up legal procedures."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Choose to be tough.",
+        "B": "Sympathize with their opponent.",
+        "C": "Use deceptive strategies.",
+        "D": "Appear to be pleasant."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "They were perceived differently by some academics.",
+        "B": "They still existed six months after the course ended.",
+        "C": "They varied greatly among the course participants.",
+        "D": "They were only measurable within seven weeks."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "They can be easily seen among participants in a healthy weight range.",
+        "B": "They should be attributed to participants' change in diet behaviors.",
+        "C": "They are linked to cooking confidence and cooking satisfaction.",
+        "D": "They actually result from eating more fruits and vegetables."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Gender.",
+        "B": "Confidence.",
+        "C": "Health.",
+        "D": "Practice."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It keeps others away.",
+        "B": "It causes discomfort.",
+        "C": "It remains visible.",
+        "D": "It varies in size."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It makes us feel uncomfortable.",
+        "B": "It renders the acquaintance a stranger.",
+        "C": "It brings the acquaintance closer to us.",
+        "D": "It causes the bubble around us to vanish."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "In personal space.",
+        "B": "In social space.",
+        "C": "Within a distance of 18 inches.",
+        "D": "Over 2 feet away from one another."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "When we begin to feel fear.",
+        "B": "When we develop a sense of space.",
+        "C": "When we are 3 or 4 years old.",
+        "D": "When we enter our teens."
+      },
+      "answer": "D"
+    }
+  ]
+}

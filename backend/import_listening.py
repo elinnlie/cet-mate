@@ -3,6 +3,7 @@
 用法: python import_listening.py
 """
 import json
+import sys
 from pathlib import Path
 
 from app.db import SessionLocal
@@ -14,7 +15,8 @@ DATA_DIR = Path(__file__).parent / "data" / "exam"
 def main() -> None:
     db = SessionLocal()
     try:
-        for path in sorted(DATA_DIR.glob("cet4_*_listening.json")):
+        paths = [Path(a) for a in sys.argv[1:]] or sorted(DATA_DIR.glob("cet4_*_listening.json"))
+        for path in paths:
             payload = json.loads(path.read_text())
             meta = payload["paper"]
             paper = (
@@ -31,10 +33,6 @@ def main() -> None:
                 print(f"跳过 {path.name}: 库中无对应试卷")
                 continue
             items = payload["questions"]
-            if not items:
-                first = DATA_DIR / f"cet4_{meta['year']}_{meta['month']:02d}_1_listening.json"
-                if first.exists():
-                    items = json.loads(first.read_text())["questions"]
             if not items:
                 print(f"{paper.title}: 无听力题，跳过")
                 continue

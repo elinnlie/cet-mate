@@ -1,0 +1,167 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2026,
+    "month": 6,
+    "set_no": 2,
+    "title": "2026年6月大学英语四级真题（第二套）",
+    "source_pdf": "cet4_2026_06_2.pdf",
+    "answer_pdf": null,
+    "answer_source": "ref/cet4_v2.db:2026-06-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "reading",
+      "title": "仔细阅读",
+      "question_type": "仔细阅读",
+      "from_no": 46,
+      "to_no": 55
+    }
+  ],
+  "materials": [
+    {
+      "key": "passage_one",
+      "kind": "passage",
+      "title": "Passage One",
+      "content": "People who systematically underestimate themselves and their own performance suffer from the so- called Impostor Phenomenon. They think that any success is due to external circumstances or just luck and chance. Those people live in constant fear that their “deception” will be exposed.\n\nIt is common for people to question their abilities now and again. A healthy amount of reflection and self-doubt can protect a person from acting impulsively. However, there are people who are permanently plagued by a massive amount of self-doubt despite delivering a good performance. They think that all of their successes are not a product of their skill or hard work, instead they attribute their own successes to external circumstances, for example, to luck and chance, or believe that their performance is massively overestimated by others. Failures, on the other hand, are always internalised as the result of their own shortcomings.\n\nPsychologists from Martin Luther University Halle-Wittenberg examined the topic for the first time under real-life conditions. Seventy-six participants completed a range of intelligence tests and received positive feedback on them, regardless of their actual performance. They were then asked why they think they did so well.\n\nThe study showed two things: First, the self-reported degree of Impostor Phenomenon is not related to actual measured intelligence or performance. Secondly, the test supported the assumption that people with a tendency to exhibit the Impostor Phenomenon devalue their objectively measured performance and 2026 年 6 月大学英语四级考试真题(第 2 套)  6 attribute positive results to external causes such as luck and chance, but not to their own abilities. These results are also completely unrelated to age and gender.\n\nA permanent underestimation of one’s own abilities is often accompanied by the fear that this supposed intellectual deception will be exposed sooner or later and that they will pay the price for this. The Impostor Phenomenon was first described in 1978 by US psychologists Pauline Clance and Suzanne Imes.\n\nThey observed that there is a particularly high number of successful women who do not think they are very intelligent. The Impostor Phenomenon is not defined as a mental illness. However, people who suffer from it show a higher vulnerability to depression."
+    },
+    {
+      "key": "passage_two",
+      "kind": "passage",
+      "title": "Passage Two",
+      "content": "Music is a universal language. In every culture and country, you will find music. It is vitally important across the globe and has the potential to bring people together in peace and harmony. One of my favorite experiences in music is seeing musicians from different cultures come together and perform as a group. When each culture brings its own unique qualities to the group, an entirely new sound is achieved.\n\nThis can create extraordinary results. People can communicate with each other using music as the common language.\n\nOne common musical thread between cultures is known as the pentatonic scale. It is astonishing how many cultures share this tool in approaching music. The pentatonic scale consists of five notes; “penta-” 2026 年 6 月大学英语四级考试真题(第 2 套)  7 meaning 5, and “tonic” meaning tone or note. This scale can be found in music everywhere including that of Native Americans, Africans, and Asians. It is also found in popular music, blues, jazz, and rock.\n\nUsing this five-note scale, musicians from around the globe have a medium through which they can relate, communicate, perform, and ultimately understand each other.\n\nMusic is tied to specific perceptual (感知的), mental, and emotional faculties, including language (all societies put words to their songs), motor control (people in all societies dance), sound analysis (all musical systems have a distinct pitch and quality), and aesthetics (美感) (their tunes and rhythms are balanced between repetitiveness and chaos).\n\nThere is no known society that existed without music. Although each culture has their own specific style and approach to music, you will find that the purposes behind music are very similar across the board. Music essentially serves to express or change emotions. It can cheer you up, sadden you, anger you or excite you. Music is often ceremonial: used in religion, ceremony, and celebration. Music can simply be recreational: entertaining, joyful and fun. Any way you have used music, it is almost certain that every other culture has used music in the very same way. And that is something that bonds all of us. We all share a deep love for music and it has the power to unite us."
+    }
+  ],
+  "questions": [
+    {
+      "no": 46,
+      "material": "passage_one",
+      "stem": "What do we learn from the passage about people who suffer from the so-called Impostor Phenomenon?",
+      "options": {
+        "A": "They systematically underestimate their chance of success.",
+        "B": "They tend to attribute their achievements to good fortune.",
+        "C": "They seem to live in constant fear of being deceived.",
+        "D": "They generally rely on luck and chance for success."
+      },
+      "answer": "B",
+      "page": 7
+    },
+    {
+      "no": 47,
+      "material": "passage_one",
+      "stem": "What do people with a healthy amount of reflection and self-doubt tend to do?",
+      "options": {
+        "A": "Credit all their successes to hard work.",
+        "C": "Refrain from acting on impulse.",
+        "B": "Strive hard to perfect their skills.",
+        "D": "Deliver a better performance."
+      },
+      "answer": "C",
+      "page": 7
+    },
+    {
+      "no": 48,
+      "material": "passage_one",
+      "stem": "What do Impostor Phenomenon sufferers often do according to psychologists from Martin Luther\nUniversity Halle-Wittenberg?",
+      "options": {
+        "A": "Attribute their accomplishments to others.",
+        "B": "Deny their actual measured intelligence.",
+        "C": "Claim to have confidence in their own abilities.",
+        "D": "Mark down their objectively rated performance."
+      },
+      "answer": "D",
+      "page": 7
+    },
+    {
+      "no": 49,
+      "material": "passage_one",
+      "stem": "What happens when a person permanently underestimates their own abilities?",
+      "options": {
+        "A": "They will focus their attention on external factors.",
+        "B": "They will be fearful of potential consequences.",
+        "C": "They will count on good fortune for success.",
+        "D": "They will keep improving their own skills."
+      },
+      "answer": "B",
+      "page": 7
+    },
+    {
+      "no": 50,
+      "material": "passage_one",
+      "stem": "What did US psychologists Pauline Clance and Suzanne Imes say about Impostor Phenomenon\nsufferers?",
+      "options": {
+        "A": "They are more liable to have depression.",
+        "C": "They will develop mental illnesses.",
+        "B": "They seldom realise their potential fully.",
+        "D": "They will pay higher prices one day."
+      },
+      "answer": "A",
+      "page": 7
+    },
+    {
+      "no": 51,
+      "material": "passage_two",
+      "stem": "In what way is music important?",
+      "options": {
+        "A": "It is able to create novel and extraordinary emotions.",
+        "B": "It has the power to unite people throughout the world.",
+        "C": "It allows different cultural groups to sing in harmony.",
+        "D": "It is the only language favored by all peoples of the world."
+      },
+      "answer": "B",
+      "page": 8
+    },
+    {
+      "no": 52,
+      "material": "passage_two",
+      "stem": "Why does the author like to see musicians from different cultures perform together?",
+      "options": {
+        "A": "Their musical experience can be compared.",
+        "C": "Their unique skills can be displayed.",
+        "B": "A novel language can be created.",
+        "D": "Fantastic results can be achieved."
+      },
+      "answer": "D",
+      "page": 8
+    },
+    {
+      "no": 53,
+      "material": "passage_two",
+      "stem": "What does the passage say about the pentatonic scale?",
+      "options": {
+        "A": "It is present in music all around the world.",
+        "C": "It is the basis for musicians’ creation.",
+        "B": "It is helpful to understanding music.",
+        "D": "It is a medium for ordinary people to relate."
+      },
+      "answer": "A",
+      "page": 8
+    },
+    {
+      "no": 54,
+      "material": "passage_two",
+      "stem": "What is the fundamental role of music in people’s life?",
+      "options": {
+        "A": "To bring them together.",
+        "C": "To express their emotions.",
+        "B": "To show their identity.",
+        "D": "To keep them entertained."
+      },
+      "answer": "C",
+      "page": 8
+    },
+    {
+      "no": 55,
+      "material": "passage_two",
+      "stem": "In what aspect is music similar throughout the world?",
+      "options": {
+        "A": "The way people respond to it.",
+        "C": "The joy it brings to people.",
+        "B": "The role it plays in society.",
+        "D": "The way it is made use of."
+      },
+      "answer": "D",
+      "page": 8
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2021,
+    "month": 12,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2021-12-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "She was piercedby a chicken bone.",
+        "B": "She was coughing all the time.",
+        "C": "She suffered from lung cancer.",
+        "D": "She suffered from shock."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "By eating chicken soup daily.",
+        "B": "Through regularexercising.",
+        "C": "Through a surgical operation.",
+        "D": "By using traditional Chinese medicine."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It was born 13 years ago.",
+        "B": "It was Alice Gray's lovely pet.",
+        "C": "It got injured in a big bushfire.",
+        "D": "It ran away into a nearby forest."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "They rebuilt the fencing around their farm.",
+        "B": "They spent seven years replanting their farm.",
+        "C": "They claimed damages for theirheavy losses.",
+        "D": "They installed a camera to monitor sheep activity."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "The disappearanceof some gold and diamonds.",
+        "B": "The transfer of tons of precious metal by air.",
+        "C": "The crash of a Russian cargo airplane.",
+        "D": "The loss of gold from an airplane."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It made an emergency landing.",
+        "B": "It informed the local police at once.",
+        "C": "It contacted the goldmine company.",
+        "D": "It had a crew member fix the problem."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "They will cooperate with the police.",
+        "B": "They had checked the plane carefully.",
+        "C": "They will be questioned by the police.",
+        "D": "They took some gold bars and diamonds."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "For the company'srecords.",
+        "B": "For future training purposes.",
+        "C": "To follow the company's rule.",
+        "D": "To ensure information security."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "To check her customerreference number.",
+        "B": "To inguire about the price of office chairs.",
+        "C": "To get her money back for the returned chair.",
+        "D": "To make complaints about its customer service."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "She had to update its information.",
+        "B": "She forgot where she had left it.",
+        "C": "She lost it about three days ago.",
+        "D": "She was issueda new card."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Reconsider her options for payment methods.",
+        "B": "Make a specificnote on the company's system.",
+        "C": "Update her bank card details on the company's website.",
+        "D": "Upload her personal information to the company's website."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "He is feeling exhausted.",
+        "B": "He is tired of cooking.",
+        "C": "He has to work late.",
+        "D": "He wants to try Asian foods."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Book a table.",
+        "B": "Order a delivery.",
+        "C": "Download a menu.",
+        "D": "Locate a restaurant."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "It is not tasty.",
+        "B": "It is not healthy.",
+        "C": "It is too oily.",
+        "D": "It is too spicy."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "She is too concerned about money.",
+        "B": "She is too weight-conscious.",
+        "C": "She is too picky about food.",
+        "D": "She is too eager to please."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Owners personalities affecttheir cats behaviour and wellbeing.",
+        "B": "Parents personalities can affect the personalities oftheir children.",
+        "C": "Parents and cat owners alike experience high levels of anxiety.",
+        "D": "More and more people are treating pet cats like their children."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Give their pets behavioural training.",
+        "B": "Provide their pets with the best care.",
+        "C": "Know their pets' feelings and desires.",
+        "D": "Interact with their pets in novel ways."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "More convincing explanation.",
+        "B": "More extensive sampling.",
+        "C": "Collection of more data.",
+        "D": "Further investigation."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "People should do more running than mere walking.",
+        "B": "Running is the best exercise for extending one's life.\n2021-12-CET4（第2套)-2",
+        "C": "People should exercise at least 60 minutes every day.",
+        "D": "Running is the easiest form of exercise for most people."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Improving their brain function.",
+        "B": "Regulating their breathing rate.",
+        "C": "Slowing down their ageing process.",
+        "D": "Accelerating their blood circulation."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "They found it easy to control their emotions.",
+        "B": "They struggled to handle negative emotions.",
+        "C": "They were more eager to enjoy a movie.",
+        "D": "They were less affected by sad movies."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "He is a tour guide.",
+        "B": "He is a famous architect.",
+        "C": "He is a local entrepreneur.",
+        "D": "He is the owner of the Hill House."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "He studied the blueprints of otherfamous buildings.",
+        "B": "He inquired about his client's family background.",
+        "C": "He observed his client's life and habits.",
+        "D": "He took a tour of his client's old home."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "A house made of timber and brick.",
+        "B": "A house with a lot of free space.",
+        "C": "A house of the current fashion.",
+        "D": "A house of a unique design."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They are well preserved and in pretty good shape.",
+        "B": "They are copies built to the architect's designs.",
+        "C": "They were designed by another architect.",
+        "D": "They were badly damaged but restored."
+      },
+      "answer": "B"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2020,
+    "month": 12,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2020-12-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Manypeople have been attacked by Devil Firefish.",
+        "B": "The Mediterranean is a natural habitat of Devil Firefish.",
+        "C": "Invasive species are driving away certain native species.",
+        "D": "A deadly fish has been spotted in the Mediterranean waters."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "It could badly pollute the surrounding waters.",
+        "B": "It could pose a threat to other marine species.",
+        "C": "It could disrupt the food chains there",
+        "D": "It could add to greenhouse emissions."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Cars will not be allowed to enter the city.",
+        "B": "Pedestrians will have free access to the city.",
+        "C": "About half of its city center will be closed to cars.",
+        "D": "Buses will be the only vehicles allowed on its streets."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "The unbearable traffic noise.",
+        "B": "The worsening global warming.",
+        "C": "The ever-growing cost of petrol.",
+        "D": "The rising air pollution in Paris."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "His house was burnt down in a fire.",
+        "B": "Many of his possessions were stolen.",
+        "C": "His good luck charm sank into the sea.",
+        "D": "His fishing boat got wrecked on a rock."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Change his fishing locations.",
+        "B": "Find a job in a travel agency.",
+        "C": "Sell the pearl he had kept for years.",
+        "D": "Spend a few nights on a small island."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "His pearl could be displayed in a museum.",
+        "B": "His monstrous pearl was extremely valuable.",
+        "C": "The largest pearl in the world weighs 14 pounds.",
+        "D": "A New York museum has the world's biggest pearl.\n四级2020年12月1"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "It boasts a fairly long history.",
+        "B": "It has over 50 business partners.",
+        "C": "It has 75 offices around the world.",
+        "D": "It produces construction materials."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "It was started by his father.",
+        "B": "It has about 50 employees.",
+        "C": "It is over 100 years old.",
+        "D": "It is a family business."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Outdated product design.",
+        "B": "Loss of competitive edge.",
+        "C": "Shortage of raw material supply.",
+        "D": "Legal disputes in many countries."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Introducing innovative marketing strategies.",
+        "B": "Seeking new ways to increase its exports.",
+        "C": "Providing training for its staff members.",
+        "D": "Conducting a financial analysis for it."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "She is a real.expert at house decorations.",
+        "B": "She is really impressed by the man's house.",
+        "C": "She is well informed about the design business.",
+        "D": "She is attracted by the color of the sitting room."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "From a construction businessman.",
+        "B": "From his younger brother Greg.",
+        "C": "From home design magazines.",
+        "D": "From a professional interior designer."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "The cost was affordable.",
+        "B": "The style was fashionable.",
+        "C": "The effort was worthwhile.",
+        "D": "The effect was unexpected."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "She'd like him to talk with Jonathan about a new project.",
+        "B": "She'd like to show him around her newly-renovated house.",
+        "C": "She wants to discuss the house decoration budget with him.",
+        "D": "She wants him to share his renovation experience with her."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Paying hospital bills for emergency cases.",
+        "B": "Doing research on ear, nose and throat diseases.",
+        "C": "Removing objects from patients' noses and ears.",
+        "D": "Providing routine care for small children."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Children aged one to four are often more curious than older children.",
+        "B": "Five- to nine-year-olds are the most likely to put things in their ears.",
+        "C": "Many children like to put foreign objects in their mouths.",
+        "D": "Many children like to smell things they find or play with.\n四级2020年12月·2"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They want to attract attention.",
+        "B": "They tend to act out of impulse.",
+        "C": "They are unaware of the potential risks.",
+        "D": "They are curious about these body"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It gave her a used bicycle.",
+        "B": "It paid for her English lessons.",
+        "C": "It delivered her daily necessities.",
+        "D": "It provided her with physical therapy."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Expanding bike-riding lessons.",
+        "B": "Providing free public transport.",
+        "C": "Offering walking tours to visitors.",
+        "D": "Askinglocal peoplefordonations"
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It is a sports club.",
+        "B": "It is a language school.",
+        "C": "It is a counseling center.",
+        "D": "It is a charity organization."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "How animals deal with lack of gravity.",
+        "B": "How mice interact in a new environment.",
+        "C": "How low gravity affects the human body.",
+        "D": "How mice imitate human behavior in space."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They found the space in the cage too small to stay in.",
+        "B": "They found it difficult to figure out where they were.",
+        "C": "They were not used to the low-gravity environment.",
+        "D": "They were not sensitive to the changed environment."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They continued to behave as they did in the beginning",
+        "B": "They already felt at home in the new environment.",
+        "C": "They had found a lot more activities to engage in.",
+        "D": "They tried everything possible to escape from the cage."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They changed their routines in space.",
+        "B": "They began to eat less after some time.",
+        "C": "They behaved as if they were on Earth.",
+        "D": "They repeated their activities every day."
+      },
+      "answer": "C"
+    }
+  ]
+}

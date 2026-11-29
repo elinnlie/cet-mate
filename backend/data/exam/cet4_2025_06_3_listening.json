@@ -15,5 +15,281 @@
       "to_no": 25
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "They are young teenagers from Atlanta.",
+        "B": "They won this year's 7 Mile Bridge Run.",
+        "C": "They completed the race in less than 40 minutes.",
+        "D": "They are both students at Marathon High School."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "It drew competitors from more than 40 countries.",
+        "B": "It is watched live online by fans all over the world.",
+        "C": "It closed the city of Big Pine Key to traffic for three hours.",
+        "D": "It is one of the most popular running events in the southeastern U.S."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "He was once a full-time ambassador.",
+        "B": "He was soon to retire from the army.",
+        "C": "He became astronaut in 2015.",
+        "D": "He used to be a helicopter pilot."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It has been unbelievably exciting and rewarding.",
+        "B": "It has been extraordinarily tough and demanding.",
+        "C": "It has contributed a great deal to human flights to space.",
+        "D": "It has given him exceptional privilege as an ambassador."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "They are known for their loyalty to their owners.",
+        "B": "They are brought in by the store's customers.",
+        "C": "They are regular visitors to the store.",
+        "D": "They are pets kept by the store staff."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It might be a nuisance to the loyal shoppers.",
+        "B": "It might have been abandoned by its owner.",
+        "C": "It might be 12 months old.",
+        "D": "It might have got lost."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Feed the cats.",
+        "B": "Remove any store signs.",
+        "C": "Sit in the shop aisles.",
+        "D": "Bring in pets with them."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Sharing her room with friends.",
+        "B": "Cutting down her living expenses.",
+        "C": "Living off campus.",
+        "D": "Moving to the city center."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "The facilities available.",
+        "B": "Various costs involved.",
+        "C": "Changes in living conditions.",
+        "D": "The distance to her home."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Went through much trouble.",
+        "B": "Commuted to save money.",
+        "C": "Studied on the bus.",
+        "D": "Lived on campus."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Discuss the matter with the woman's mother.",
+        "B": "Make a decision within a few days.",
+        "C": "Try his best to persuade his wife.",
+        "D": "Weigh the benefits against the disadvantages."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Interviewing the man.",
+        "B": "Looking for Lawrence.",
+        "C": "Choosing a present for her nephew.",
+        "D": "Helping the man with his shopping."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Quite educational.",
+        "B": "Incredibly popular.",
+        "C": "Driven by batteries.",
+        "D": "Obviously childish."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "One he loves for helping exercise his mind.",
+        "B": "One he can play together with his sister.",
+        "C": "One he finds interesting and challenging.",
+        "D": "One he can play either alone or in a group."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "It has been enjoyed by kids for decades.",
+        "B": "It always reminds people of times of war.",
+        "C": "It has been played both indoors and outdoors.",
+        "D": "It distinguishes itself as one of the oldest games."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "A display of a variety of products increases consumers' interest.",
+        "B": "Too many choices decrease one's desire to buy.",
+        "C": "Fewer choices lead to lower customer satisfaction.",
+        "D": "Customers given more choices are more likely to get confused."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "What kind of display results in more sales.",
+        "B": "What kind of display creates more interest.",
+        "C": "What kind of display attracts a greater crowd of customers.",
+        "D": "What kind of display leads to greater customer satisfaction."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "There are situations where customers buy nothing.",
+        "B": "There are tricks to increase customer satisfaction.",
+        "C": "There are ways to predict customer preferences.",
+        "D": "There are rules that motivate customers to buy."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Stressful.",
+        "B": "Burdensome.",
+        "C": "Worthwhile.",
+        "D": "Energy-boosting."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "By linking it with employees' salary.",
+        "B": "By taking it as the New Year resolution.",
+        "C": "By improving work schedules.",
+        "D": "By making it part of the job."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It was very important to their well-being.",
+        "B": "It had taken little of their spare time.",
+        "C": "It was an outlet for their personal fulfillment.",
+        "D": "It helped improve their working environment."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It amounts to 2,000 tons daily.",
+        "B": "It mostly comes from supermarkets.",
+        "C": "It is estimated at 11% of the UK's total food supply.",
+        "D": "It has a lot to do with independent luxury food suppliers."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It rents bicycles to deliver food.",
+        "B": "It sells sought-after coffee beans.",
+        "C": "It delivers luxury hand-made food.",
+        "D": "It recycles waste food from the city."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It pays special attention to the size and shape of its products.",
+        "B": "It tries to escape the constraints of the current food system.",
+        "C": "It cooperates closely with local producers.",
+        "D": "It aims to provide high-quality products."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "To ensure a regular supply.",
+        "B": "To maintain a unique menu.",
+        "C": "To make up for the waste products.",
+        "D": "To meet customers' urgent demand."
+      },
+      "answer": "A"
+    }
+  ]
 }

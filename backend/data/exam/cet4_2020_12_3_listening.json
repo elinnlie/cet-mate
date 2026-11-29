@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2020,
+    "month": 12,
+    "set_no": 3,
+    "answer_source": "ref/cet4_v2.db:2020-12-CET4-3.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "He wanted to buy a home.",
+        "B": "He suffered from a shock.",
+        "C": "He lost a huge sum of money.",
+        "D": "He did an unusual good deed."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Invite the waiter to a fancy dinner.",
+        "B": "Tell her story to the Daily News.",
+        "C": "Give some money to the waiter.",
+        "D": "Pay the waiter's school tuition."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Whether or not to move to the state's mainland.",
+        "B": "How to keep the village from sinking into the sea.",
+        "C": "Where to get the funds for rebuilding their village.",
+        "D": "What to do about the rising level of the seawater."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It takes too long a time.",
+        "B": "It costs too much money.",
+        "C": "It has to wait for the state's final approval.",
+        "D": "It faces strong opposition from many villagers."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "To investigate whether people are grateful for help.",
+        "B": "To see whether people hold doors open for strangers.",
+        "C": "To explore ways of inducing gratitude in people.",
+        "D": "To find out how people express gratitude."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "They induced strangers to talk with them.",
+        "B": "They helped 15 to 20 people in a bad mood.",
+        "C": "They held doors open for people at various places.",
+        "D": "They interviewed people who didn't say thank you."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "People can be educated to be grateful.",
+        "B": "Most people express gratitude for help.",
+        "C": "Most people have bad days now and then.",
+        "D": "People are ungrateful when in a bad mood.\n四级2020年12月24"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "To order a solar panel installation.",
+        "B": "To report a serious leak in his roof.",
+        "C": "To enquire about solar panel installations.",
+        "D": "To complain about the faulty solar panels."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "He plans to install solar panels.",
+        "B": "He owns a four-bedroom house.",
+        "C": "He saves $ 300 a year.",
+        "D": "He has a large family."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "The service of the solar panel company.",
+        "B": "The cost of a solar panel installation.",
+        "C": "The maintenance of the solar panels.",
+        "D": "The quality of the solar panels."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "One year and a half.",
+        "B": "Less than four years.",
+        "C": "Roughly six years.",
+        "D": "About five years."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "At a travel agency.",
+        "B": "At an Australian airport.",
+        "C": "At an airline transfer service.",
+        "D": "At a local transportation authority."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "She would be able to visit more scenic spots.",
+        "B": "She wanted to save as much money as possible.",
+        "C": "She would like to have everything taken care of.",
+        "D": "She wanted to spend more time with her family."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Four days.",
+        "B": "Five days.",
+        "C": "One week.",
+        "D": "Two weeks."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Choosing some activities herself.",
+        "B": "Spending Christmas with Australians.",
+        "C": "Driving along the Great Ocean Road.",
+        "D": "Learning more about wine making."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Bring their own bags when shopping.",
+        "B": "Use public transport when traveling.",
+        "C": "Dispose of their trash properly",
+        "D": "Pay a green tax upon arrival."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "It has not been doing a good job in recycling.",
+        "B": "It has witnessed a rise in accidental drowning.",
+        "C": "It has not attracted many tourists in recent years.",
+        "D": "It has experienced an overall decline in air quality."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "To charge a small fee on plastic products in supermarkets.",
+        "B": "To ban single-use plastic bags and straws on Bali Island.",
+        "C": "To promote the use of paper bags for shopping.",
+        "D": "To impose a penalty on anyone caught littering.\n四级2020年12月25"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It gives birth to several babies at a time.",
+        "B": "It is the least protected mammal species.",
+        "C": "Its breeding grounds are now better preserved.",
+        "D": "Its population is now showing signs of increase."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Global warming.",
+        "B": "Polluted seawaters.",
+        "C": "Commercial hunting.",
+        "D": "Decreasing birthrates."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "To mate.",
+        "B": "To look for food.",
+        "C": "To escape hunters.",
+        "D": "To seek breeding grounds."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They prefer to drink low-fat milk.",
+        "B": "They think milk is good for health.",
+        "C": "They consume less milk these days.",
+        "D": "They buy more milk than the British."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It is not as healthy as once thought.",
+        "B": "It is not easy to stay fresh for long.",
+        "C": "It benefits the elderly more.",
+        "D": "It tends to make people fat."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They drink too many pints every day.",
+        "B": "They are sensitive to certain minerals.",
+        "C": "They lack the necessary proteins to digest it.",
+        "D": "They have eaten food incompatible with milk."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It is easier for sick people to digest.",
+        "B": "It provides some necessary nutrients.",
+        "C": "It is healthier than other animal products.",
+        "D": "It supplies the body with enough calories."
+      },
+      "answer": "B"
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2021,
+    "month": 6,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2021-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Enrol him in a Newcastle football club.",
+        "B": "Send him to an after-school art class.",
+        "C": "Forbid him to draw in his workbook.",
+        "D": "Help him post his drawings online."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Contacted Joe to decorate its dining-room.",
+        "B": "Hired Joe to paint all the walls of its buildings.",
+        "C": "Renovated its kitchen and all the dining-rooms.",
+        "D": "Asked Joe for permission to use his online drawings."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Get her pet dog back.",
+        "B": "Beg for help from the police.",
+        "C": "Identify the suspect on the security video.",
+        "D": "Post pictures of her pet dog on social media."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "It is suffering a great deal from the incident.",
+        "B": "It is helping the police with the investigation.",
+        "C": "It is bringing the case to the local district court.",
+        "D": "It is offering a big reward to anyone who helps."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "Provide free meals to the local poor.",
+        "B": "Help people connect with each other.",
+        "C": "Help eliminate class difference in his area.",
+        "D": "Provide customers with first-class service."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "It does not supervise its employees.",
+        "B": "It donates regularly to a local charity.",
+        "C": "It does not use volunteers.",
+        "D": "It is open round the clock."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "They will realise the importance of communication.",
+        "B": "They will come to the café even more frequently.",
+        "C": "They will care less about their own background.",
+        "D": "They will find they have something in common."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "A surprise party for Paul's birthday.",
+        "B": "Travel plans for the coming weekend.",
+        "C": "Preparations for Saturday's get-together.",
+        "D": "The new market on the other side of town.\nIt"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "makes the hostess's job a whole lot easier.\nIt",
+        "B": "enables guests to walk around and chat freely. U\nIt",
+        "C": "saves considerable time and labor.\nO\nIt",
+        "D": "requires fewer tables and chairs.\nY\nIt"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "It offers some big discounts.",
+        "B": "It is quite close to her house.",
+        "C": "is more spacious and less crowded.\nM\nIt",
+        "D": "sells local wines and soft drinks."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Cook a dish for the party.",
+        "B": "Arrive 10 minutes earlier.",
+        "C": "Prepare a few opening remarks.",
+        "D": "Bring his computer and speakers."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "For commuting to work.",
+        "B": "For long-distance travel.",
+        "C": "For getting around in Miami.",
+        "D": "For convenience at weekends.\n众"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "They are reliable.",
+        "B": "They are compact. 公",
+        "C": "They are spacious.",
+        "D": "They are easy to drive."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Buy a second-hand car.",
+        "B": "He can be trusted. D) He is a successful car dealer.",
+        "C": "Seek advice from his friend.\n信\n-�t Tllls_ ! her ownjudg�e_!lt.",
+        "D": "Look around before deciding.\n---- - -"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "He sells new c微ars.",
+        "B": "He can be trusted.",
+        "C": "He is starting a business.",
+        "D": "He is a successful car dealer."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "Many escaped from farms and became wild.",
+        "B": "They were actually native to North America.",
+        "C": "Many got killed in the wild when searching for food.",
+        "D": "They were hunted by Spanish and Russian explorers."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They often make sudden attacks on people.",
+        "B": "They break up nature's food supply chain.",
+        "C": "They cause much environmental pollution.",
+        "D": "They carry a great many diseases.\nfil}�2021�6J=j 2"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They lived peacefully with wild pigs.",
+        "B": "They ran out of food completely.",
+        "C": "They fell victim to eagles.",
+        "D": "They reproduced quickly."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "Taste coffee while in outer space.",
+        "B": "Roast coffee beans in outer space.",
+        "C": "Develop a new strain of coffee bean.",
+        "D": "Use a pressurised tank to brew coffee."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "They can easily get burned.",
+        "B": "They float around in the oven.",
+        "C": "They have to be heated to 36D°C.",
+        "D": "They receive evenly distributed heat."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "They charged a high price for their space-roasted coffee beans.",
+        "B": "They set up a branch in Dubai to manufacture coffee roasters.",
+        "C": "They collaborated on building the first spacC;! coffee machine.",
+        "D": "They abandoned the attempt to roast coffee beans in space."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "It is the best time for sightseeing.",
+        "B": "A race passes through it annually.",
+        "C": "They come to clean the Iditarod Trail.",
+        "D": "It is when the vilUlagers choose a queen."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Its children's baking skills.",
+        "B": "Its unique winter scenery.",
+        "C": "Its tasty fruit pies.\nO",
+        "D": "Its great food variety.\nY"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "The contestants.",
+        "B": "The entire village.",
+        "C": "Jan Newton and her friends.\nM",
+        "D": "People from the state of Idaho."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "She owned a restaurant in Idaho.",
+        "B": "She married her husband in 1972. ：",
+        "C": "AShe went to Alaska to compete in a race.\n'",
+        "D": "She helped the village to become famous.\n号\nPart ][ Reading Comprehension ( 40 minutes)\n众"
+      },
+      "answer": "D"
+    }
+  ]
+}

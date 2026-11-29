@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2026,
+    "month": 6,
+    "set_no": 2,
+    "answer_source": "ref/cet4_v2.db:2026-06-CET4-2.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "She was born months after the end of World War I.",
+        "B": "She has been living in her house throughout her life.",
+        "C": "She suffered a great deal during the Second World War.",
+        "D": "She is a 102-year-old woman living in Somerset Village."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "She has been persuaded by the estate agent.",
+        "C": "She is leaving Glastonbury Village.",
+        "B": "She needs the money badly for her health.",
+        "D": "She is moving to a nursing home."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "The navy's timely arrival.",
+        "C": "The word HELP written on the boat.",
+        "B": "His rich sailing experience.",
+        "D": "His use of a mirror to send a signal."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "He lost all consciousness.",
+        "C": "He was too distressed to pick himself up.",
+        "B": "He was in good condition.",
+        "D": "He entirely abandoned himself to despair."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Their efforts to provide social services have been ignored.",
+        "B": "They have been criticized by the Denver school board.",
+        "C": "They have taken various steps to get more funding.",
+        "D": "Their enrollment has been on a noticeable decline."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Approve criteria for closing schools with decreased funding.",
+        "B": "Enroll 3,000 fewer elementary and middle school students.",
+        "C": "Decide which elementary and middle schools to close.",
+        "D": "Alter its per-pupil funding policy on a rational basis."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "To enable the district to remain competitive.",
+        "C": "To keep the district free of debt.",
+        "B": "To avoid a negative impact on its economy.",
+        "D": "To obtain the expected funding.\n2026 年 6 月大学英语四级考试真题(第 2 套)  1\nfour questions. Both the passage and the questions will be spoken only once. After you hear a"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "To book tickets for a musical.",
+        "C": "To pay for her afternoon flight to London.",
+        "B": "To enquire about the price of cats.",
+        "D": "To have her personal computer repaired."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He frequents the Lion Theatre.",
+        "C": "He is a computer science expert.",
+        "B": "He knows how to sell things well.",
+        "D": "He is away on a business trip."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "They are sold at a discount.",
+        "C": "They are no longer available.",
+        "B": "They are in low demand.",
+        "D": "They are not too expensive."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Heights.",
+        "B": "Circus.",
+        "C": "Wild animals.",
+        "D": "Dark nights."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "He finds it bothersome to reply.",
+        "C": "He hasn't got the time to text back.",
+        "B": "He has switched off his phone.",
+        "D": "He doesn't know how to respond."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "His lack of sufficient sleep at night.",
+        "C": "His excessive use of the mobile phone.",
+        "B": "His addiction to mobile phone games.",
+        "D": "His high frequency of surfing the net."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Shopping online and paying for his purchases.",
+        "C": "Exploring whatever content to his liking.",
+        "B": "Communicating with friends on social media.",
+        "D": "Sharing and posting pictures and videos."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "She prefers chatting with others online to meeting them.",
+        "B": "There are few physical stores near where she lives.",
+        "C": "Ordering meals online is a great convenience to her.",
+        "D": "She needs to talk with her friends and family far away."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "It is now narrowing.",
+        "C": "It has remained huge.",
+        "B": "It keeps increasing.",
+        "D": "It will soon disappear."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "It is fluctuating between 5–7%.",
+        "C": "It is faster for those who stay in their jobs.",
+        "B": "It is slowing down for everyone.",
+        "D": "It is inadequate for dealing with inflation."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Booming.",
+        "B": "Stabilizing.",
+        "C": "Struggling.",
+        "D": "Cooling."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "They have smaller amounts of nutrients than unprocessed diets.",
+        "B": "Their contribution to calorie consumption is hard to determine.",
+        "C": "They account for nearly half of the average American diet.",
+        "D": "Their low price and convenience negatively impact health."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "A strong desire to overeat.",
+        "C": "A higher risk of cancer and obesity.",
+        "B": "A lack of nutrients like fiber.",
+        "D": "A greater intake of sugar and salt.\n2026 年 6 月大学英语四级考试真题(第 2 套)  2"
+      },
+      "answer": "C"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Eat more quickly.",
+        "C": "Chew thoroughly.",
+        "B": "Feel full sooner.",
+        "D": "Swallow bit by bit."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "By attributing them to current cultural influences.",
+        "B": "By attributing them to conservative thinking.",
+        "C": "In terms of new genetic findings.",
+        "D": "In terms of personal preferences."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Sharing with women the chores they see necessary.",
+        "B": "Dividing housework that is demanding for women.",
+        "C": "Performing household tasks that they enjoy.",
+        "D": "Doing tasks that are physically challenging."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "The large within-group differences.",
+        "C": "The researchers' subjective biases.",
+        "B": "The great similarities across groups.",
+        "D": "The noticeable overgeneralizations."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "They seem to be universal.",
+        "C": "They shape one's role in society.",
+        "B": "They impact people's whole life.",
+        "D": "They appear at an early age."
+      },
+      "answer": "D"
+    }
+  ]
+}

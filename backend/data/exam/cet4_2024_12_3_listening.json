@@ -15,5 +15,281 @@
       "to_no": 25
     }
   ],
-  "questions": []
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "They will see a 27%higher price to buy natural gas.",
+        "B": "They will have insufficient heating oil to keep warm.",
+        "C": "They will have a costly billto pay to heat their homes.",
+        "D": "They will experience the coldest winter in four decades."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 to 2",
+      "options": {
+        "A": "Provided additional funding to Low Income Home Energy Assistance Program.",
+        "B": "Assured U.S.citizens of an increase in energy supplies by the end ofthis year.",
+        "C": "Predicted a 10%jump in heating bills for most U.S.households this winter.",
+        "D": "Decided on this year's energy assistance package of$8 billion in total."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "They care less about their diet now thanbefore.",
+        "B": "They may lack adequate knowledge ofhealthy food.",
+        "C": "They may hold too optimistic a view about their diet.",
+        "D": "They pay insufficient attention to their choice of food."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 to 4",
+      "options": {
+        "A": "Those who finished 24-hour food questionnaires.",
+        "B": "Those who fully understood the rating scale.",
+        "C": "Those who cared about food quality.",
+        "D": "Those who rated their diet as poor."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "They experienced a heartbreaking moment.",
+        "B": "They gathered together to rescue an elephant.",
+        "C": "They heard a noise from the bottom ofa well.",
+        "D": "They found an elephant wandering around a well."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "To borrow their crane.",
+        "B": "To ask them for help.",
+        "C": "To report the strange noise.",
+        "D": "To get food for the elephant."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7",
+      "options": {
+        "A": "The elephant was able to return to the jungle.",
+        "B": "The army officers were examined for injuries.",
+        "C": "The army officers were rewarded for their rescue efforts.",
+        "D": "The elephant was given medical treatment for many days."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "He found it had caused him much inconvenience.",
+        "B": "It led him to spend more money than necessary.",
+        "C": "It was much less secure than paying with cash.",
+        "D": "He wanted to be less dependent on his phone."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Living beyond her means.",
+        "B": "Lack of budgeting strategies.",
+        "C": "Fashion addiction.",
+        "D": "Impulse purchasing."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Eat healthier food with less money.",
+        "B": "Order food like burgers and chips.",
+        "C": "Avoid getting addicted tojunk food",
+        "D": "Pay either in cash or with his phone."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11",
+      "options": {
+        "A": "Making a shopping list.",
+        "B": "Sticking to his budget.",
+        "C": "Withdrawing cash only once a month.",
+        "D": "Thinking twice before buying something."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "He does not enjoy any ball games.",
+        "B": "He has to prepare for the future.",
+        "C": "He has breathing problems.",
+        "D": "He is not up to anything challenging."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "Soccer.",
+        "B": "Badminton.",
+        "C": "Volleyball.",
+        "D": "Basketball."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "The possibilities ofjoining the school sports team.",
+        "B": "The opportunities of winning some championships.",
+        "C": "The chances of getting an athletic scholarship later on.",
+        "D": "The odds ofbecoming a professional sportsman someday."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15",
+      "options": {
+        "A": "It differs entirely from indoor volleyball.",
+        "B": "It appeals to both schoolgirls and schoolboys.",
+        "C": "It is less popular than indoor sports in the country.",
+        "D": "It is completely different from other outdoor games."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "It usually requires years of preparations.",
+        "B": "It does a lot ofharm to the environment.",
+        "C": "It often burns over three hundred tonnes ofrefined fuel.",
+        "D": "It proves to be the most complicated stage of space missions."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "They are burnt up in outer space.",
+        "B": "They are guided back to Earth.",
+        "C": "They are reused up to 100 times.",
+        "D": "They are treated as expendable."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18",
+      "options": {
+        "A": "New technologies for bringing back space vehicles for recycling.",
+        "B": "The technology for meeting the needs ofcommercial space travel.",
+        "C": "Many of the technologies to limit the impact of space travel on Earth.",
+        "D": "The technology for effectively protecting ozone from being destroyed."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "It can help unskilled readers feel more secure.",
+        "B": "It can encourage reluctant readers to read aloud.",
+        "C": "It can strengthen children's confidence in others.",
+        "D": "It can boost children's interest in communication."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "By motivating children to find out about their favourite pets.",
+        "B": "By taking children to the library to borrow books on animals.",
+        "C": "By allowing children to surfthe internet about pets by themselves.",
+        "D": "By showing children how to acquire knowledge about healthy pets."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21",
+      "options": {
+        "A": "By learning that raising pets can do much good.",
+        "B": "By watching how healthy pets are brought up.",
+        "C": "By hearing about their peers'passion for pets.",
+        "D": "By visiting friends who have household pets"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Send would-be students a packet of information.",
+        "B": "Update regularly all information on their websites.",
+        "C": "Inform prospective students oftheir yearly enrollment.",
+        "D": "Answer questions raised by applicants and their parents."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Oversee private institutions directly.",
+        "B": "Follow other states'example.",
+        "C": "Supervise all schools consistently.",
+        "D": "Regulate public institutions by law."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "They are resourceful.",
+        "B": "They are competitive.",
+        "C": "They provide the best opportunity to realize one's dream.",
+        "D": "They appeal most to students from other states in the U.S."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25",
+      "options": {
+        "A": "Some students waste much time surfing the net.",
+        "B": "Students may need to visit too many websites.",
+        "C": "Students have to search for the information.",
+        "D": "Some students may lack adequate access.\nPart Ⅲ Reading Comprehension (40 minutes)"
+      },
+      "answer": "C"
+    }
+  ]
 }

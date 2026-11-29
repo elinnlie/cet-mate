@@ -1,0 +1,295 @@
+{
+  "paper": {
+    "exam_type": "CET4",
+    "year": 2026,
+    "month": 6,
+    "set_no": 1,
+    "answer_source": "ref/cet4_v2.db:2026-06-CET4-1.pdf"
+  },
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力理解",
+      "question_type": "听力理解",
+      "from_no": 1,
+      "to_no": 25
+    }
+  ],
+  "questions": [
+    {
+      "no": 1,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "He had bought meals with his online food ordering account.",
+        "B": "His son had used his cell phone to pay for playing a game.",
+        "C": "His son had ordered food from several restaurants.",
+        "D": "He had dined out at a famous five-star restaurant."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 2,
+      "intro": "Questions 1 and 2 are based on the news report you have just heard.",
+      "options": {
+        "A": "Teach his son a lesson.",
+        "C": "Ask his neighbors for help.",
+        "B": "Change his password.",
+        "D": "Buy a bigger refrigerator."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 3,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "They examined how visitors affected animal behaviour in zoos.",
+        "B": "They studied when the best time to feed animals in public was.",
+        "C": "They studied how animals adapted themselves to life in zoos.",
+        "D": "They examined what behaviours indicated animal boredom."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 4,
+      "intro": "Questions 3 and 4 are based on the news report you have just heard.",
+      "options": {
+        "A": "They socialise with zookeepers as well as with each other.",
+        "B": "They show good adaptability to living with humans.",
+        "C": "They have been kept as pets by humans.",
+        "D": "They have been born and raised in zoos."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 5,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Adjusting it.",
+        "B": "Suspending it.",
+        "C": "Reevaluating it.",
+        "D": "Expanding it."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 6,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "They could buy an electric bike for $400 in April.",
+        "B": "They could buy their first electric bike at a discount.",
+        "C": "They could enjoy free after-sale service for their purchase.",
+        "D": "They could get $1,200 from government funds if they qualified.\n2026 年 6 月大学英语四级考试真题(第 1 套) 1\nfour questions. Both the passage and the questions will be spoken only once. After you hear a"
+      },
+      "answer": "D"
+    },
+    {
+      "no": 7,
+      "intro": "Questions 5 to 7 are based on the news report you have just heard.",
+      "options": {
+        "A": "Put 400 more electric bikes on its streets.",
+        "B": "Increase the program funding by 8 percent.",
+        "C": "Resume its electric bike incentive program.",
+        "D": "Invest millions of dollars into the local economy."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 8,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "The coin collection.",
+        "C": "The ancient ornaments.",
+        "B": "The primitive tools.",
+        "D": "The 2,000-year-old clothes."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 9,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It is charming with narrow but beautiful streets.",
+        "B": "It attracts visitors from every corner of the world.",
+        "C": "It has flowers displayed around the Trevi Fountain.",
+        "D": "It is more attractive than the pictures in guidebooks."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 10,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "It is covered with wild grass.",
+        "C": "It is located away from an old church.",
+        "B": "It is very famous and pretty.",
+        "D": "It is surrounded by Spanish-style houses."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 11,
+      "intro": "Questions 8 to 11 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Ask Kathy what her plan is.",
+        "B": "Tell Kathy Mike will join them.",
+        "C": "Ask Kathy if she'd like to see the square.",
+        "D": "Tell Kathy Mike would like to have a change."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 12,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "How to fit into the bigger picture.",
+        "C": "How to create a solid first impression.",
+        "B": "How to get on with colleagues.",
+        "D": "How to succeed in a new job."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 13,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Get familiar with all the details of his job description.",
+        "B": "Learn about the relations within the organization.",
+        "C": "Recognize his own limitations and weaknesses.",
+        "D": "Understand his role from various perspectives."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 14,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Learning history.",
+        "C": "Creating reports for other departments to use.",
+        "B": "Meeting his boss.",
+        "D": "Leaving his coworkers in the present company."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 15,
+      "intro": "Questions 12 to 15 are based on the conversation you have just heard.",
+      "options": {
+        "A": "Get to know the decision-makers.",
+        "C": "Promote its products and services.",
+        "B": "Acquire decision-making authority.",
+        "D": "Observe its overall management."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 16,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "They do not tell marketers their feeling about a product.",
+        "B": "They do not compare competing brands and prices.",
+        "C": "They are not hesitant to contradict themselves.",
+        "D": "They are not sure what they really like to buy.\n2026 年 6 月大学英语四级考试真题(第 1 套) 2"
+      },
+      "answer": "B"
+    },
+    {
+      "no": 17,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Consumers are often attracted by new products.",
+        "B": "Consumers tend to make decisions on the spot.",
+        "C": "Consumers find it hard to resist temptation.",
+        "D": "Consumers are actually driven by emotion."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 18,
+      "intro": "Questions 16 to 18 are based on the passage you have just heard.",
+      "options": {
+        "A": "Draw consumers' attention to the luxury goods symbolizing quality life.",
+        "B": "Leave consumers the impression they are doing nothing manipulative.",
+        "C": "Highlight the emotional response it will trigger in the consumer.",
+        "D": "Remind consumers of the wide connections it can help to build."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 19,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "They are taking in a lot of plastic.",
+        "C": "They consume much processed food.",
+        "B": "They are polluting the environment.",
+        "D": "They make everything with plastics."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 20,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "Beer, salts and added sugars.",
+        "C": "Food packages and plastic bags.",
+        "B": "Tap water and take-away food.",
+        "D": "Air, bottled water and seafood."
+      },
+      "answer": "D"
+    },
+    {
+      "no": 21,
+      "intro": "Questions 19 to 21 are based on the passage you have just heard.",
+      "options": {
+        "A": "How much plastic there is in the remaining 85% of Americans' typical diet.",
+        "B": "What measures can be taken to prevent plastic objects from fragmenting.",
+        "C": "What harm microplastics may actually do to the average Americans.",
+        "D": "How many ways there are for microplastics to get into food and air."
+      },
+      "answer": "A"
+    },
+    {
+      "no": 22,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "They planned to adopt a pet animal.",
+        "C": "They had at least one pet.",
+        "B": "They kept not only a dog but a cat.",
+        "D": "They liked cats more than dogs."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 23,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "A sense of pride.",
+        "C": "A sense of purpose.",
+        "B": "A sense of duty.",
+        "D": "A sense of security."
+      },
+      "answer": "C"
+    },
+    {
+      "no": 24,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "A few problems with keeping big animals.",
+        "B": "Some disadvantages related to pet ownership.",
+        "C": "A few cases of getting attacked by pet animals.",
+        "D": "Some conflicts with neighbors due to pet keeping."
+      },
+      "answer": "B"
+    },
+    {
+      "no": 25,
+      "intro": "Questions 22 to 25 are based on the passage you have just heard.",
+      "options": {
+        "A": "Reduce as many symptoms of depression as medical help.",
+        "B": "Improve people's health as much as physical activities.",
+        "C": "Lower older people's stress as effectively as exercising.",
+        "D": "Bring many of the same benefits as human social support."
+      },
+      "answer": "D"
+    }
+  ]
+}
