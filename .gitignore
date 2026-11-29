@@ -13,3 +13,4 @@ backend/data/exam/papers/
 backend/data/exam/ref/
 # 听力音频大文件不入库（版权+77MB，见 docs/17），只保留 mapping/marks 配置
 backend/data/exam/audio/*.mp3
+backend/*.bak-*
