@@ -61,14 +61,19 @@ export interface WrongWord {
   createdAt: number
 }
 
-export function getSettings(): Promise<{ dailyNewWordGoal: number }> {
+export interface Settings {
+  dailyNewWordGoal: number
+  wordBook: string
+}
+
+export function getSettings(): Promise<Settings> {
   return request('/api/vocabulary/settings')
 }
 
-export function updateSettings(goal: number): Promise<{ dailyNewWordGoal: number }> {
+export function updateSettings(goal: number, wordBook: string): Promise<Settings> {
   return request('/api/vocabulary/settings', {
     method: 'PUT',
-    body: JSON.stringify({ dailyNewWordGoal: goal }),
+    body: JSON.stringify({ dailyNewWordGoal: goal, wordBook }),
   })
 }
 
@@ -92,6 +97,46 @@ export function submitReview(
 
 export function generateArticle(): Promise<Article> {
   return request('/api/vocabulary/articles/generate', { method: 'POST' })
+}
+
+export async function generateArticleStream(
+  onDelta: (text: string) => void,
+): Promise<Article> {
+  const res = await fetch('/api/vocabulary/articles/generate/stream', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+  })
+  if (!res.ok || !res.body) throw new Error('生成文章失败')
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buffer = ''
+  let content = ''
+  let article: Article | null = null
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buffer += decoder.decode(value, { stream: true })
+    const parts = buffer.split('\n\n')
+    buffer = parts.pop() ?? ''
+    for (const part of parts) {
+      const line = part.trim()
+      if (!line.startsWith('data:')) continue
+      const event = JSON.parse(line.slice(5)) as {
+        delta?: string
+        done?: boolean
+        article?: Article
+        error?: string
+      }
+      if (event.error) throw new Error(event.error)
+      if (event.delta) {
+        content += event.delta
+        onDelta(content)
+      }
+      if (event.done && event.article) article = event.article
+    }
+  }
+  if (!article) throw new Error('生成文章失败')
+  return article
 }
 
 export function getArticle(id: number): Promise<Article> {

@@ -6,7 +6,7 @@ from pathlib import Path
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ..ai import ask_ai
+from ..ai import ask_ai, ask_ai_stream
 from ..models.vocabulary import UserVocabulary, Vocabulary
 from ..repositories import vocabulary as repo
 
@@ -153,17 +153,32 @@ def remove_word(db: Session, user_id: int, word_id: int) -> None:
     repo.delete_user_word(db, item)
 
 
+DEFAULT_BOOK = "cet4_high"
+
+
+def _valid_book(key: str | None) -> dict:
+    book = next((b for b in BOOKS if b["key"] == key), None)
+    if book is None:
+        raise HTTPException(status_code=400, detail="词书不存在")
+    return book
+
+
 def get_settings(db: Session, user_id: int) -> dict:
     profile = repo.ensure_profile(db, user_id)
-    return {"daily_new_word_goal": profile.daily_new_word_goal}
+    return {
+        "daily_new_word_goal": profile.daily_new_word_goal,
+        "word_book": profile.word_book or DEFAULT_BOOK,
+    }
 
 
-def update_settings(db: Session, user_id: int, goal: int) -> dict:
+def update_settings(db: Session, user_id: int, goal: int, word_book: str) -> dict:
     if goal < 1 or goal > 200:
         raise HTTPException(status_code=400, detail="每日新词目标应在 1 到 200 之间")
+    _valid_book(word_book)
     profile = repo.ensure_profile(db, user_id)
     repo.update_goal(db, profile, goal)
-    return {"daily_new_word_goal": profile.daily_new_word_goal}
+    repo.update_word_book(db, profile, word_book)
+    return {"daily_new_word_goal": goal, "word_book": word_book}
 
 
 def get_or_create_today_session(db: Session, user_id: int) -> dict:
@@ -173,8 +188,12 @@ def get_or_create_today_session(db: Session, user_id: int) -> dict:
 
     if session is None:
         session = repo.create_session(db, user_id, today, profile.daily_new_word_goal)
-        exam_type = (profile.cet_level or "CET4").upper()
-        new_words = repo.pick_new_words(db, user_id, exam_type, session.new_word_target)
+        book = _valid_book(profile.word_book or DEFAULT_BOOK)
+        exclude = HIGH_FREQ_EXCLUDE if book["by_frequency"] else set()
+        new_words = repo.pick_new_words(
+            db, user_id, book["exam_type"], session.new_word_target,
+            book["by_frequency"], exclude,
+        )
         review_items = repo.pick_review_words(db, user_id, today)
 
         order = 0
@@ -302,6 +321,61 @@ def generate_article(db: Session, user_id: int) -> dict:
         repo.add_article_word(db, article.id, word.id, occurrences > 0, occurrences)
 
     return _article_out(db, article)
+
+
+def _sse(obj: dict) -> str:
+    return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
+
+
+def generate_article_stream(db: Session, user_id: int):
+    session = repo.get_session_by_date(db, user_id, date.today())
+    if session is None:
+        raise HTTPException(status_code=404, detail="今天还没有生成学习任务")
+
+    existing = repo.get_latest_article(db, session.id)
+    if existing and existing.status == "completed":
+        return iter([_sse({"done": True, "article": _article_out(db, existing)})])
+
+    items = repo.list_session_items(db, session.id)
+    words = []
+    for item in items:
+        word = repo.get_word(db, item.vocabulary_id)
+        if word:
+            words.append(word)
+    if not words:
+        raise HTTPException(status_code=400, detail="今天没有可生成文章的单词")
+
+    article = repo.create_article(db, session.id)
+    word_list = "\n".join(
+        f"- {w.word} ({w.part_of_speech or '词性不限'}): {w.meaning}" for w in words
+    )
+    prompt = (
+        "你是一位英语老师，请写一篇 250 词左右的英文短文，"
+        "主题贴近校园或日常生活，语言自然流畅。\n"
+        "要求：尽可能自然地把下面所有单词都用上，不要用列表，不要逐词解释，"
+        "用加粗标记每个用到的目标词。\n\n目标词：\n" + word_list
+    )
+
+    def event_stream():
+        full = ""
+        try:
+            for delta in ask_ai_stream(prompt):
+                full += delta
+                yield _sse({"delta": delta})
+        except Exception as exc:
+            article.status = "failed"
+            db.commit()
+            yield _sse({"error": f"文章生成失败：{exc}"})
+            return
+
+        repo.update_article(db, article, "今日目标词阅读", full, "deepseek-flash")
+        plain = re.sub(r"\*\*|#|\*", "", full)
+        for word in words:
+            occurrences = len(re.findall(rf"\b{re.escape(word.word)}\b", plain, re.IGNORECASE))
+            repo.add_article_word(db, article.id, word.id, occurrences > 0, occurrences)
+        yield _sse({"done": True, "article": _article_out(db, article)})
+
+    return event_stream()
 
 
 def get_article(db: Session, user_id: int, article_id: int) -> dict:

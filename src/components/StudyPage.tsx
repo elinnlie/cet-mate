@@ -7,7 +7,7 @@ import {
   createTodaySession,
   getTodaySession,
   submitReview,
-  generateArticle,
+  generateArticleStream,
   getArticle,
   listWrongWords,
   addWrongWord,
@@ -182,51 +182,63 @@ function StudyTab({
 
 function ArticleTab() {
   const [article, setArticle] = useState<Article | null>(null)
+  const [streamText, setStreamText] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   async function generate() {
     setLoading(true)
     setError('')
+    setStreamText('')
     try {
-      setArticle(await generateArticle())
+      setArticle(await generateArticleStream((text) => setStreamText(text)))
     } catch (err) {
       setError(err instanceof Error ? err.message : '生成失败')
     } finally {
       setLoading(false)
+      setStreamText('')
     }
   }
+
+  const showArticle = article && !streamText
 
   return (
     <div className="study-card">
       <h2>AI 阅读文章</h2>
       <p className="hint">把今天的目标词写进一篇短文，在上下文里再记一遍。</p>
       {error && <p className="auth-error">{error}</p>}
-      {!article ? (
+      {!article && !streamText ? (
         <button className="primary-btn" onClick={generate} disabled={loading}>
-          {loading ? '正在生成…' : '生成今日文章'}
+          生成今日文章
         </button>
       ) : (
         <>
-          <div className="article-meta">
-            <span className="coverage">
-              目标词覆盖 {article.words.filter((w) => w.appeared).length}/{article.words.length}
-            </span>
-            <button className="text-btn" onClick={generate} disabled={loading}>
-              {loading ? '重新生成中…' : '重新生成'}
-            </button>
-          </div>
-          <div className="word-chips">
-            {article.words.map((w) => (
-              <span key={w.word} className={w.appeared ? 'chip hit' : 'chip miss'}>
-                {w.word} {w.appeared ? `×${w.occurrenceCount}` : '未出现'}
+          {showArticle && (
+            <div className="article-meta">
+              <span className="coverage">
+                目标词覆盖 {article.words.filter((w) => w.appeared).length}/{article.words.length}
               </span>
-            ))}
-          </div>
+              <button className="text-btn" onClick={generate} disabled={loading}>
+                重新生成
+              </button>
+            </div>
+          )}
+          {showArticle && (
+            <div className="word-chips">
+              {article.words.map((w) => (
+                <span key={w.word} className={w.appeared ? 'chip hit' : 'chip miss'}>
+                  {w.word} {w.appeared ? `×${w.occurrenceCount}` : '未出现'}
+                </span>
+              ))}
+            </div>
+          )}
           <article
             className="article-content"
-            dangerouslySetInnerHTML={{ __html: formatArticle(article.content || '') }}
+            dangerouslySetInnerHTML={{
+              __html: formatArticle(streamText || article?.content || ''),
+            }}
           />
+          {loading && <p className="hint">正在生成文章…</p>}
         </>
       )}
     </div>
@@ -320,17 +332,21 @@ function SettingsTab({
   onSaved: () => void
 }) {
   const [goal, setGoal] = useState<number>(20)
+  const [book, setBook] = useState('cet4_high')
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     getSettings()
-      .then((s) => setGoal(s.dailyNewWordGoal))
+      .then((s) => {
+        setGoal(s.dailyNewWordGoal)
+        setBook(s.wordBook)
+      })
       .catch(() => {})
   }, [])
 
   async function save() {
     try {
-      await updateSettings(goal)
+      await updateSettings(goal, book)
       setSaved(true)
       setTimeout(() => setSaved(false), 2000)
       onSaved()
@@ -354,8 +370,21 @@ function SettingsTab({
         />
         <span>个 / 天</span>
       </div>
+      <div className="setting-row">
+        <label htmlFor="book">背诵词书</label>
+        <select
+          id="book"
+          value={book}
+          onChange={(e) => setBook(e.target.value)}
+        >
+          <option value="cet4_high">四级高频词</option>
+          <option value="cet6_high">六级高频词</option>
+          <option value="cet4_all">四级词汇</option>
+          <option value="cet6_all">六级词汇</option>
+        </select>
+      </div>
       <p className="hint">
-        当前设置会在明天生成新任务时生效。今日目标：{session?.newWordTarget ?? '-'} 个。
+        词书按各自顺序背诵：高频词按真题词频，词汇按字母序。当前设置会在明天生成新任务时生效。今日目标：{session?.newWordTarget ?? '-'} 个。
       </p>
       <button className="primary-btn" onClick={save}>
         {saved ? '已保存' : '保存设置'}

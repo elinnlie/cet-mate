@@ -24,6 +24,7 @@ class UserProfile(Base):
     cet_level: Mapped[str | None] = mapped_column(String(10))
     english_level: Mapped[str | None] = mapped_column(String(20))
     daily_new_word_goal: Mapped[int] = mapped_column(Integer, default=20, nullable=False)
+    word_book: Mapped[str | None] = mapped_column(String(30))
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
 
 

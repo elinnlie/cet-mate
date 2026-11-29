@@ -83,21 +83,37 @@ def update_goal(db: Session, profile: UserProfile, goal: int) -> None:
     db.commit()
 
 
-def pick_new_words(db: Session, user_id: int, exam_type: str, count: int) -> list[Vocabulary]:
+def update_word_book(db: Session, profile: UserProfile, word_book: str) -> None:
+    profile.word_book = word_book
+    db.commit()
+
+
+def pick_new_words(
+    db: Session,
+    user_id: int,
+    exam_type: str,
+    count: int,
+    by_frequency: bool,
+    exclude: set[str],
+) -> list[Vocabulary]:
     learned = db.query(UserVocabulary.vocabulary_id).filter(
         UserVocabulary.user_id == user_id
     )
-    return (
+    query = (
         db.query(Vocabulary)
         .join(VocabularyFrequency, VocabularyFrequency.vocabulary_id == Vocabulary.id)
         .filter(
             VocabularyFrequency.exam_type == exam_type,
             ~Vocabulary.id.in_(learned),
         )
-        .order_by(Vocabulary.id)
-        .limit(count)
-        .all()
     )
+    if exclude:
+        query = query.filter(Vocabulary.word.notin_(exclude))
+    if by_frequency:
+        query = query.order_by(VocabularyFrequency.occurrence_count.desc(), Vocabulary.word)
+    else:
+        query = query.order_by(func.lower(Vocabulary.word), Vocabulary.word)
+    return query.limit(count).all()
 
 
 def count_book_words(db: Session, exam_type: str, exclude: set[str]) -> int:

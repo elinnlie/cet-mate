@@ -34,12 +34,14 @@ class SettingsResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     daily_new_word_goal: int = Field(serialization_alias="dailyNewWordGoal")
+    word_book: str = Field(serialization_alias="wordBook")
 
 
 class SettingsRequest(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     daily_new_word_goal: int = Field(alias="dailyNewWordGoal")
+    word_book: str = Field(alias="wordBook")
 
 
 class SessionItemResponse(BaseModel):
