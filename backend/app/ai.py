@@ -21,13 +21,14 @@ def ask_ai(question: str) -> str:
 
 
 def ask_ai_stream(question: str):
-    stream = client.chat.completions.create(
-        model="deepseek-flash",
-        messages=[
-            {"role": "user", "content": question},
-        ],
-        stream=True,
-    )
+    yield from chat_stream([{"role": "user", "content": question}])
+
+
+def chat_stream(messages: list[dict], model: str = "deepseek-flash", max_tokens: int | None = None):
+    kwargs = {"model": model, "messages": messages, "stream": True}
+    if max_tokens is not None:
+        kwargs["max_tokens"] = max_tokens
+    stream = client.chat.completions.create(**kwargs)
     for chunk in stream:
         if chunk.choices:
             delta = chunk.choices[0].delta.content

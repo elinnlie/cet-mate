@@ -3,7 +3,13 @@ from datetime import date, timedelta
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
+from ..models.user import UserProfile
 from ..repositories import study_plan as repo
+
+
+def _word_goal(db: Session, user_id: int) -> int:
+    profile = db.query(UserProfile).filter(UserProfile.user_id == user_id).first()
+    return profile.daily_new_word_goal if profile else 20
 
 
 def _goal_dict(goal) -> dict:
@@ -17,22 +23,28 @@ def _goal_dict(goal) -> dict:
 
 
 def _plan_dict(db: Session, plan) -> dict:
+    word_goal = _word_goal(db, plan.user_id)
+    tasks = []
+    for task in repo.list_tasks(db, plan.id):
+        title = task.title
+        if task.task_type == "vocabulary":
+            title = f"背 {word_goal} 个单词"
+        tasks.append(
+            {
+                "id": task.id,
+                "task_type": task.task_type,
+                "title": title,
+                "scheduled_date": task.scheduled_date,
+                "status": task.status,
+            }
+        )
     return {
         "id": plan.id,
         "title": plan.title,
         "start_date": plan.start_date,
         "end_date": plan.end_date,
         "status": plan.status,
-        "tasks": [
-            {
-                "id": task.id,
-                "task_type": task.task_type,
-                "title": task.title,
-                "scheduled_date": task.scheduled_date,
-                "status": task.status,
-            }
-            for task in repo.list_tasks(db, plan.id)
-        ],
+        "tasks": tasks,
     }
 
 
@@ -81,10 +93,11 @@ def generate_plan(db: Session, user_id: int, data: dict) -> dict:
         today,
         today + timedelta(days=days - 1),
     )
+    word_goal = _word_goal(db, user_id)
     for offset in range(days):
         scheduled = today + timedelta(days=offset)
         repo.add_task(
-            db, plan.id, "vocabulary", f"背 {data['daily_words']} 个单词", scheduled
+            db, plan.id, "vocabulary", f"背 {word_goal} 个单词", scheduled
         )
         repo.add_task(
             db, plan.id, "question", f"做 {data['daily_questions']} 道题", scheduled

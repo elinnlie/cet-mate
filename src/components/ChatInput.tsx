@@ -19,7 +19,7 @@ function ChatInput(props: Props) {
 
   return (
     <div className="chat-input">
-      <input value={text} onChange={handleChange} placeholder="询问康护云" />
+      <input value={text} onChange={handleChange} placeholder="输入你的问题，AI 助手会结合真题资料回答" />
       <button onClick={handleSend}>发送</button>
     </div>
   )

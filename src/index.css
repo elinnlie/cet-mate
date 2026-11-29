@@ -1494,22 +1494,14 @@ h1, h2, h3, p {
 
 .message.user {
   align-self: flex-end;
-  background: var(--ink);
-  color: var(--paper);
+  background: #f4e7df;
+  color: var(--ink);
 }
 
 .message.assistant {
   align-self: flex-start;
   background: #fff;
   border: 1px solid var(--line);
-}
-
-.role {
-  font-family: var(--font-head);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--gray);
-  margin-bottom: 6px;
 }
 
 .content {
@@ -2203,6 +2195,21 @@ h1, h2, h3, p {
 .writing-busy {
   font-size: 13px;
   color: var(--orange);
+}
+
+.writing-stream-comment {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  background: #fff;
+}
+
+.writing-comment-text {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  color: var(--ink);
 }
 
 .writing-layout {

@@ -21,7 +21,6 @@ function PlanPage() {
   const [targetScore, setTargetScore] = useState('500')
   const [examDate, setExamDate] = useState('')
   const [goalId, setGoalId] = useState('')
-  const [dailyWords, setDailyWords] = useState('20')
   const [dailyQuestions, setDailyQuestions] = useState('10')
 
   async function load() {
@@ -70,7 +69,7 @@ function PlanPage() {
     run(() =>
       generatePlan({
         goalId: Number(goalId),
-        dailyWords: Number(dailyWords) || 20,
+        dailyWords: 0,
         dailyQuestions: Number(dailyQuestions) || 10,
       }),
     )
@@ -141,12 +140,6 @@ function PlanPage() {
             </select>
             <input
               type="number"
-              placeholder="每日词数"
-              value={dailyWords}
-              onChange={(e) => setDailyWords(e.target.value)}
-            />
-            <input
-              type="number"
               placeholder="每日题数"
               value={dailyQuestions}
               onChange={(e) => setDailyQuestions(e.target.value)}
@@ -155,7 +148,9 @@ function PlanPage() {
               生成计划
             </button>
           </div>
-          <p className="hint">按考试日期倒推，每天生成背词和做题两项任务；新建计划会替换旧计划。</p>
+          <p className="hint">
+            按考试日期倒推，每天生成背词和做题两项任务；背词数量跟随单词学习里的每日目标。新建计划会替换旧计划。
+          </p>
         </div>
 
         {plan && (
