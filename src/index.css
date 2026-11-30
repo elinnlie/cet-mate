@@ -109,6 +109,13 @@ h1, h2, h3, p {
   font-size: 13px;
 }
 
+.auth-hint {
+  margin: 0;
+  color: var(--gray);
+  font-size: 13px;
+  text-align: center;
+}
+
 .app-shell {
   display: flex;
   flex-direction: row;

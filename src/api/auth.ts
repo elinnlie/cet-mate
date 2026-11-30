@@ -19,15 +19,29 @@ export function clearToken(): void {
   localStorage.removeItem(TOKEN_KEY)
 }
 
+export interface RegisterInfo {
+  requireInvite: boolean
+  slotsLeft: number | null
+}
+
+export async function fetchRegisterInfo(): Promise<RegisterInfo> {
+  const response = await fetch('/api/auth/register-info')
+  if (!response.ok) {
+    throw new Error('无法获取注册配置')
+  }
+  return (await response.json()) as RegisterInfo
+}
+
 export async function register(
   username: string,
   email: string,
   password: string,
+  inviteCode?: string,
 ): Promise<User> {
   const response = await fetch('/api/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, email, password }),
+    body: JSON.stringify({ username, email, password, inviteCode: inviteCode || null }),
   })
   if (!response.ok) {
     const data = await response.json()

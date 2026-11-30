@@ -2,9 +2,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class UserCreate(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
     username: str
     email: str
     password: str
+    invite_code: str | None = Field(default=None, alias="inviteCode")
 
 
 class UserResponse(BaseModel):
