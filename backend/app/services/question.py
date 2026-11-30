@@ -48,7 +48,7 @@ def get_questions(
     }
 
 
-def get_paper_list(db: Session) -> list[dict]:
+def get_paper_list(db: Session, exam_type: str | None = None) -> list[dict]:
     return [
         {
             "id": p.id,
@@ -61,7 +61,7 @@ def get_paper_list(db: Session) -> list[dict]:
             "answer_pdf": p.answer_pdf,
             "total_questions": p.total_questions,
         }
-        for p in list_papers(db)
+        for p in list_papers(db, exam_type)
     ]
 
 
@@ -210,6 +210,7 @@ def get_question_context(db: Session, user_id: int, question_id: int) -> dict:
         "isCorrect": bool(record.is_correct) if record else None,
         "answeredAt": int(record.created_at.timestamp() * 1000) if record else None,
     }
+
 
 def submit_answers(db: Session, user_id: int, answers: list[dict]) -> dict:
     ids = [a["question_id"] for a in answers]

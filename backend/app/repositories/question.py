@@ -16,12 +16,13 @@ def list_questions(
     return q.order_by(Question.question_no).all()
 
 
-def list_papers(db: Session) -> list[ExamPaper]:
-    return (
-        db.query(ExamPaper)
-        .order_by(ExamPaper.year.desc(), ExamPaper.month.desc(), ExamPaper.set_no.asc())
-        .all()
-    )
+def list_papers(db: Session, exam_type: str | None = None) -> list[ExamPaper]:
+    q = db.query(ExamPaper)
+    if exam_type:
+        q = q.filter(ExamPaper.exam_type == exam_type)
+    return q.order_by(
+        ExamPaper.year.desc(), ExamPaper.month.desc(), ExamPaper.set_no.asc()
+    ).all()
 
 
 def get_paper(db: Session, paper_id: int) -> ExamPaper | None:
@@ -84,6 +85,7 @@ def latest_study_record(db: Session, user_id: int, question_id: int) -> StudyRec
         .order_by(StudyRecord.id.desc())
         .first()
     )
+
 
 def get_wrong_question(db: Session, user_id: int, question_id: int) -> WrongQuestion | None:
     return (

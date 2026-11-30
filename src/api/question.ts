@@ -91,6 +91,7 @@ export interface QuestionContext {
   isCorrect: boolean | null
   answeredAt: number | null
 }
+
 export interface Translation {
   materialId: number
   translation: string
@@ -125,8 +126,11 @@ export async function fetchQuestions(examType?: string, questionType?: string, p
   return data.questions
 }
 
-export async function fetchPapers() {
-  return request<Paper[]>('', undefined, PAPER_API)
+export async function fetchPapers(examType?: string) {
+  const params = new URLSearchParams()
+  if (examType) params.set('exam_type', examType)
+  const qs = params.toString()
+  return request<Paper[]>(qs ? `?${qs}` : '', undefined, PAPER_API)
 }
 
 export async function fetchPaper(paperId: number) {

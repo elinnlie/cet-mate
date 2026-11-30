@@ -9,12 +9,13 @@ import PlanPage from './components/PlanPage'
 import PlaceholderPage from './components/PlaceholderPage'
 import ListeningPage from './components/ListeningPage'
 import WritingPage from './components/WritingPage'
+import FeedbackPage from './components/FeedbackPage'
 import ChatContextBar from './components/ChatContextBar'
 import CurrentQuestionCard from './components/CurrentQuestionCard'
 import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
-import { getToken, clearToken, getCurrentUser } from './api/auth'
+import { getToken, clearToken, getCurrentUser, setCetLevel } from './api/auth'
 import {
   getMessages,
   sendMessageStream,
@@ -39,6 +40,7 @@ function App() {
   const [showPdf, setShowPdf] = useState(false)
   const [writingKind, setWritingKind] = useState('writing')
   const [currentQuestionId, setCurrentQuestionId] = useState<number | null>(null)
+  const [level, setLevel] = useState<string>('CET4')
 
   useEffect(() => {
     try {
@@ -54,7 +56,9 @@ function App() {
         return
       }
       try {
-        setUser(await getCurrentUser())
+        const u = await getCurrentUser()
+        setUser(u)
+        if (u.cetLevel) setLevel(u.cetLevel)
       } catch {
         clearToken()
       } finally {
@@ -176,6 +180,12 @@ function App() {
     })
   }
 
+  async function handleLevelChange(newLevel: string) {
+    await setCetLevel(newLevel)
+    setLevel(newLevel)
+    if (user) setUser({ ...user, cetLevel: newLevel })
+  }
+
   function handleLogout() {
     clearToken()
     setUser(null)
@@ -201,7 +211,9 @@ function App() {
       <AuthPage
         onSuccess={async () => {
           try {
-            setUser(await getCurrentUser())
+            const u = await getCurrentUser()
+            setUser(u)
+            if (u.cetLevel) setLevel(u.cetLevel)
           } catch {
             clearToken()
           }
@@ -233,7 +245,14 @@ function App() {
         ))}
       </nav>
     )
-    content = <StudyPage tab={studyTab} onTab={setStudyTab} />
+    content = (
+      <StudyPage
+        tab={studyTab}
+        onTab={setStudyTab}
+        level={level}
+        onLevel={handleLevelChange}
+      />
+    )
   } else if (view === 'quiz') {
     topbarTools = (
       <div className="topbar-combo">
@@ -285,6 +304,7 @@ function App() {
         onQuestionType={setQuestionType}
         showPdf={showPdf}
         onShowPdf={setShowPdf}
+        examType={level}
         onAskAI={(questionId) => {
           try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
           setCurrentQuestionId(questionId)
@@ -305,9 +325,9 @@ function App() {
         ← 学习总览
       </button>
     )
-    content = <PlanPage />
+    content = <PlanPage level={level} />
   } else if (view === 'listening') {
-    content = <ListeningPage />
+    content = <ListeningPage level={level} />
   } else if (view === 'writing') {
     topbarTools = (
       <nav className="topbar-tabs">
@@ -326,6 +346,8 @@ function App() {
       </nav>
     )
     content = <WritingPage kind={writingKind} onKind={setWritingKind} />
+  } else if (view === 'feedback') {
+    content = <FeedbackPage />
   } else {
     content = (
       <div className="chat">
@@ -359,6 +381,24 @@ function App() {
       onSelectConversation={handleSelect}
       onCreateConversation={handleCreate}
     >
+      {!user.cetLevel && (
+        <div className="level-guide-mask">
+          <div className="level-guide">
+            <h2>选择你的考试级别</h2>
+            <p>我们会按你的级别准备真题和词书，之后可在「学习设置」里随时切换。</p>
+            <div className="level-guide-choices">
+              <button onClick={() => void handleLevelChange('CET4')}>
+                <strong>CET4</strong>
+                <span>大学英语四级</span>
+              </button>
+              <button onClick={() => void handleLevelChange('CET6')}>
+                <strong>CET6</strong>
+                <span>大学英语六级</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {content}
     </AppShell>
   )

@@ -19,9 +19,11 @@ type Tab = 'study' | 'book' | 'article' | 'wrong' | 'settings'
 interface Props {
   tab: Tab
   onTab: (tab: Tab) => void
+  level: string
+  onLevel: (level: string) => Promise<void>
 }
 
-function StudyPage({ tab, onTab }: Props) {
+function StudyPage({ tab, onTab, level, onLevel }: Props) {
   const [session, setSession] = useState<StudySession | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -57,7 +59,14 @@ function StudyPage({ tab, onTab }: Props) {
         {tab === 'book' && <WordBookTab />}
         {tab === 'article' && <ArticleTab />}
         {tab === 'wrong' && <WrongWordsTab session={session} />}
-        {tab === 'settings' && <SettingsTab session={session} onSaved={loadSession} />}
+        {tab === 'settings' && (
+          <SettingsTab
+            session={session}
+            onSaved={loadSession}
+            level={level}
+            onLevel={onLevel}
+          />
+        )}
       </main>
     </div>
   )
@@ -327,13 +336,18 @@ function WrongWordsTab({ session }: { session: StudySession | null }) {
 function SettingsTab({
   session,
   onSaved,
+  level,
+  onLevel,
 }: {
   session: StudySession | null
   onSaved: () => void
+  level: string
+  onLevel: (level: string) => Promise<void>
 }) {
   const [goal, setGoal] = useState<number>(20)
   const [book, setBook] = useState('cet4_high')
   const [saved, setSaved] = useState(false)
+  const [savingLevel, setSavingLevel] = useState(false)
 
   useEffect(() => {
     getSettings()
@@ -343,6 +357,20 @@ function SettingsTab({
       })
       .catch(() => {})
   }, [])
+
+  async function changeLevel(next: string) {
+    if (next === level) return
+    setSavingLevel(true)
+    try {
+      await onLevel(next)
+      const s = await getSettings()
+      setBook(s.wordBook)
+    } catch {
+      // 忽略
+    } finally {
+      setSavingLevel(false)
+    }
+  }
 
   async function save() {
     try {
@@ -358,6 +386,22 @@ function SettingsTab({
   return (
     <div className="study-card">
       <h2>学习设置</h2>
+      <div className="setting-row">
+        <label>考试级别</label>
+        <div className="level-switch">
+          {(['CET4', 'CET6'] as const).map((lv) => (
+            <button
+              key={lv}
+              className={level === lv ? 'active' : ''}
+              disabled={savingLevel}
+              onClick={() => void changeLevel(lv)}
+            >
+              {lv === 'CET4' ? '四级' : '六级'}
+            </button>
+          ))}
+        </div>
+        <span className="hint-inline">切换后真题书架与词书默认值会跟着变</span>
+      </div>
       <div className="setting-row">
         <label htmlFor="goal">每日新词目标</label>
         <input

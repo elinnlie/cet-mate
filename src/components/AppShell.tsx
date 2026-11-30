@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Conversation } from '../types/chat'
 
-export type View = 'analytics' | 'study' | 'quiz' | 'listening' | 'writing' | 'chat' | 'plan'
+export type View = 'analytics' | 'study' | 'quiz' | 'listening' | 'writing' | 'chat' | 'plan' | 'feedback'
 
 const NAV: { key: View; label: string; hint?: string }[] = [
   { key: 'analytics', label: '学习总览' },
@@ -9,6 +9,7 @@ const NAV: { key: View; label: string; hint?: string }[] = [
   { key: 'quiz', label: '真题练习' },
   { key: 'listening', label: '听力训练' },
   { key: 'writing', label: '写作翻译' },
+  { key: 'feedback', label: '产品与反馈' },
 ]
 
 interface Props {
@@ -44,7 +45,7 @@ function AppShell({
   onCreateConversation,
   children,
 }: Props) {
-  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 1100)
 
   useEffect(() => {
     const close = () => setSidebarOpen(false)

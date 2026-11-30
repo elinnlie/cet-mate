@@ -11,6 +11,7 @@ import {
   type WritingPractice,
   type WritingPrompt,
 } from '../api/writing'
+import WritingCanvas from './WritingCanvas'
 
 interface Props {
   kind: string
@@ -30,6 +31,8 @@ function WritingPage({ kind, onKind }: Props) {
   const [activeHistory, setActiveHistory] = useState<WritingPractice | null>(null)
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
+  const [handwriting, setHandwriting] = useState(false)
+  const [canvasKey, setCanvasKey] = useState(0)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const kindRef = useRef(kind)
@@ -62,6 +65,8 @@ function WritingPage({ kind, onKind }: Props) {
     setActiveHistory(null)
     setError('')
     setText('')
+    setHandwriting(false)
+    setCanvasKey((k) => k + 1)
   }, [kind])
 
   function onSelectPrompt(id: string) {
@@ -84,6 +89,22 @@ function WritingPage({ kind, onKind }: Props) {
     } finally {
       setBusy('')
       if (fileRef.current) fileRef.current.value = ''
+    }
+  }
+
+  async function onHandwritten(base64: string) {
+    setBusy('识别中…')
+    setError('')
+    try {
+      const res = await recognizeImage(base64)
+      setText(res.text)
+      setStage('input')
+      setHandwriting(false)
+      setCanvasKey((k) => k + 1)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '识别失败')
+    } finally {
+      setBusy('')
     }
   }
 
@@ -150,6 +171,8 @@ function WritingPage({ kind, onKind }: Props) {
     setText('')
     setStage('input')
     setError('')
+    setHandwriting(false)
+    setCanvasKey((k) => k + 1)
   }
 
   return (
@@ -190,12 +213,24 @@ function WritingPage({ kind, onKind }: Props) {
           {stage === 'input' && (
             <>
               <div className="writing-field">
-                <label>作答内容（拍照识别后可修改）</label>
+                <div className="writing-field-head">
+                  <label>作答内容（拍照或手写识别后可修改）</label>
+                  <button
+                    className="writing-btn"
+                    onClick={() => setHandwriting((v) => !v)}
+                    disabled={!!busy}
+                  >
+                    {handwriting ? '收起手写' : '手写作答'}
+                  </button>
+                </div>
+                {handwriting && (
+                  <WritingCanvas key={canvasKey} busy={!!busy} onRecognize={onHandwritten} />
+                )}
                 <textarea
                   className="writing-answer"
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="点下方按钮拍照上传，或直接在此输入英文作答"
+                  placeholder="拍照、手写识别，或直接在此输入英文作答"
                   rows={10}
                 />
               </div>

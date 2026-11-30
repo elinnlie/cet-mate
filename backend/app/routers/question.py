@@ -31,8 +31,12 @@ PDF_NAME_RE = re.compile(r"^cet4_\d{4}_\d{2}_\d(_ans)?\.pdf$")
 
 
 @paper_router.get("", response_model=list[PaperResponse])
-def list_papers(db: Session = Depends(get_db), user=Depends(get_current_user)):
-    return service.get_paper_list(db)
+def list_papers(
+    exam_type: str | None = None,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    return service.get_paper_list(db, exam_type)
 
 
 @paper_router.get("/{paper_id}", response_model=PaperResponse)
@@ -102,6 +106,7 @@ def question_context(
     user=Depends(get_current_user),
 ):
     return service.get_question_context(db, user.id, question_id)
+
 
 @router.post("/{question_id}/explanation", response_model=ExplanationResponse)
 def explain(

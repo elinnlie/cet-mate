@@ -11,13 +11,13 @@ import {
   type PlanTask,
 } from '../api/plan'
 
-function PlanPage() {
+function PlanPage({ level }: { level: string }) {
   const [goals, setGoals] = useState<Goal[]>([])
   const [plan, setPlan] = useState<Plan | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const [examType, setExamType] = useState('CET4')
+  const [examType, setExamType] = useState(level)
   const [targetScore, setTargetScore] = useState('500')
   const [examDate, setExamDate] = useState('')
   const [goalId, setGoalId] = useState('')
@@ -33,6 +33,10 @@ function PlanPage() {
   useEffect(() => {
     load().catch((err) => setError(err instanceof Error ? err.message : '加载失败'))
   }, [])
+
+  useEffect(() => {
+    setExamType(level)
+  }, [level])
 
   async function run(action: () => Promise<unknown>) {
     setBusy(true)

@@ -88,6 +88,11 @@ def update_word_book(db: Session, profile: UserProfile, word_book: str) -> None:
     db.commit()
 
 
+def update_cet_level(db: Session, profile: UserProfile, level: str) -> None:
+    profile.cet_level = level
+    db.commit()
+
+
 def pick_new_words(
     db: Session,
     user_id: int,

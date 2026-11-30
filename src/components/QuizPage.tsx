@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import AnnotationCanvas from './AnnotationCanvas'
 import {
   explainQuestion,
   fetchPaper,
@@ -53,6 +54,7 @@ interface Props {
   onQuestionType: (type: string) => void
   showPdf: boolean
   onShowPdf: (show: boolean) => void
+  examType?: string
   onAskAI?: (questionId: number) => void
 }
 
@@ -65,6 +67,7 @@ function QuizPage({
   onQuestionType,
   showPdf,
   onShowPdf,
+  examType,
   onAskAI,
 }: Props) {
   const [paperList, setPaperList] = useState<Paper[]>([])
@@ -83,13 +86,16 @@ function QuizPage({
   const [translations, setTranslations] = useState<Record<number, string>>({})
   const [translating, setTranslating] = useState<number | null>(null)
   const [showTranslation, setShowTranslation] = useState(false)
+  const [annotating, setAnnotating] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
-    fetchPapers()
+    if (!examType) return
+    setPaperList([])
+    fetchPapers(examType)
       .then(setPaperList)
       .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
-  }, [])
+  }, [examType])
 
   async function loadPaper(id: number) {
     try {
@@ -357,29 +363,43 @@ function QuizPage({
       {tab === 'practice' ? (
         view === 'shelf' ? (
           <div className="quiz-main quiz-shelf-main">
-            <div className="quiz-shelf">
-              {paperList.map((p) => (
-                <button
-                  key={p.id}
-                  className="quiz-book"
-                  onClick={() => {
-                    onView('practice')
-                    window.dispatchEvent(new Event('cetmate:close-sidebar'))
-                    void loadPaper(p.id)
-                  }}
-                >
-                  <span className="quiz-book-year">
-                    {p.year}
-                    <span> 年 {p.month} 月</span>
-                  </span>
-                  <span className="quiz-book-set">第{'一二三'[p.setNo - 1] || p.setNo}套</span>
-                  <span className="quiz-book-meta">
-                    共 {p.totalQuestions} 题
-                    <span className="quiz-book-go">开始做题 →</span>
-                  </span>
-                </button>
-              ))}
+            <div className="quiz-shelf-head">
+              <span className="quiz-shelf-level">
+                {examType === 'CET6' ? '六级' : '四级'}真题 · {paperList.length} 套
+              </span>
             </div>
+            {paperList.length === 0 ? (
+              <div className="quiz-shelf-empty">
+                <p>暂无{examType === 'CET6' ? '六级' : '四级'}真题</p>
+                <span>{examType === 'CET6' ? '六级真题正在补充中，词书和学习计划仍可正常使用' : '试卷正在整理中'}</span>
+              </div>
+            ) : (
+              <div className="quiz-shelf">
+                {paperList.map((p) => (
+                  <button
+                    key={p.id}
+                    className="quiz-book"
+                    onClick={() => {
+                      onView('practice')
+                      window.dispatchEvent(new Event('cetmate:close-sidebar'))
+                      void loadPaper(p.id)
+                    }}
+                  >
+                    <span className="quiz-book-year">
+                      {p.year}
+                      <span> 年 {p.month} 月</span>
+                    </span>
+                    <span className="quiz-book-set">
+                      {p.examType === 'CET6' ? '六级' : '四级'} · 第{'一二三'[p.setNo - 1] || p.setNo}套
+                    </span>
+                    <span className="quiz-book-meta">
+                      共 {p.totalQuestions} 题
+                      <span className="quiz-book-go">开始做题 →</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
         <div className="quiz-main">
@@ -443,16 +463,28 @@ function QuizPage({
                       </button>
                     ))}
                   </div>
-                  <button
-                    className="quiz-translate"
-                    onClick={() =>
-                      showTranslation
-                        ? setShowTranslation(false)
-                        : handleTranslate(activeGroup.material.id)
-                    }
-                  >
-                    {showTranslation ? '看原文' : '翻译'}
-                  </button>
+                  <div className="quiz-doc-actions">
+                    <button
+                      className={`quiz-translate${annotating ? ' active' : ''}`}
+                      onClick={() => {
+                        const next = !annotating
+                        setAnnotating(next)
+                        if (next) setShowTranslation(false)
+                      }}
+                    >
+                      {annotating ? '退出标注' : '标注'}
+                    </button>
+                    <button
+                      className="quiz-translate"
+                      onClick={() =>
+                        showTranslation
+                          ? setShowTranslation(false)
+                          : handleTranslate(activeGroup.material.id)
+                      }
+                    >
+                      {showTranslation ? '看原文' : '翻译'}
+                    </button>
+                  </div>
                 </div>
                 <div className="quiz-doc-body">
                   {showTranslation ? (
@@ -466,11 +498,16 @@ function QuizPage({
                       </div>
                     )
                   ) : (
-                    <div className="quiz-passage">
-                      {activeGroup.material.content.split('\n\n').map((para, i) => (
-                        <p key={i}>{para}</p>
-                      ))}
-                    </div>
+                    <AnnotationCanvas
+                      storageKey={`annotation-${paper?.id}-${activeGroup.material.id}`}
+                      active={annotating}
+                    >
+                      <div className="quiz-passage">
+                        {activeGroup.material.content.split('\n\n').map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+                    </AnnotationCanvas>
                   )}
                 </div>
               </section>
