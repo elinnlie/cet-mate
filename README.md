@@ -1,67 +1,126 @@
 # CET Mate
 
-大学英语四级备考练习平台（个人学习项目）：真题练习、听力训练、写作拍照批改、学习数据概览，一套本地可跑通的全栈应用。
+四六级备考工作台：刷真题、练听力、背单词、写作拍照批改、AI 答疑，一套能自己部署的全栈应用。
+
+![status](https://img.shields.io/badge/tests-19%20passed-brightgreen) ![license](https://img.shields.io/badge/license-MIT-blue)
 
 ## 功能
 
-- **真题练习**：2024–2025 共 12 套四级真题，书架式选卷；仔细阅读（46–55）结构化做题自动判分，选词填空与长篇阅读匹配（26–45）按词库/段落作答；错题本；部分卷可对照原卷 PDF。
-- **听力训练**：4 个考次听力音频（HTTP Range 流式加载），按题组时间戳一键跳转，边听边做 1–25 题。
-- **写作翻译**：拍照上传 → DeepSeek 识别手写内容 → 确认原文 → AI 按四级评分标准批改（分维度打分、逐句修改建议、润色参考）→ 历史回看。
-- **单词学习**：真题词频词库，标记生词。
-- **学习总览 / 学习计划**：做题与正确率统计，个性化学习计划。
+- **真题练习**：96 套真题（CET4 46 套 / CET6 50 套），共 5142 道题、5002 条解析。书架式选卷，仔细阅读自动判分，选词填空与长篇阅读按词库/段落作答，错题本，可对照原卷 PDF。
+- **听力训练**：HTTP Range 流式加载音频，按题组时间戳一键跳转，边听边做 1–25 题。
+- **写作翻译**：拍照或手写 → AI 识别 → 按评分标准批改（分维度打分、逐句修改、润色参考）→ 历史回看。
+- **单词学习**：真题词频词库、按级选词书、每日背诵、AI 生成短文串记。
+- **AI 学习助手**：流式对话，可带入具体题目上下文。
+- **学习总览 / 学习计划**：做题与正确率统计、个性化每日任务。
 
 ## 技术栈
 
-- 前端：Vite + React 18 + TypeScript
-- 后端：FastAPI + SQLAlchemy 2 + Alembic + SQLite（schemas / repositories / services / routers 分层）
-- AI：DeepSeek API（`deepseek-chat`）
-- 模块设计文档见 [docs/](docs/)
+- 前端：Vite 7 + React 18 + TypeScript（严格模式），单页 + 视图状态切换
+- 后端：FastAPI + SQLAlchemy 2 + Alembic + SQLite，`schemas / repositories / services / routers` 分层
+- AI：DeepSeek（OpenAI 兼容协议），**用户自带 Key（BYOK）**
+- 部署：Docker 多阶段构建 + Caddy 自动 HTTPS，单端口同源托管前端
 
 ## 快速开始
 
-### 后端（Python 3.10+）
+### 一键启动（推荐）
+
+**macOS / Linux**：双击 `start.command`（或在终端执行 `./start.command`）
+
+**Windows**：双击 `start.bat`
+
+脚本会自动建虚拟环境、装依赖、构建前端、生成随机 `SECRET_KEY`，然后打开 `http://127.0.0.1:8000`。首次运行会慢几分钟。
+
+前提：已装 Python 3.10+ 和 Node.js 18+。
+
+### 手动启动
 
 ```bash
 cd backend
-python -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env      # 填 SECRET_KEY；需要 AI 功能再填 DEEPSEEK_API_KEY
-alembic upgrade head      # 建表
+cp .env.example .env                                 # 至少填 SECRET_KEY
+alembic upgrade head                                 # 建表
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 前端
-
 ```bash
 npm install
-npm run dev               # http://localhost:5173，/api 代理到 8000
+npm run dev        # http://localhost:5173，/api 代理到 8000
 ```
 
-首次启动在登录页注册任意邮箱即可使用。
+### 第一次使用
 
-### 重建题库（可选）
+1. 登录页注册（没配邀请码就是开放注册）
+2. 点左下角**设置**，填自己的 DeepSeek Key（在 platform.deepseek.com 创建，几块钱够用很久）
+3. 选级别、开始做题
 
-数据库文件不随仓库分发。需要重建题库时，在 `backend` 下按顺序运行：
+**没填 Key 也能用**：题库、做题、判分、听力、背单词、统计全部正常；AI 助手、题目解析、写作批改、生成短文这些需要模型的入口会先弹出设置框。
+
+## 部署到服务器
+
+单端口同源部署，不需要 CORS：
 
 ```bash
-python import_reading.py          # 建 12 套卷 + 导入 46–55 仔细阅读
-python import_listening.py        # 导入 1–25 听力题
-python import_stubs.py            # 26–45 占位题（依赖参考答案库，见下）
-python import_cloze_matching.py   # 26–45 结构化词库/段落
-python import_explanations.py     # 2316 条真题解析（从 data/explanations.json）
+mkdir -p data && cp backend/cet_mate.db data/    # 数据库放宿主机，重建镜像不丢
+cp backend/.env.example backend/.env             # 填 SECRET_KEY / INVITE_CODES / MAX_USERS
+docker compose up -d
 ```
 
-`import_stubs.py` 依赖参考答案库 `data/exam/ref/cet4_v2.db`（约 10MB，不入库），可从
-[ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)
-下载后放到该路径。听力音频放 `data/exam/audio/*.mp3`（不入库），文件名映射见
-`audio/mapping.json`，时间戳配置见 `audio/marks.json`。
+详细的上线检查清单、数据迁移、HTTPS 与 PWA 注意事项见 [docs/37-生产配置与部署-技术方案.md](docs/37-生产配置与部署-技术方案.md)。
+
+## 配置
+
+全部通过 `backend/.env` 或环境变量，均有默认值：
+
+| 变量 | 作用 | 默认 |
+|---|---|---|
+| `APP_ENV` | `prod` 时校验密钥、托管前端、下发 CSP | `dev` |
+| `SECRET_KEY` | JWT 签名密钥，`prod` 下缺失或短于 32 位直接拒绝启动 | 无 |
+| `TOKEN_EXPIRE_MINUTES` | 登录有效期（分钟） | `10080`（7 天） |
+| `DATABASE_URL` | SQLite 路径，生产请用绝对路径 | `sqlite:///./cet_mate.db` |
+| `INVITE_CODES` | 逗号分隔的邀请码，留空则开放注册 | 空 |
+| `MAX_USERS` | 注册人数上限，`0` 表示不限制 | `0` |
+| `ADMIN_EMAILS` | 管理员邮箱，可查看反馈后台 | 空 |
+| `CORS_ORIGINS` | 前后端分离时才需要 | 空 |
+
+AI Key **不在服务端配置**：每个用户在自己的浏览器里填，请求时通过 `X-AI-Key` 头透传，服务端不落盘。离线脚本 `generate_translations.py` 除外，它从 `DEEPSEEK_API_KEY` 取。
+
+## 数据与备份
+
+用户数据都在 SQLite 单文件里。定期备份：
+
+```bash
+cd backend && python scripts/backup_db.py --keep 14
+```
+
+加到 crontab 每天跑一次：
+
+```
+0 4 * * * cd /srv/cet-mate/backend && python scripts/backup_db.py >> /var/log/cet-backup.log 2>&1
+```
+
+用户自己也能在**设置 → 导出我的数据**里下载完整 JSON（错题、计划、写作记录、生词本），换设备或服务关停都不丢。
+
+## 测试
+
+```bash
+cd backend && pip install -r requirements-dev.txt && python -m pytest tests -q
+npx tsc --noEmit && npm run build
+```
+
+GitHub Actions 在每次 push 和 PR 时自动跑这三条。
 
 ## 资料来源与版权
 
 - 真题题目与原卷 PDF 整理自 [0609x/CET46-Resources](https://github.com/0609x/CET46-Resources)
-- 答案与真题解析校对参考 [ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)（Apache-2.0），解析经整理后存于 `data/explanations.json` 随仓库分发
-- 词库数据来自 [exam-data/CETVocabulary](https://github.com/exam-data/CETVocabulary)（CC BY-NC-SA 4.0），基于四六级考试大纲 5278 词与真题语料词频，本项目使用其智能重排版
-- 高频词筛选参考 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT)（MIT）的 `zk`/`gk` 标签，仅提取中学基础词列表用于过滤，原始词库不随仓库分发
-- 听力音频来源同上（因体积与版权未随仓库分发）
+- 答案与解析校对参考 [ShepiTT/CET_practice_questions](https://github.com/ShepiTT/CET_practice_questions)（Apache-2.0）
+- 词库来自 [exam-data/CETVocabulary](https://github.com/exam-data/CETVocabulary)（CC BY-NC-SA 4.0）
+- 高频词筛选参考 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT)（MIT）
 
-CET 真题版权归教育部教育考试院及相关权利方所有，本项目仅作个人学习与技术展示用途，不提供商业使用；如涉侵权请联系删除。
+**代码**以 MIT 许可开源，见 [LICENSE](LICENSE)。
+
+**真题题目、原卷 PDF 与听力音频的版权不属于本项目**，归教育部教育考试院及相关权利方所有。仓库内只包含题干文本，PDF 与 mp3 因体积和版权不随仓库分发。请仅用于个人学习，不要二次分发或商用；如涉侵权请联系删除。
+
+## 重建题库（可选）
+
+数据库文件不随仓库分发。需要自己导入时，在 `backend` 下按顺序运行 `import_*.py` 系列脚本，前置数据（原卷 PDF、`ref/cet4_v2.db`、`audio/*.mp3`）的放置位置见各脚本头部注释。

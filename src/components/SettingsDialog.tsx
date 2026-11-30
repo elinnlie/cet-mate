@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { exportMyData } from '../api/account'
 import { clearAiKey, getAiKey, setAiKey } from '../api/aiKey'
 
 interface Props {
@@ -9,11 +10,15 @@ interface Props {
 function SettingsDialog({ open, onClose }: Props) {
   const [value, setValue] = useState('')
   const [saved, setSaved] = useState(false)
+  const [exportState, setExportState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
+  const [exportError, setExportError] = useState('')
 
   useEffect(() => {
     if (open) {
       setValue(getAiKey())
       setSaved(false)
+      setExportState('idle')
+      setExportError('')
     }
   }, [open])
 
@@ -26,6 +31,18 @@ function SettingsDialog({ open, onClose }: Props) {
       clearAiKey()
     }
     setSaved(true)
+  }
+
+  async function download() {
+    setExportState('busy')
+    setExportError('')
+    try {
+      await exportMyData()
+      setExportState('done')
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : '导出失败')
+      setExportState('error')
+    }
   }
 
   return (
@@ -58,6 +75,17 @@ function SettingsDialog({ open, onClose }: Props) {
             可以在 platform.deepseek.com 创建。
           </p>
           {saved && <p className="dialog-ok">已保存</p>}
+
+          <div className="dialog-divider" />
+          <p className="dialog-label">我的数据</p>
+          <p className="dialog-hint">
+            错题本、学习计划、写作记录、生词本都存在服务器上。导出成 JSON 存到自己电脑，换设备或者服务关停都不会丢。
+          </p>
+          <button className="text-btn dialog-export" onClick={download} disabled={exportState === 'busy'}>
+            {exportState === 'busy' ? '正在导出…' : '导出我的数据（JSON）'}
+          </button>
+          {exportState === 'done' && <p className="dialog-ok">已下载</p>}
+          {exportState === 'error' && <p className="dialog-error">{exportError}</p>}
         </div>
 
         <div className="dialog-foot">

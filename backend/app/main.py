@@ -6,6 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .config import ADMIN_EMAILS, CORS_ORIGINS, IS_PROD, validate_secret_key
+from .observability import RequestLogMiddleware, SecurityHeadersMiddleware, setup_logging
+from .routers.account import router as account_router
 from .routers.conversation import router as conversation_router
 from .routers.auth import router as auth_router
 from .routers.vocabulary import router as vocabulary_router
@@ -17,6 +19,7 @@ from .routers.writing_practice import router as writing_router
 from .routers.feedback import router as feedback_router
 
 validate_secret_key()
+setup_logging()
 
 if IS_PROD:
     if not ADMIN_EMAILS:
@@ -35,6 +38,9 @@ if CORS_ORIGINS:
         allow_headers=["*"],
     )
 
+app.add_middleware(SecurityHeadersMiddleware, with_csp=IS_PROD)
+app.add_middleware(RequestLogMiddleware)
+
 app.include_router(conversation_router)
 app.include_router(auth_router)
 app.include_router(vocabulary_router)
@@ -46,6 +52,7 @@ app.include_router(study_plan_router)
 app.include_router(audio_router)
 app.include_router(writing_router)
 app.include_router(feedback_router)
+app.include_router(account_router)
 
 
 @app.get("/healthz")

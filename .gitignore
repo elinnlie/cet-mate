@@ -2,9 +2,12 @@ node_modules/
 dist/
 backend/chat.db
 backend/cet_mate.db
+backend/cet_mate.db-wal
+backend/cet_mate.db-shm
 backend/*.db.bak
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
 .workbuddy/
 .env
@@ -18,3 +21,7 @@ backend/data/exam/audio/*.mp3
 backend/*.bak-*
 # Docker 部署时的数据库目录（只在本机存在）
 /data/
+# 本地备份与虚拟环境
+/backups/
+.venv/
+backend/.venv/
