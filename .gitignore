@@ -11,6 +11,8 @@ __pycache__/
 # 真题语料原卷与参考库不入库（版权+大文件，见 docs/15）
 backend/data/exam/papers/
 backend/data/exam/ref/
+# 答案速查表是第三方 PDF（元数据含原作者信息），只本地导入用
+backend/data/exam/ans_quick.pdf
 # 听力音频大文件不入库（版权+77MB，见 docs/17），只保留 mapping/marks 配置
 backend/data/exam/audio/*.mp3
 backend/*.bak-*
