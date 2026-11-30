@@ -20,29 +20,29 @@ def _check_limit(user_id: int) -> None:
     _calls[key] += 1
 
 
-def recognize(user_id: int, image_b64: str) -> str:
+def recognize(user_id: int, image_b64: str, api_key: str = "") -> str:
     _check_limit(user_id)
     if not image_b64 or len(image_b64) < 100:
         raise HTTPException(status_code=400, detail="图片内容为空或格式不正确")
     try:
-        return writing_ai.recognize_image(image_b64)
+        return writing_ai.recognize_image(image_b64, api_key=api_key)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"图片识别失败：{exc}")
 
 
-def grade(user_id: int, kind: str, prompt: str, text: str) -> dict:
+def grade(user_id: int, kind: str, prompt: str, text: str, api_key: str = "") -> dict:
     _check_limit(user_id)
     if kind not in ("writing", "translation"):
         raise HTTPException(status_code=400, detail="类型只能是 writing 或 translation")
     if not text.strip():
         raise HTTPException(status_code=400, detail="作答内容为空")
     try:
-        return writing_ai.grade_writing(kind, prompt, text)
+        return writing_ai.grade_writing(kind, prompt, text, api_key=api_key)
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"批改失败：{exc}")
 
 
-def grade_stream(user_id: int, kind: str, prompt: str, text: str):
+def grade_stream(user_id: int, kind: str, prompt: str, text: str, api_key: str = ""):
     _check_limit(user_id)
     if kind not in ("writing", "translation"):
         raise HTTPException(status_code=400, detail="类型只能是 writing 或 translation")
@@ -54,7 +54,7 @@ def grade_stream(user_id: int, kind: str, prompt: str, text: str):
 
     def event_stream():
         try:
-            for kind_event, payload in writing_ai.grade_writing_stream(kind, prompt, text):
+            for kind_event, payload in writing_ai.grade_writing_stream(kind, prompt, text, api_key=api_key):
                 if kind_event == "delta":
                     yield sse({"delta": payload})
                 elif kind_event == "done":

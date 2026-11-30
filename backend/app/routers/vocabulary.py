@@ -3,7 +3,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..deps import get_current_user
+from ..deps import get_current_user, require_ai_key
 from ..models.user import User
 from ..schemas.vocabulary import (
     WordResponse,
@@ -125,17 +125,19 @@ def review_route(
 def generate_article_route(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return service.generate_article(db, current_user.id)
+    return service.generate_article(db, current_user.id, api_key=api_key)
 
 
 @router.post("/api/vocabulary/articles/generate/stream")
 def generate_article_stream_route(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
     return StreamingResponse(
-        service.generate_article_stream(db, current_user.id),
+        service.generate_article_stream(db, current_user.id, api_key=api_key),
         media_type="text/event-stream",
     )
 

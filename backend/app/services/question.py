@@ -93,7 +93,7 @@ def get_paper_detail(db: Session, paper_id: int) -> dict:
     }
 
 
-def generate_translation(db: Session, material_id: int) -> dict:
+def generate_translation(db: Session, material_id: int, api_key: str = "") -> dict:
     material = get_material(db, material_id)
     if material is None:
         raise HTTPException(status_code=404, detail="材料不存在")
@@ -114,7 +114,7 @@ def generate_translation(db: Session, material_id: int) -> dict:
         "3. 只输出译文，不要加任何解释、标题或英文原文。\n\n"
         f"{material.content}"
     )
-    text = ask_ai(prompt).strip()
+    text = ask_ai(prompt, api_key=api_key).strip()
 
     material.translation = text
     db.commit()
@@ -125,7 +125,7 @@ def _sse(obj: dict) -> str:
     return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
 
 
-def generate_translation_stream(db: Session, material_id: int):
+def generate_translation_stream(db: Session, material_id: int, api_key: str = ""):
     material = get_material(db, material_id)
     if material is None:
         raise HTTPException(status_code=404, detail="材料不存在")
@@ -150,7 +150,7 @@ def generate_translation_stream(db: Session, material_id: int):
             return
         full = ""
         try:
-            for delta in ask_ai_stream(prompt):
+            for delta in ask_ai_stream(prompt, api_key=api_key):
                 full += delta
                 yield _sse({"delta": delta})
         except Exception:
@@ -165,7 +165,7 @@ def generate_translation_stream(db: Session, material_id: int):
     return event_stream()
 
 
-def generate_explanation(db: Session, question_id: int) -> dict:
+def generate_explanation(db: Session, question_id: int, api_key: str = "") -> dict:
     question = get_question(db, question_id)
     if question is None:
         raise HTTPException(status_code=404, detail="题目不存在")
@@ -192,7 +192,7 @@ def generate_explanation(db: Session, question_id: int) -> dict:
         f"文章：\n{material.content if material else '（无）'}\n\n"
         f"题目：{question.content}\n{option_text}\n正确答案：{question.answer}"
     )
-    text = ask_ai(prompt).strip()
+    text = ask_ai(prompt, api_key=api_key).strip()
 
     question.explanation = text
     question.explanation_source = "ai"

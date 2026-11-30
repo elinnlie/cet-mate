@@ -1,3 +1,4 @@
+import { aiHeader } from './aiKey'
 import { getToken } from './auth'
 
 const API = '/api/writing'
@@ -52,6 +53,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${getToken()}`,
+      ...aiHeader(),
       ...options?.headers,
     },
   })
@@ -87,6 +89,7 @@ export async function gradeWritingStream(
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${getToken()}`,
+      ...aiHeader(),
     },
     body: JSON.stringify({ kind, prompt, text }),
   })

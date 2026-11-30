@@ -1,12 +1,12 @@
 import json
 
-from .ai import client, chat_stream
+from .ai import chat_stream, get_client
 
 VISION_MODEL = "deepseek-chat"
 
 
-def recognize_image(image_b64: str) -> str:
-    response = client.chat.completions.create(
+def recognize_image(image_b64: str, api_key: str | None = None) -> str:
+    response = get_client(api_key).chat.completions.create(
         model=VISION_MODEL,
         messages=[
             {
@@ -28,7 +28,7 @@ def recognize_image(image_b64: str) -> str:
     return (response.choices[0].message.content or "").strip()
 
 
-def grade_writing(kind: str, prompt: str, text: str) -> dict:
+def grade_writing(kind: str, prompt: str, text: str, api_key: str | None = None) -> dict:
     is_translation = kind == "translation"
     task = "翻译" if is_translation else "作文"
     dimensions = (
@@ -54,7 +54,7 @@ def grade_writing(kind: str, prompt: str, text: str) -> dict:
         + "polished 是润色后的参考版本；overall 是一句总体评价。"
         + "所有文字用中文，polished 用英文。"
     )
-    response = client.chat.completions.create(
+    response = get_client(api_key).chat.completions.create(
         model=VISION_MODEL,
         messages=[
             {"role": "system", "content": system},
@@ -78,7 +78,7 @@ def grade_writing(kind: str, prompt: str, text: str) -> dict:
 SPLIT_MARK = "<<<RESULT>>>"
 
 
-def grade_writing_stream(kind: str, prompt: str, text: str):
+def grade_writing_stream(kind: str, prompt: str, text: str, api_key: str | None = None):
     is_translation = kind == "translation"
     task = "翻译" if is_translation else "作文"
     dimensions = (
@@ -110,7 +110,7 @@ def grade_writing_stream(kind: str, prompt: str, text: str):
     ]
     full = ""
     sent = 0
-    for delta in chat_stream(messages, model=VISION_MODEL, max_tokens=2000):
+    for delta in chat_stream(messages, model=VISION_MODEL, max_tokens=2000, api_key=api_key):
         full += delta
         idx = full.find(SPLIT_MARK)
         boundary = idx if idx >= 0 else max(0, len(full) - len(SPLIT_MARK))

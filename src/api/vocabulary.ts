@@ -1,3 +1,4 @@
+import { aiHeader } from './aiKey'
 import { getToken } from './auth'
 
 function authHeaders(): Record<string, string> {
@@ -8,7 +9,7 @@ function authHeaders(): Record<string, string> {
 async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(url, {
     ...options,
-    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...options.headers },
+    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...aiHeader(), ...options.headers },
   })
   if (!response.ok) {
     const data = await response.json().catch(() => ({}))
@@ -104,7 +105,7 @@ export async function generateArticleStream(
 ): Promise<Article> {
   const res = await fetch('/api/vocabulary/articles/generate/stream', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    headers: { 'Content-Type': 'application/json', ...authHeaders(), ...aiHeader() },
   })
   if (!res.ok || !res.body) throw new Error('生成文章失败')
   const reader = res.body.getReader()

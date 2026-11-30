@@ -1,3 +1,4 @@
+import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useState } from 'react'
 import { explainQuestion, fetchQuestionContext, type QuestionContext } from '../api/question'
 
@@ -21,6 +22,7 @@ function CurrentQuestionCard({ questionId, onJumpToQuiz, onClose }: Props) {
   }, [questionId])
 
   async function showExplanation() {
+    if (!ensureAiKey()) return
     if (explanation) { setExplanation(null); return }
     setLoading(true)
     try {

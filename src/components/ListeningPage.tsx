@@ -1,3 +1,4 @@
+import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useRef, useState } from 'react'
 import {
   explainQuestion,
@@ -134,6 +135,7 @@ function ListeningPage({ level }: { level: string }) {
   }
 
   async function explain(questionId: number) {
+    if (!ensureAiKey()) return
     if (explanations[questionId]) return
     setLoadingExplain(questionId)
     try {

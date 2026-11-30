@@ -277,7 +277,7 @@ def submit_review(db: Session, user_id: int, session_item_id: int, is_correct: b
     }
 
 
-def generate_article(db: Session, user_id: int) -> dict:
+def generate_article(db: Session, user_id: int, api_key: str = "") -> dict:
     session = repo.get_session_by_date(db, user_id, date.today())
     if session is None:
         raise HTTPException(status_code=404, detail="今天还没有生成学习任务")
@@ -307,7 +307,7 @@ def generate_article(db: Session, user_id: int) -> dict:
     )
 
     try:
-        content = ask_ai(prompt)
+        content = ask_ai(prompt, api_key=api_key)
         title = "今日目标词阅读"
         repo.update_article(db, article, title, content, "deepseek-flash")
     except Exception as exc:
@@ -327,7 +327,7 @@ def _sse(obj: dict) -> str:
     return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
 
 
-def generate_article_stream(db: Session, user_id: int):
+def generate_article_stream(db: Session, user_id: int, api_key: str = ""):
     session = repo.get_session_by_date(db, user_id, date.today())
     if session is None:
         raise HTTPException(status_code=404, detail="今天还没有生成学习任务")
@@ -359,7 +359,7 @@ def generate_article_stream(db: Session, user_id: int):
     def event_stream():
         full = ""
         try:
-            for delta in ask_ai_stream(prompt):
+            for delta in ask_ai_stream(prompt, api_key=api_key):
                 full += delta
                 yield _sse({"delta": delta})
         except Exception as exc:

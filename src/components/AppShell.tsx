@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Conversation } from '../types/chat'
+import SettingsDialog from './SettingsDialog'
 
 export type View = 'analytics' | 'study' | 'quiz' | 'listening' | 'writing' | 'chat' | 'plan' | 'feedback'
 
@@ -46,11 +47,18 @@ function AppShell({
   children,
 }: Props) {
   const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 1100)
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   useEffect(() => {
     const close = () => setSidebarOpen(false)
     window.addEventListener('cetmate:close-sidebar', close)
     return () => window.removeEventListener('cetmate:close-sidebar', close)
+  }, [])
+
+  useEffect(() => {
+    const openSettings = () => setSettingsOpen(true)
+    window.addEventListener('cetmate:open-settings', openSettings)
+    return () => window.removeEventListener('cetmate:open-settings', openSettings)
   }, [])
 
   function navigate(target: View) {
@@ -116,6 +124,7 @@ function AppShell({
 
         <div className="sidebar-foot">
           <span className="sidebar-user">{username}</span>
+          <button onClick={() => setSettingsOpen(true)}>设置</button>
           <button onClick={onLogout}>退出</button>
         </div>
       </aside>
@@ -136,6 +145,8 @@ function AppShell({
         </header>
         <main className={view === 'quiz' ? 'main-area main-area-flush' : 'main-area'}>{children}</main>
       </div>
+
+      <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useState } from 'react'
 import type { StudySession, Article, WrongWord } from '../api/vocabulary'
 import WordBookTab from './WordBook'
@@ -212,6 +213,7 @@ function ArticleTab() {
   const [error, setError] = useState('')
 
   async function generate() {
+    if (!ensureAiKey()) return
     setLoading(true)
     setError('')
     setStreamText('')

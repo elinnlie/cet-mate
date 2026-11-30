@@ -1,3 +1,4 @@
+import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useRef, useState } from 'react'
 import {
   fileToBase64,
@@ -76,6 +77,7 @@ function WritingPage({ kind, onKind }: Props) {
   }
 
   async function onPhoto(file: File | undefined) {
+    if (!ensureAiKey()) return
     if (!file) return
     setBusy('识别中…')
     setError('')
@@ -93,6 +95,7 @@ function WritingPage({ kind, onKind }: Props) {
   }
 
   async function onHandwritten(base64: string) {
+    if (!ensureAiKey()) return
     setBusy('识别中…')
     setError('')
     try {
@@ -109,6 +112,7 @@ function WritingPage({ kind, onKind }: Props) {
   }
 
   async function onGrade() {
+    if (!ensureAiKey()) return
     if (!text.trim()) {
       setError('请先上传照片或输入作答内容')
       return

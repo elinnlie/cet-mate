@@ -1,3 +1,4 @@
+import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useRef, useState } from 'react'
 import AnnotationCanvas from './AnnotationCanvas'
 import {
@@ -235,6 +236,7 @@ function QuizPage({
   }
 
   async function handleExplain(questionId: number) {
+    if (!ensureAiKey()) return
     setLoadingExplain(questionId)
     setError('')
     try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
@@ -253,6 +255,7 @@ function QuizPage({
   }
 
   async function handleTranslate(materialId: number) {
+    if (!ensureAiKey()) return
     setShown(materialId, true)
     if (translations[materialId]) return
     setTranslating(materialId)

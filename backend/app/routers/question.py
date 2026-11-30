@@ -7,7 +7,7 @@ from jwt import PyJWTError
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..deps import get_current_user
+from ..deps import get_current_user, require_ai_key
 from ..repositories.user import get_by_id
 from ..security import decode_access_token
 from ..schemas.question import (
@@ -83,8 +83,9 @@ def translate_material(
     material_id: int,
     db: Session = Depends(get_db),
     user=Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return service.generate_translation(db, material_id)
+    return service.generate_translation(db, material_id, api_key=api_key)
 
 
 @material_router.post("/{material_id}/translation/stream")
@@ -92,9 +93,10 @@ def translate_material_stream(
     material_id: int,
     db: Session = Depends(get_db),
     user=Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
     return StreamingResponse(
-        service.generate_translation_stream(db, material_id),
+        service.generate_translation_stream(db, material_id, api_key=api_key),
         media_type="text/event-stream",
     )
 
@@ -113,8 +115,9 @@ def explain(
     question_id: int,
     db: Session = Depends(get_db),
     user=Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return service.generate_explanation(db, question_id)
+    return service.generate_explanation(db, question_id, api_key=api_key)
 
 
 @router.post("/submit", response_model=SubmitResponse)

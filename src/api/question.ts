@@ -1,3 +1,4 @@
+import { aiHeader } from './aiKey'
 import { getToken } from './auth'
 
 const API = '/api/questions'
@@ -105,6 +106,7 @@ async function request<T>(path: string, options?: RequestInit, base = API): Prom
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
+      ...aiHeader(),
       ...options?.headers,
     },
   })
@@ -176,6 +178,7 @@ export async function translateMaterialStream(
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${getToken()}`,
+      ...aiHeader(),
     },
   })
   if (!res.ok || !res.body) throw new Error('翻译失败')

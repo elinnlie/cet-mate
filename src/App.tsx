@@ -1,3 +1,4 @@
+import { ensureAiKey } from './api/aiKey'
 import { useState, useEffect } from 'react'
 import MessageList from './components/MessageList'
 import ChatInput from './components/ChatInput'
@@ -121,6 +122,7 @@ function App() {
 
   async function handleSend(content: string) {
     if (!activeId) return
+    if (!ensureAiKey()) return
     const userMsg: Message = {
       id: tempMessageId--,
       content: content,

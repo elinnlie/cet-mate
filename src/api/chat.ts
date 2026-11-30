@@ -1,3 +1,4 @@
+import { aiHeader } from './aiKey'
 import type { ChatResponse, Message } from '../types/chat'
 import type { Conversation } from '../types/chat'
 import { getToken } from './auth'
@@ -18,6 +19,7 @@ export async function sendMessage(
       headers: {
         'Content-Type': 'application/json',
         ...authHeaders(),
+        ...aiHeader(),
       },
       body: JSON.stringify({
         content: content,
@@ -46,6 +48,7 @@ export async function sendMessageStream(
       headers: {
         'Content-Type': 'application/json',
         ...authHeaders(),
+        ...aiHeader(),
       },
       body: JSON.stringify({ content, questionId: questionId ?? null }),
     },

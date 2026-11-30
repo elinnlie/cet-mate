@@ -53,16 +53,16 @@ def list_messages(db: Session, conversation_id: int, user_id: int) -> list[dict]
     return [_message_out(row) for row in repo_list_messages(db, conversation_id)]
 
 
-def _answer(db: Session, user_id: int, conversation_id: int, content: str, question_id: int | None):
+def _answer(db: Session, user_id: int, conversation_id: int, content: str, question_id: int | None, api_key: str = ""):
     system = build_system_prompt(db, user_id, question_id)
     messages = build_messages(db, conversation_id, content, system)
     chunks = []
-    for delta in chat_stream(messages):
+    for delta in chat_stream(messages, api_key=api_key):
         chunks.append(delta)
     return "".join(chunks)
 
 
-def create_message(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None) -> dict:
+def create_message(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None, api_key: str = "") -> dict:
     conversation = get_by_id(db, conversation_id, user_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="会话不存在")
@@ -70,7 +70,7 @@ def create_message(db: Session, conversation_id: int, user_id: int, content: str
     if "赌博" in content:
         raise HTTPException(status_code=400, detail="消息包含不允许的内容")
 
-    answer = _answer(db, user_id, conversation_id, content, question_id)
+    answer = _answer(db, user_id, conversation_id, content, question_id, api_key=api_key)
     user_message = add_message(db, conversation_id, "user", content)
     assistant_message = add_message(db, conversation_id, "assistant", answer)
     touch_conversation(db, conversation, content[:20])
@@ -89,7 +89,7 @@ def _sse(obj: dict) -> str:
     return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
 
 
-def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None):
+def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None, api_key: str = ""):
     conversation = get_by_id(db, conversation_id, user_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="会话不存在")
@@ -107,7 +107,7 @@ def create_message_stream(db: Session, conversation_id: int, user_id: int, conte
         yield _sse({"userMessage": _message_out(user_message)})
         full = ""
         try:
-            for delta in chat_stream(messages):
+            for delta in chat_stream(messages, api_key=api_key):
                 full += delta
                 yield _sse({"delta": delta})
         except Exception:

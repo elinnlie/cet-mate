@@ -1,4 +1,4 @@
-from fastapi import Depends, HTTPException
+from fastapi import Depends, Header, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWTError
 from sqlalchemy.orm import Session
@@ -8,6 +8,12 @@ from .repositories.user import get_by_id
 from .security import decode_access_token
 
 security = HTTPBearer(auto_error=False)
+
+
+def require_ai_key(x_ai_key: str | None = Header(default=None, alias="X-AI-Key")) -> str:
+    if not x_ai_key or not x_ai_key.strip():
+        raise HTTPException(status_code=428, detail="请先在设置里填写你的 AI Key")
+    return x_ai_key.strip()
 
 
 def get_current_user(

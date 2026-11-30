@@ -1,4 +1,5 @@
 import argparse
+import os
 import json
 import sys
 import time
@@ -8,6 +9,8 @@ from app.ai import ask_ai
 from app.db import SessionLocal
 from app.models.question import Material
 from app.services.translation_seed import SEED_PATH, content_key
+
+API_KEY = os.getenv("DEEPSEEK_API_KEY", "").strip()
 
 PROMPT = (
     "把下面这篇英语短文翻译成中文。要求：\n"
@@ -20,7 +23,7 @@ PROMPT = (
 def translate(material_id: int, content: str) -> tuple[int, str | None]:
     for attempt in range(2):
         try:
-            text = ask_ai(PROMPT + content).strip()
+            text = ask_ai(PROMPT + content, api_key=API_KEY).strip()
             if text:
                 return material_id, text
         except Exception as exc:

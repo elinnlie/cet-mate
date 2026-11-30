@@ -6,7 +6,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..db import get_db
-from ..deps import get_current_user
+from ..deps import get_current_user, require_ai_key
 from ..models.user import User
 from ..schemas.writing_practice import (
     GradeRequest,
@@ -38,24 +38,27 @@ def list_prompts(kind: str | None = Query(default=None)):
 def recognize(
     payload: RecognizeRequest,
     current_user: User = Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return {"text": service.recognize(current_user.id, payload.image)}
+    return {"text": service.recognize(current_user.id, payload.image, api_key=api_key)}
 
 
 @router.post("/grade", response_model=GradeResponse)
 def grade(
     payload: GradeRequest,
     current_user: User = Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return service.grade(current_user.id, payload.kind, payload.prompt, payload.text)
+    return service.grade(current_user.id, payload.kind, payload.prompt, payload.text, api_key=api_key)
 
 
 @router.post("/grade/stream")
 def grade_stream(
     payload: GradeRequest,
     current_user: User = Depends(get_current_user),
+    api_key: str = Depends(require_ai_key),
 ):
-    return service.grade_stream(current_user.id, payload.kind, payload.prompt, payload.text)
+    return service.grade_stream(current_user.id, payload.kind, payload.prompt, payload.text, api_key=api_key)
 
 
 @router.post("", response_model=PracticeResponse)
