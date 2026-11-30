@@ -1,3 +1,5 @@
+import { errorMessage, readError } from './error'
+
 export interface User {
   id: number
   username: string
@@ -44,8 +46,7 @@ export async function register(
     body: JSON.stringify({ username, email, password, inviteCode: inviteCode || null }),
   })
   if (!response.ok) {
-    const data = await response.json()
-    throw new Error(data.detail || '注册失败')
+    throw new Error(await readError(response, '注册失败'))
   }
   return (await response.json()) as User
 }
@@ -57,8 +58,7 @@ export async function login(email: string, password: string): Promise<string> {
     body: JSON.stringify({ email, password }),
   })
   if (!response.ok) {
-    const data = await response.json()
-    throw new Error(data.detail || '登录失败')
+    throw new Error(await readError(response, '登录失败'))
   }
   const data = await response.json()
   return data.access_token as string
@@ -85,7 +85,7 @@ export async function setCetLevel(level: string): Promise<{ cetLevel: string; wo
   })
   if (!response.ok) {
     const data = await response.json().catch(() => ({}))
-    throw new Error(data.detail || '级别保存失败')
+    throw new Error(errorMessage(data, '级别保存失败'))
   }
   const data = await response.json()
   return { cetLevel: data.cet_level, wordBook: data.word_book }

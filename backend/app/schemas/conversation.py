@@ -25,5 +25,5 @@ class MessageResponse(BaseModel):
 
 
 class MessageCreate(BaseModel):
-    content: str
+    content: str = Field(min_length=1, max_length=4_000)
     questionId: int | None = None

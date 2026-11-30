@@ -74,6 +74,7 @@ def build_messages(db: Session, conversation_id: int, content: str, system: str)
     history = [m for m in ([
         {"role": m.role, "content": m.content}
         for m in _history_rows(db, conversation_id)
+        if m.status != "failed"
     ]) if m["role"] in ("user", "assistant") and m["content"].strip()]
     history = history[-MAX_HISTORY:]
     messages = [{"role": "system", "content": system}]

@@ -41,12 +41,18 @@ def list_messages(db: Session, conversation_id: int) -> list[Message]:
     )
 
 
-def add_message(db: Session, conversation_id: int, role: str, content: str) -> Message:
+def add_message(
+    db: Session,
+    conversation_id: int,
+    role: str,
+    content: str,
+    status: str = "success",
+) -> Message:
     message = Message(
         conversation_id=conversation_id,
         role=role,
         content=content,
-        status="success",
+        status=status,
     )
     db.add(message)
     return message

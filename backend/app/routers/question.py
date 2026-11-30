@@ -27,7 +27,7 @@ paper_router = APIRouter(prefix="/api/papers", tags=["papers"])
 material_router = APIRouter(prefix="/api/materials", tags=["materials"])
 
 EXAM_DIR = Path(__file__).parent.parent.parent / "data" / "exam"
-PDF_NAME_RE = re.compile(r"^cet4_\d{4}_\d{2}_\d(_ans)?\.pdf$")
+PDF_NAME_RE = re.compile(r"^cet[46]_\d{4}_\d{2}_\d(_ans)?\.pdf$")
 
 
 @paper_router.get("", response_model=list[PaperResponse])

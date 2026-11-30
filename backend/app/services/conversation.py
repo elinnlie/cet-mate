@@ -89,6 +89,18 @@ def _sse(obj: dict) -> str:
     return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
 
 
+def friendly_ai_error(exc: Exception) -> str:
+    name = type(exc).__name__
+    text = str(exc).lower()
+    if "Authentication" in name or "401" in text or "invalid" in text:
+        return "AI Key 无效或已过期，请在左下角「设置」里重新填写。"
+    if "RateLimit" in name or "429" in text:
+        return "请求太频繁或额度用完了，稍等一下再试。"
+    if "Timeout" in name or "timeout" in text:
+        return "AI 响应超时，请稍后再试。"
+    return "AI 服务暂时不可用，请稍后再试。"
+
+
 def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None, api_key: str = ""):
     conversation = get_by_id(db, conversation_id, user_id)
     if conversation is None:
@@ -106,15 +118,19 @@ def create_message_stream(db: Session, conversation_id: int, user_id: int, conte
     def event_stream():
         yield _sse({"userMessage": _message_out(user_message)})
         full = ""
+        status = "success"
         try:
             for delta in chat_stream(messages, api_key=api_key):
                 full += delta
                 yield _sse({"delta": delta})
-        except Exception:
-            if not full:
-                full = "AI 服务暂时不可用，请稍后再试。"
-                yield _sse({"delta": full})
-        assistant_message = add_message(db, conversation_id, "assistant", full)
+        except Exception as exc:
+            # 失败提示只给用户看，标记 failed 后不再进入后续 AI 上下文
+            status = "failed"
+            tip = friendly_ai_error(exc)
+            prefix = "\n\n" if full.strip() else ""
+            full += prefix + tip
+            yield _sse({"delta": prefix + tip})
+        assistant_message = add_message(db, conversation_id, "assistant", full, status=status)
         touch_conversation(db, conversation, content[:20])
         db.commit()
         db.refresh(assistant_message)

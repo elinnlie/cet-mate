@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from .config import CORS_ORIGINS, IS_PROD, validate_secret_key
+from .config import ADMIN_EMAILS, CORS_ORIGINS, IS_PROD, validate_secret_key
 from .routers.conversation import router as conversation_router
 from .routers.auth import router as auth_router
 from .routers.vocabulary import router as vocabulary_router
@@ -17,6 +17,12 @@ from .routers.writing_practice import router as writing_router
 from .routers.feedback import router as feedback_router
 
 validate_secret_key()
+
+if IS_PROD:
+    if not ADMIN_EMAILS:
+        print("[cet-mate] 警告：未配置 ADMIN_EMAILS，反馈管理后台将无人可进")
+    if not CORS_ORIGINS:
+        print("[cet-mate] 提示：未配置 CORS_ORIGINS，按同域部署处理（推荐）")
 
 app = FastAPI()
 

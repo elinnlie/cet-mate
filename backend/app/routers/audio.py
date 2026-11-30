@@ -34,11 +34,22 @@ NAME_RE = re.compile(r"^[A-Za-z0-9_]+\.mp3$", re.I)
 CHUNK = 64 * 1024
 
 
+_MAP_CACHE: dict[str, str] | None = None
+_MAP_MTIME: float = -1.0
+
+
 def _audio_map() -> dict[str, str]:
+    """按文件修改时间缓存映射表，避免每次拖进度条都重读 JSON。"""
+    global _MAP_CACHE, _MAP_MTIME
     path = AUDIO_DIR / "mapping.json"
     if not path.is_file():
         return {}
-    return json.loads(path.read_text(encoding="utf-8"))
+    mtime = path.stat().st_mtime
+    if _MAP_CACHE is not None and mtime == _MAP_MTIME:
+        return _MAP_CACHE
+    data = json.loads(path.read_text(encoding="utf-8"))
+    _MAP_CACHE, _MAP_MTIME = data, mtime
+    return data
 
 
 KEY_RE = re.compile(r"^(CET[46]-)?(\d{4})-(\d{1,2})-(\d{1,2})$", re.I)

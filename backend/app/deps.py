@@ -25,10 +25,11 @@ def get_current_user(
 
     try:
         payload = decode_access_token(credentials.credentials)
-    except PyJWTError:
+        user_id = int(payload["sub"])
+    except (PyJWTError, KeyError, TypeError, ValueError):
         raise HTTPException(status_code=401, detail="登录已失效")
 
-    user = get_by_id(db, int(payload["sub"]))
+    user = get_by_id(db, user_id)
     if user is None:
         raise HTTPException(status_code=401, detail="登录已失效")
 
