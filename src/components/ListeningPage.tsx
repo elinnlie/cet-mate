@@ -27,7 +27,12 @@ function formatTime(sec: number) {
   return `${m}:${String(s).padStart(2, '0')}`
 }
 
-function ListeningPage() {
+function sessionAudioKey(s: ListeningSession, level?: string) {
+  const prefix = level === 'CET6' ? 'CET6-' : ''
+  return `${prefix}${s.year}-${String(s.month).padStart(2, '0')}-${s.setNo}`
+}
+
+function ListeningPage({ level }: { level: string }) {
   const [view, setView] = useState<'shelf' | 'practice'>('shelf')
   const [sessions, setSessions] = useState<ListeningSession[]>([])
   const [sessionKey, setSessionKey] = useState('')
@@ -43,7 +48,9 @@ function ListeningPage() {
   const audioRef = useRef<HTMLAudioElement>(null)
 
   useEffect(() => {
-    fetchPapers()
+    if (!level) return
+    setSessions([])
+    fetchPapers(level)
       .then((list) => {
         const byKey = new Map<string, Paper>()
         list.forEach((p) => {
@@ -51,24 +58,32 @@ function ListeningPage() {
           const cur = byKey.get(key)
           if (!cur || p.setNo < cur.setNo) byKey.set(key, p)
         })
+        const lvName = level === 'CET6' ? '六级' : '四级'
         const ss = Array.from(byKey.entries())
           .map(([key, p]) => ({
             key,
-            label: `${String(p.year).slice(2)}年${p.month}月听力（四级）`,
+            label: `${String(p.year).slice(2)}年${p.month}月听力（${lvName}）`,
             paperId: p.id,
             year: p.year,
             month: p.month,
             setNo: p.setNo,
           }))
-          .sort((a, b) => a.key.localeCompare(b.key))
+          .sort((a, b) => b.year - a.year || b.month - a.month)
         setSessions(ss)
       })
       .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
     fetchAudioStatus().then(setAudioOk).catch(() => setAudioOk({}))
-  }, [])
+  }, [level])
+
+  const shelfSessions = [...sessions].sort((a, b) => {
+    const aHas = audioOk !== null && audioOk[sessionAudioKey(a, level)] === true
+    const bHas = audioOk !== null && audioOk[sessionAudioKey(b, level)] === true
+    if (aHas !== bHas) return aHas ? -1 : 1
+    return b.year - a.year || b.month - a.month
+  })
 
   const session = sessions.find((s) => s.key === sessionKey) ?? null
-  const audioKey = session ? `${session.year}-${String(session.month).padStart(2, '0')}-${session.setNo}` : ''
+  const audioKey = session ? sessionAudioKey(session, level) : ''
   const hasAudio = audioOk === null ? false : audioOk[audioKey] === true
   const marks = listeningMarks[audioKey]
 
@@ -143,27 +158,35 @@ function ListeningPage() {
       <div className="page-body listening-page listening-shelf-main">
         {error && <p className="error-text">{error}</p>}
         <div className="quiz-shelf">
-          {sessions.map((s) => (
-            <button
-              key={s.key}
-              className="quiz-book"
-              onClick={() => {
-                setSessionKey(s.key)
-                setView('practice')
-                window.dispatchEvent(new Event('cetmate:close-sidebar'))
-              }}
-            >
-              <span className="quiz-book-year">
-                {s.year}
-                <span> 年 {s.month} 月</span>
-              </span>
-              <span className="quiz-book-set">听力（四级）</span>
-              <span className="quiz-book-meta">
-                开始练习
-                <span className="quiz-book-go">→</span>
-              </span>
-            </button>
-          ))}
+          {shelfSessions.map((s) => {
+            const sHasAudio = audioOk !== null && audioOk[sessionAudioKey(s, level)] === true
+            return (
+              <button
+                key={s.key}
+                className="quiz-book"
+                onClick={() => {
+                  setSessionKey(s.key)
+                  setView('practice')
+                  window.dispatchEvent(new Event('cetmate:close-sidebar'))
+                }}
+              >
+                <span className="quiz-book-year">
+                  {s.year}
+                  <span> 年 {s.month} 月</span>
+                </span>
+                <span className="quiz-book-set">
+                  听力（{level === 'CET6' ? '六级' : '四级'}）
+                  <span className={sHasAudio ? 'listening-badge has-audio' : 'listening-badge no-audio'}>
+                    {audioOk === null ? '检测中…' : sHasAudio ? '有录音' : '无录音'}
+                  </span>
+                </span>
+                <span className="quiz-book-meta">
+                  开始练习
+                  <span className="quiz-book-go">→</span>
+                </span>
+              </button>
+            )
+          })}
         </div>
       </div>
     )
@@ -190,7 +213,7 @@ function ListeningPage() {
               {session && <span>{session.year}年{session.month}月</span>}
             </div>
             {session && hasAudio ? (
-              <audio ref={audioRef} controls preload="metadata" src={audioUrl(session.year, session.month, session.setNo)} />
+              <audio ref={audioRef} controls preload="metadata" src={audioUrl(session.year, session.month, session.setNo, level)} />
             ) : (
               <p className="hint">{audioOk === null ? '音频资源检测中…' : '该考次暂无开源音频，可看题自测。'}</p>
             )}

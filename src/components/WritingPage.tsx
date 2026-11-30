@@ -202,12 +202,7 @@ function WritingPage({ kind, onKind }: Props) {
                 <option key={p.id} value={p.id}>{p.label}</option>
               ))}
             </select>
-            <textarea
-              className="writing-prompt"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              rows={3}
-            />
+            <div className="writing-prompt-static">{prompt}</div>
           </div>
 
           {stage === 'input' && (
@@ -216,7 +211,7 @@ function WritingPage({ kind, onKind }: Props) {
                 <div className="writing-field-head">
                   <label>作答内容（拍照或手写识别后可修改）</label>
                   <button
-                    className="writing-btn"
+                    className="writing-handwrite-toggle"
                     onClick={() => setHandwriting((v) => !v)}
                     disabled={!!busy}
                   >

@@ -126,11 +126,18 @@ export async function fetchQuestions(examType?: string, questionType?: string, p
   return data.questions
 }
 
+const papersCache = new Map<string, Paper[]>()
+
 export async function fetchPapers(examType?: string) {
+  const key = examType || '__all__'
+  const cached = papersCache.get(key)
+  if (cached) return cached
   const params = new URLSearchParams()
   if (examType) params.set('exam_type', examType)
   const qs = params.toString()
-  return request<Paper[]>(qs ? `?${qs}` : '', undefined, PAPER_API)
+  const list = await request<Paper[]>(qs ? `?${qs}` : '', undefined, PAPER_API)
+  papersCache.set(key, list)
+  return list
 }
 
 export async function fetchPaper(paperId: number) {

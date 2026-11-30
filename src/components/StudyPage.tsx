@@ -142,6 +142,14 @@ function StudyTab({
       {error && <p className="auth-error">{error}</p>}
 
       <div className="word-card">
+        <button
+          className="word-nav prev"
+          disabled={index <= 0}
+          onClick={() => { setIndex((i) => i - 1); setShowMeaning(false) }}
+          aria-label="上一个单词"
+        >
+          ‹
+        </button>
         <div className="word-card-head">
           <span className={`word-tag ${item.itemType}`}>
             {item.itemType === 'new' ? '新词' : '复习'}
@@ -160,6 +168,14 @@ function StudyTab({
             显示释义
           </button>
         )}
+        <button
+          className="word-nav next"
+          disabled={index >= session.items.length - 1}
+          onClick={() => { setIndex((i) => i + 1); setShowMeaning(false) }}
+          aria-label="下一个单词"
+        >
+          ›
+        </button>
       </div>
 
       {showMeaning && (

@@ -16,6 +16,7 @@ import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
 import { getToken, clearToken, getCurrentUser, setCetLevel } from './api/auth'
+import { fetchQuestionContext } from './api/question'
 import {
   getMessages,
   sendMessageStream,
@@ -40,6 +41,7 @@ function App() {
   const [showPdf, setShowPdf] = useState(false)
   const [writingKind, setWritingKind] = useState('writing')
   const [currentQuestionId, setCurrentQuestionId] = useState<number | null>(null)
+  const [restoreQuestionId, setRestoreQuestionId] = useState<number | null>(null)
   const [level, setLevel] = useState<string>('CET4')
 
   useEffect(() => {
@@ -305,6 +307,8 @@ function App() {
         showPdf={showPdf}
         onShowPdf={setShowPdf}
         examType={level}
+        restoreQuestionId={restoreQuestionId}
+        onRestoreDone={() => setRestoreQuestionId(null)}
         onAskAI={(questionId) => {
           try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
           setCurrentQuestionId(questionId)
@@ -357,6 +361,8 @@ function App() {
           <CurrentQuestionCard
             questionId={currentQuestionId}
             onJumpToQuiz={() => {
+              setRestoreQuestionId(currentQuestionId)
+              setQuizTab('practice')
               setQuizView('practice')
               setView('quiz')
             }}

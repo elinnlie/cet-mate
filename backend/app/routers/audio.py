@@ -41,10 +41,22 @@ def _audio_map() -> dict[str, str]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@router.get("/papers/{year}-{month}-{set_no}")
-def stream_audio(year: int, month: int, set_no: int, request: Request, db: Session = Depends(get_db)):
+KEY_RE = re.compile(r"^(CET[46]-)?(\d{4})-(\d{1,2})-(\d{1,2})$", re.I)
+
+
+def _normalize_key(key: str) -> str:
+    """兼容 CET4 裸 key 与 CET6 前缀 key，统一补零、前缀大写。"""
+    m = KEY_RE.match(key)
+    if not m:
+        return key
+    prefix = (m.group(1) or "").upper()
+    return f"{prefix}{int(m.group(2)):04d}-{int(m.group(3)):02d}-{int(m.group(4))}"
+
+
+@router.get("/papers/{key}")
+def stream_audio(key: str, request: Request, db: Session = Depends(get_db)):
     _user_from_query(request, db)
-    key = f"{year}-{month:02d}-{set_no}"
+    key = _normalize_key(key)
     name = _audio_map().get(key)
     if not name or not NAME_RE.match(name):
         raise HTTPException(status_code=404, detail="该卷暂无听力音频")

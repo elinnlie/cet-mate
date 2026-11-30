@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 import json
 
 from ..ai import ask_ai, ask_ai_stream
+from .translation_seed import seed_translation
 from ..repositories.question import (
     add_study_record,
     get_by_ids,
@@ -100,6 +101,12 @@ def generate_translation(db: Session, material_id: int) -> dict:
     if material.translation:
         return {"material_id": material.id, "translation": material.translation, "source": "ai"}
 
+    seeded = seed_translation(material)
+    if seeded:
+        material.translation = seeded
+        db.commit()
+        return {"material_id": material.id, "translation": seeded, "source": "seed"}
+
     prompt = (
         "把下面这篇英语短文翻译成中文。要求：\n"
         "1. 保留原文的段落，段落之间空一行；\n"
@@ -134,6 +141,12 @@ def generate_translation_stream(db: Session, material_id: int):
     def event_stream():
         if material.translation:
             yield _sse({"done": True, "translation": material.translation, "source": "ai"})
+            return
+        seeded = seed_translation(material)
+        if seeded:
+            material.translation = seeded
+            db.commit()
+            yield _sse({"done": True, "translation": seeded, "source": "seed"})
             return
         full = ""
         try:

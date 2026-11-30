@@ -4,6 +4,7 @@ import {
   explainQuestion,
   fetchPaper,
   fetchPapers,
+  fetchQuestionContext,
   fetchQuestions,
   fetchWrongQuestions,
   pdfUrl,
@@ -56,6 +57,8 @@ interface Props {
   onShowPdf: (show: boolean) => void
   examType?: string
   onAskAI?: (questionId: number) => void
+  restoreQuestionId?: number | null
+  onRestoreDone?: () => void
 }
 
 function QuizPage({
@@ -69,6 +72,8 @@ function QuizPage({
   onShowPdf,
   examType,
   onAskAI,
+  restoreQuestionId,
+  onRestoreDone,
 }: Props) {
   const [paperList, setPaperList] = useState<Paper[]>([])
   const [paper, setPaper] = useState<Paper | null>(null)
@@ -85,7 +90,7 @@ function QuizPage({
   const [activeMaterialId, setActiveMaterialId] = useState<number | null>(null)
   const [translations, setTranslations] = useState<Record<number, string>>({})
   const [translating, setTranslating] = useState<number | null>(null)
-  const [showTranslation, setShowTranslation] = useState(false)
+  const [showTranslationIds, setShowTranslationIds] = useState<Record<number, boolean>>({})
   const [annotating, setAnnotating] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
@@ -97,6 +102,43 @@ function QuizPage({
       .catch((err) => setError(err instanceof Error ? err.message : '加载试卷失败'))
   }, [examType])
 
+  const [restoring, setRestoring] = useState(false)
+
+  useEffect(() => {
+    if (!restoreQuestionId || paper || view !== 'practice') return
+    let alive = true
+    setRestoring(true)
+    setError('')
+    fetchQuestionContext(restoreQuestionId)
+      .then((ctx) => {
+        if (!alive) return
+        if (!ctx.paperId) {
+          setError('无法定位这道题所在的试卷，请从书架重新选择')
+          return
+        }
+        if (
+          ctx.questionType &&
+          QUESTION_TYPES.includes(ctx.questionType) &&
+          ctx.questionType !== questionType
+        ) {
+          onQuestionType(ctx.questionType)
+        }
+        return loadPaper(ctx.paperId)
+      })
+      .catch((err) => {
+        if (alive) setError(err instanceof Error ? err.message : '恢复试卷失败')
+      })
+      .finally(() => {
+        if (alive) {
+          setRestoring(false)
+          onRestoreDone?.()
+        }
+      })
+    return () => {
+      alive = false
+    }
+  }, [restoreQuestionId])
+
   async function loadPaper(id: number) {
     try {
       const detail = await fetchPaper(id)
@@ -107,7 +149,7 @@ function QuizPage({
       })
       setTranslations(cached)
       setActiveMaterialId(null)
-      setShowTranslation(false)
+      setShowTranslationIds({})
     } catch (err) {
       setError(err instanceof Error ? err.message : '加载试卷失败')
     }
@@ -206,8 +248,12 @@ function QuizPage({
     }
   }
 
+  function setShown(materialId: number, shown: boolean) {
+    setShowTranslationIds((prev) => ({ ...prev, [materialId]: shown }))
+  }
+
   async function handleTranslate(materialId: number) {
-    setShowTranslation(true)
+    setShown(materialId, true)
     if (translations[materialId]) return
     setTranslating(materialId)
     setError('')
@@ -218,7 +264,7 @@ function QuizPage({
       })
     } catch (err) {
       setError(err instanceof Error ? err.message : '翻译失败')
-      setShowTranslation(false)
+      setShown(materialId, false)
     } finally {
       setTranslating(null)
     }
@@ -244,6 +290,7 @@ function QuizPage({
   const activeGroup = materialGroups.find((g) => g.material.id === activeMaterialId) || materialGroups[0]
   const translationText = activeGroup ? translations[activeGroup.material.id] : ''
   const isTranslating = activeGroup ? translating === activeGroup.material.id : false
+  const showTranslation = activeGroup ? Boolean(showTranslationIds[activeGroup.material.id]) : false
 
   const wordBankMaterial = (paper?.materials || []).find((m) => m.kind === 'word_bank')
   const wordBank = (wordBankMaterial?.content || '')
@@ -403,7 +450,15 @@ function QuizPage({
           </div>
         ) : (
         <div className="quiz-main">
-          {showPdf && (
+          {!paper && (
+            <div className="quiz-restoring">
+              {restoring ? '正在加载试卷…' : '请先从书架选择一套试卷'}
+              {!restoring && (
+                <button className="text-btn" onClick={() => onView('shelf')}>返回书架</button>
+              )}
+            </div>
+          )}
+          {paper && showPdf && (
             <div className="quiz-pdf-panel inline">
               <div className="quiz-pdf-head">
                 <span>{pdfMode === 'exam' ? '真题原卷' : '答案解析'}</span>
@@ -454,10 +509,7 @@ function QuizPage({
                       <button
                         key={g.material.id}
                         className={g.material.id === activeGroup.material.id ? 'active' : ''}
-                        onClick={() => {
-                          setActiveMaterialId(g.material.id)
-                          setShowTranslation(Boolean(translations[g.material.id]))
-                        }}
+                        onClick={() => setActiveMaterialId(g.material.id)}
                       >
                         {g.material.title}
                       </button>
@@ -469,7 +521,7 @@ function QuizPage({
                       onClick={() => {
                         const next = !annotating
                         setAnnotating(next)
-                        if (next) setShowTranslation(false)
+                        if (next) setShown(activeGroup.material.id, false)
                       }}
                     >
                       {annotating ? '退出标注' : '标注'}
@@ -478,7 +530,7 @@ function QuizPage({
                       className="quiz-translate"
                       onClick={() =>
                         showTranslation
-                          ? setShowTranslation(false)
+                          ? setShown(activeGroup.material.id, false)
                           : handleTranslate(activeGroup.material.id)
                       }
                     >
@@ -488,14 +540,19 @@ function QuizPage({
                 </div>
                 <div className="quiz-doc-body">
                   {showTranslation ? (
-                    isTranslating ? (
-                      <p className="quiz-doc-loading">正在翻译，约需 20 秒…</p>
-                    ) : (
+                    translationText ? (
                       <div className="quiz-translation">
                         {translationText.split('\n\n').map((para, i) => (
-                          <p key={i}>{para}</p>
+                          <p key={i}>
+                            {para}
+                            {isTranslating && i === translationText.split('\n\n').length - 1 && (
+                              <span className="typing-caret" />
+                            )}
+                          </p>
                         ))}
                       </div>
+                    ) : (
+                      <p className="quiz-doc-loading">正在翻译…</p>
                     )
                   ) : (
                     <AnnotationCanvas
@@ -531,6 +588,13 @@ function QuizPage({
                   </button>
                 </div>
               </div>
+            </div>
+          )}
+
+          {paper && questions.length === 0 && !restoring && (
+            <div className="quiz-restoring">
+              这套卷的「{questionType}」暂时没有可作答的题目
+              <button className="text-btn" onClick={() => onView('shelf')}>返回书架</button>
             </div>
           )}
 

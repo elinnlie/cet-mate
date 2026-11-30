@@ -1,7 +1,8 @@
 import { getToken } from './auth'
 
-export function audioUrl(year: number, month: number, setNo: number) {
-  return `/api/audio/papers/${year}-${month}-${setNo}?token=${encodeURIComponent(getToken() || '')}`
+export function audioUrl(year: number, month: number, setNo: number, level?: string) {
+  const prefix = level === 'CET6' ? 'CET6-' : ''
+  return `/api/audio/papers/${prefix}${year}-${month}-${setNo}?token=${encodeURIComponent(getToken() || '')}`
 }
 
 export async function fetchAudioStatus(): Promise<Record<string, boolean>> {
