@@ -1657,6 +1657,27 @@ h1, h2, h3, p {
   color: var(--ink);
 }
 
+.quiz-stem-missing {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+
+.quiz-stem-missing .quiz-jump {
+  color: var(--blue);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
 .quiz-choices {
   display: grid;
   gap: 10px;
@@ -2229,6 +2250,18 @@ h1, h2, h3, p {
   font-family: var(--font-head);
   font-size: 13px;
   color: var(--gray);
+}
+
+.writing-prompt-select {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
 }
 
 .writing-prompt,

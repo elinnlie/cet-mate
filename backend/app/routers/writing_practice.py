@@ -1,4 +1,7 @@
-from fastapi import APIRouter, Depends
+import json
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
@@ -16,6 +19,19 @@ from ..schemas.writing_practice import (
 from ..services import writing_practice as service
 
 router = APIRouter(prefix="/api/writing", tags=["writing"])
+
+PROMPTS_FILE = Path(__file__).resolve().parents[2] / "data" / "exam" / "writing_prompts.json"
+
+
+@router.get("/prompts")
+def list_prompts(kind: str | None = Query(default=None)):
+    """返回真题写作/翻译题干。真题是公开资料，无需登录。"""
+    if not PROMPTS_FILE.exists():
+        return []
+    items = json.loads(PROMPTS_FILE.read_text(encoding="utf-8"))
+    if kind in ("writing", "translation"):
+        items = [item for item in items if item["kind"] == kind]
+    return items
 
 
 @router.post("/recognize", response_model=RecognizeResponse)

@@ -22,6 +22,20 @@ export interface GradeResult {
   overall: string
 }
 
+export interface WritingPrompt {
+  id: string
+  year: number
+  month: number
+  set_no: number
+  kind: string
+  label: string
+  prompt: string
+}
+
+export function listWritingPrompts(kind: string) {
+  return request<WritingPrompt[]>(`/prompts?kind=${encodeURIComponent(kind)}`)
+}
+
 export interface WritingPractice {
   id: number
   kind: string

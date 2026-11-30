@@ -33,6 +33,17 @@ function answerPageOf(no: number): number {
   return 10
 }
 
+// 占位/纯导语题干没有可作答内容，提示去原卷查看
+function isPlaceholderStem(content: string | null | undefined): boolean {
+  const c = (content || '').trim()
+  if (!c) return true
+  if (/^(Question|Blank)\s+\d+$/i.test(c)) return true
+  if (/^Questions?\s+\d+\s+(to|and)\s+\d+$/i.test(c)) return true
+  if (/^Questions?\s+\d+.*(based on|you have just heard)/i.test(c)) return true
+  if (/^Directions?:|^In this section/i.test(c)) return true
+  return c.length < 20
+}
+
 interface Props {
   tab: 'practice' | 'wrong'
   onTab: (tab: 'practice' | 'wrong') => void
@@ -288,7 +299,16 @@ function QuizPage({
             </span>
           )}
         </div>
-        {(q.content || '').trim() && <p className="quiz-stem">{q.content}</p>}
+        {isPlaceholderStem(q.content) ? (
+          <div className="quiz-stem-missing">
+            <span>该题干需查看原卷 PDF（原卷未结构化此题干）</span>
+            <button className="quiz-jump" onClick={() => jumpTo(q.questionNo, q.pageNo)}>
+              打开原卷第 {q.questionNo} 题 ↗
+            </button>
+          </div>
+        ) : (
+          <p className="quiz-stem">{q.content}</p>
+        )}
         {renderChoices(q)}
         {r && !r.isCorrect && !exp && (
           <div className="quiz-explain-actions">

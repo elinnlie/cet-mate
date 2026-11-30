@@ -1,0 +1,299 @@
+[
+  {
+    "id": "2021-06-1-writing",
+    "year": 2021,
+    "month": 6,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2021年6月 第1套",
+    "prompt": "Directions: For this pa.rt, you are allowed 30 minutes to write an essay titled ''Are people becoming addicted\nto technology?\". The statement given below is for your reference. You should write at least 120 words but no\nmore than 180 words.\nNumerous studies claim that addiction to technology is real and it has the same eff ect on the brain as drug\naddiction."
+  },
+  {
+    "id": "2021-06-2-writing",
+    "year": 2021,
+    "month": 6,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2021年6月 第2套",
+    "prompt": "Directions: For this part, you are allowed 80 minutes to write an essay titled \"Is technology making people\nlazy?\". The statement given below is for your reference. You should write at least\n180 words.\nwords but no more than\nMany studies claim that computers distract people, make them lazy tmnkers and even lower their work\nefficiency."
+  },
+  {
+    "id": "2021-06-3-writing",
+    "year": 2021,
+    "month": 6,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2021年6月 第3套",
+    "prompt": "Directions: For this part, you are allowed 30 minutes to write an essay titled \"Do violent video games lead to\nviolence ? \". The statement given below is for your ref ere nee . You should write at least 120 words but no more\nthan 180 words.\nA growing body of research finds that violent video games can make kids act aggressively in their real world\nrelationships, causing an increase in violence."
+  },
+  {
+    "id": "2024-06-1-writing",
+    "year": 2024,
+    "month": 6,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2024年6月 第1套",
+    "prompt": "Suppose your university is seeking students' opinions on whether university libraries should be open to the public.\nYou are now to write an essay to express your view. You will have 30 minutes for the task. You should write at least 120 words\nbut no more than 180 words."
+  },
+  {
+    "id": "2024-06-1-translation",
+    "year": 2024,
+    "month": 6,
+    "set_no": 1,
+    "kind": "translation",
+    "label": "2024年6月 第1套",
+    "prompt": "四合院(Siheyuan)是中国一种传统的住宅建筑，其特点是房屋建造在一个院子的四周，将院子合围在中间。 四合院通常冬暖夏凉，环境舒适，尤其适合大家庭居住。四合院在中国各地有多种类型，其中以北京的四合院最为典型。如今，随着现代城市的发展，传统的四合院已逐渐减少，但因其独特的建筑风格，四合院对中国文化的传承和中国历史的研究具有重要意义。"
+  },
+  {
+    "id": "2024-06-2-writing",
+    "year": 2024,
+    "month": 6,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2024年6月 第2套",
+    "prompt": "Suppose your university is seeking students' opinions on whether university sports facilities should be open to the\npublic. You are now to write an essay to express your view. You will have 30 minutes for the task. You should write at least\n120 words but no more than 180 words."
+  },
+  {
+    "id": "2024-06-2-translation",
+    "year": 2024,
+    "month": 6,
+    "set_no": 2,
+    "kind": "translation",
+    "label": "2024年6月 第2套",
+    "prompt": "农历(the lunar calendar)起源于数千年前的中国,根据太阳和月亮的运行规律制定。长期以来,农历在农业生产和人们日常生活中发挥着重要作用。古人依据农历记录日期、安排农活,以便最有效地利用自然资源和气候条件,提高农作物的产量和质量。 中国的春节、 中秋节等传统节日的日期都基于农历。 农历是中国传统文化的重要组成部分,当今依然广为使用。"
+  },
+  {
+    "id": "2024-06-3-writing",
+    "year": 2024,
+    "month": 6,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2024年6月 第3套",
+    "prompt": "Suppose your university is seeking students' opinions on whether university canteens should be open to the public.\nYou are now to write an essay to express your view. You will have 30 minutes for the task. You should write at least 120 words\nbut no more than 180 words."
+  },
+  {
+    "id": "2024-06-3-translation",
+    "year": 2024,
+    "month": 6,
+    "set_no": 3,
+    "kind": "translation",
+    "label": "2024年6月 第3套",
+    "prompt": "汉语中的“福”字(the character fu)表示幸福和好运,是中国传统文化中最常用的吉祥(auspicious)符号之一。人们通常将一个大大的福字写在红纸上,寓意期盼家庭社会安定、 国家昌盛。 春节贴福字是民间由来已久的习俗。 为了欢庆春节,\n家家户户都会将福字贴在门上或墙上,表达对幸福生活的向往、对美好未来的期待。人们有时还将福字倒过来贴,表示幸福已到、好运已到。"
+  },
+  {
+    "id": "2024-12-1-writing",
+    "year": 2024,
+    "month": 12,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2024年12月 第1套",
+    "prompt": "Suppose the business school of your university is conducting a survey to collect students’ opinions on the express\ndelivery service industry in China. You are to write a response about its recent development and its impact on people's lives.\nYou will have 30 minutes to write the essay. You should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2024-12-1-translation",
+    "year": 2024,
+    "month": 12,
+    "set_no": 1,
+    "kind": "translation",
+    "label": "2024年12月 第1套",
+    "prompt": "中国政府十分重视环境保护。 近年来,中国在减少空气、 水和土壤污染上取得了显著成效。 为了不断改善人们的生活环境,中国采取了一系列有效措施,包括大力发展清洁能源,改善公共交通,推广共享单车,实施垃圾分类。通过这些措施,中国的城市和农村正在绿起来、美起来。中国还积极参与国际合作,为全球环境保护做出了重要贡献。"
+  },
+  {
+    "id": "2024-12-2-writing",
+    "year": 2024,
+    "month": 12,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2024年12月 第2套",
+    "prompt": "Suppose the university newspaper is inviting submissions from the students for its coming edition on how to enrich\nstudents’ knowledge of traditional Chinese culture. You are now to write an essay for submission. You will have 30 minutes to\nwrite the essay. You should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2024-12-2-translation",
+    "year": 2024,
+    "month": 12,
+    "set_no": 2,
+    "kind": "translation",
+    "label": "2024年12月 第2套",
+    "prompt": "近年来,中国新能源汽车产业发展迅速。 目前,中国新能源汽车年产量已高达近千万辆,占全球市场份额超过 60%,出口量不断创出新高。中国政府通过加大资金投入和政策引导,鼓励新能源汽车企业进行技术创新,不断提高产品在市场上的竞争力。中国新能源汽车产业的发展不仅有力推动了国内经济发展 ,也为全球新能源利用和环境保护做出了积极贡献。"
+  },
+  {
+    "id": "2024-12-3-writing",
+    "year": 2024,
+    "month": 12,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2024年12月 第3套",
+    "prompt": "Suppose the university newspaper is inviting submissions from the students for its coming edition on how the\nstudents can contribute to a green campus. You are now to write an essay for submission. You will have 30 minutes to write\nthe essay. You should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2024-12-3-translation",
+    "year": 2024,
+    "month": 12,
+    "set_no": 3,
+    "kind": "translation",
+    "label": "2024年12月 第3套",
+    "prompt": "敦煌莫高窟(Mogao Grottoes)数字展示中心于 2014 年开放启用,是莫高窟保护利用工程的重要组成部分。展示中心采用数字技术和多媒体展示手段,使游客进入洞窟参观之前就能了解莫高窟的历史文化,鉴赏莫高窟的艺术经典。这将减少开放洞窟的数量,缩短游客在洞窟内的逗留时间,减轻参观对莫高窟造成的影响,以使这一世界文化遗产得到妥善保护、长久利用。"
+  },
+  {
+    "id": "2025-06-1-writing",
+    "year": 2025,
+    "month": 6,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2025年6月 第1套",
+    "prompt": "Suppose your university is seeking students’ opinions on the necessity of making College Chinese a compulsory\ncourse. You are now to write an essay to express your view. You will have 30 minutes to write the essay. You should write at\nleast 120 words but no more than 180 words."
+  },
+  {
+    "id": "2025-06-1-translation",
+    "year": 2025,
+    "month": 6,
+    "set_no": 1,
+    "kind": "translation",
+    "label": "2025年6月 第1套",
+    "prompt": "被誉为“杂交水稻(hybrid rice)之父”的袁隆平和他的科研团队克服重重困难,研发出了一种超级杂交水稻。这项技术获得了举世公认的巨大成功。通过这项技术的应用,水稻抗旱抗病能力更强,能适应不同的气候和土壤条件,产量可提高\n20-30%。超级杂交水稻营养丰富,口感更佳。目前,这项技术已经在许多国家得到广泛应用,为全球粮食安全做出了重大贡献。"
+  },
+  {
+    "id": "2025-06-2-writing",
+    "year": 2025,
+    "month": 6,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2025年6月 第2套",
+    "prompt": "Suppose your university is conducting a survey to collect students ’ opinions on the appropriate use of A I\ntechnology in assisting learning. You are now to write an essay to express your view. You will have 30 minutes to write the\nessay. You should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2025-06-2-translation",
+    "year": 2025,
+    "month": 6,
+    "set_no": 2,
+    "kind": "translation",
+    "label": "2025年6月 第2套",
+    "prompt": "近年来，中国东北地区正在大力开发冰雪资源。例如，哈尔滨利用丰富的冰雪资源打造了极具地方特色的“冰雪大世界”，让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化。 如今，曾令人畏惧的冰天雪地正吸引着四面八方的游客，成为深受欢迎的旅游胜地。冰雪旅游业正为当地的经济发展做出越来越大的贡献。"
+  },
+  {
+    "id": "2025-06-3-writing",
+    "year": 2025,
+    "month": 6,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2025年6月 第3套",
+    "prompt": "Suppose your university is organizing a forum on the development of students ’ cross-cultural communication abilities. You\nare now to write an essay to express your view. You will have 30 minutes to write the essay. You should write at least 120\nwords but no more than 180 words."
+  },
+  {
+    "id": "2025-06-3-translation",
+    "year": 2025,
+    "month": 6,
+    "set_no": 3,
+    "kind": "translation",
+    "label": "2025年6月 第3套",
+    "prompt": "近年来，中国越来越多的城市着力打造“15 分钟便民生活圈(convenient living circles)”。社区居民步行 15 分钟就能享受到日常所需的公共服务。生活圈内建有便利店、公园、健身场地、图书馆、学校、社区食堂、诊所等。生活圈的建立能够为居民提供更加便利、舒适、友好、愉悦的生活环境，更好地满足城市居民多元化的日常生活服务需求，提升居民的生活品质和幸福感。"
+  },
+  {
+    "id": "2025-12-1-writing",
+    "year": 2025,
+    "month": 12,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2025年12月 第1套",
+    "prompt": "Suppose the student union of your university is collecting opinions on improving its work for the coming year. You\nare now to write a response by suggesting how it can better enrich student life. You will have 30 minutes to write the essay.\nYou should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2025-12-1-translation",
+    "year": 2025,
+    "month": 12,
+    "set_no": 1,
+    "kind": "translation",
+    "label": "2025年12月 第1套",
+    "prompt": "近年来，中国政府高度重视民营经济(private economy)的发展，出台了一系列政策支持民营企业。截至 2025 年\n3 月底，全国民营企业数量超过 5700 万家，占企业总量的 92.3%。民营企业不仅数量稳步增长，质量和结构也在不断提升。民营企业的研发投入不断增加，在新一代信息技术、人工智能等领域发展迅速。民营企业核心竞争力的增强为中国经济的高质量发展提供了有力支撑。"
+  },
+  {
+    "id": "2025-12-2-writing",
+    "year": 2025,
+    "month": 12,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2025年12月 第2套",
+    "prompt": "Suppose it is proposed that all university students should be required to learn academic writing. You are now to\nwrite a response by stating what you think of the proposal. You will have 30 minutes to write the essay. You should write at\nleast 120 words but no more than 180 words."
+  },
+  {
+    "id": "2025-12-2-translation",
+    "year": 2025,
+    "month": 12,
+    "set_no": 2,
+    "kind": "translation",
+    "label": "2025年12月 第2套",
+    "prompt": "近年来，“城市漫步(city walk)”在中国的年轻人中悄然兴起，已成为一种旅游新潮流。与传统旅游不同，城市漫步不追求在短时间内游览尽可能多的景点，而是随意行走或按照主题路线漫步在城市的大街小巷。漫步者品尝地道小吃，欣赏特色建筑，了解当地生活方式。他们还用相机或手机记录城市的风景和人物。这种旅游方式能让城市漫步者更深入了解城市的历史与文化。"
+  },
+  {
+    "id": "2025-12-3-writing",
+    "year": 2025,
+    "month": 12,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2025年12月 第3套",
+    "prompt": "Suppose your university is organizing a forum on how students can make the best use of on-campus resources for\nacademic development. You are now to write an essay to express your view. You will have 30 minutes to write the essay. You\nshould write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2025-12-3-translation",
+    "year": 2025,
+    "month": 12,
+    "set_no": 3,
+    "kind": "translation",
+    "label": "2025年12月 第3套",
+    "prompt": "中国政府十分重视绿色经济的发展。通过加强森林资源保护、加大污染治理力度等一系列措施，许多地区的生态环境得到了显著改善。绿水青山(lucid waters and lush mountains) 促进了当地的旅游、健康等产业的发展，创造了可观的经济效益。如今，生态环境与人类社会和谐共存的观念在中国已深入人心。绿色经济的推进不仅能为中国可持续发展做出贡献，也为全球环境保护提供了宝贵经验。"
+  },
+  {
+    "id": "2026-06-1-writing",
+    "year": 2026,
+    "month": 6,
+    "set_no": 1,
+    "kind": "writing",
+    "label": "2026年6月 第1套",
+    "prompt": "Suppose the university newspaper is inviting submissions from the students for its coming\nedition on future applications of robots on campus. You are now to write an essay for\nsubmission. You will have 30 minutes to write the essay. You should write at least 120 words\nbut no more than 180 words."
+  },
+  {
+    "id": "2026-06-1-translation",
+    "year": 2026,
+    "month": 6,
+    "set_no": 1,
+    "kind": "translation",
+    "label": "2026年6月 第1套",
+    "prompt": "中国有句老话：“一日为师，终身为父”。 在中国人的观念里，老师不仅传授知识，更教给学生做人的道理。 在古代，学生初次见老师时要举行隆重的仪式，足见老师地位之高。 为弘扬尊师的优良传统，中国从 1985 年开始将每年的 9 月 10 日定为教师节。 在这一天，学生以各种方式表达对老师的敬意。 尊师是中华民族的传统美德，在当今社会得到了发扬光大。"
+  },
+  {
+    "id": "2026-06-2-writing",
+    "year": 2026,
+    "month": 6,
+    "set_no": 2,
+    "kind": "writing",
+    "label": "2026年6月 第2套",
+    "prompt": "Suppose you are invited to put forward a proposal to the university on how to make students’\ncampus life easier. You are now to write an essay to make your proposal. You will have 30\nminutes to write the essay. You should write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2026-06-2-translation",
+    "year": 2026,
+    "month": 6,
+    "set_no": 2,
+    "kind": "translation",
+    "label": "2026年6月 第2套",
+    "prompt": "餐桌礼仪(dining etiquette)是中华传统文化的重要组成部分，蕴含着热情有礼的待客之道。为了招待客人，主人会根据客人的口味和喜好准备丰富精致的菜肴。就餐座位的安排非常讲究，主人坐在正对大门的位置，在主人身边就座的是最重要的客人。进餐时，主人会不时地为客人添酒加菜。这种独特的餐桌礼仪已延续了数千年，对促进和谐的人际交往起到了重要作用。"
+  },
+  {
+    "id": "2026-06-3-writing",
+    "year": 2026,
+    "month": 6,
+    "set_no": 3,
+    "kind": "writing",
+    "label": "2026年6月 第3套",
+    "prompt": "Suppose it is proposed that university students should be required to participate in at least one\nresearch project. You are now to write a response by stating what you think of the proposal in\nterms of its necessity and practicality. You will have 30 minutes to write the response. You\nshould write at least 120 words but no more than 180 words."
+  },
+  {
+    "id": "2026-06-3-translation",
+    "year": 2026,
+    "month": 6,
+    "set_no": 3,
+    "kind": "translation",
+    "label": "2026年6月 第3套",
+    "prompt": "在中国传统文化中，亲朋好友之间互赠礼物是人际交往的一种重要礼节(etiquette)。赠送礼物不仅是物质的馈赠，更是情感的表达，是维系人际关系的重要纽带。一份精心挑选、符合接受者喜好的礼物，往往能加深彼此的感情。中国人遵循“礼尚往来”(mutually exchanging courtesies)的传统，接受礼物时会表达谢意，并适时回赠礼物，以增进彼此的融洽关系。"
+  }
+]

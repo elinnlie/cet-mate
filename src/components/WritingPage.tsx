@@ -4,16 +4,13 @@ import {
   getPractice,
   gradeWritingStream,
   listPractices,
+  listWritingPrompts,
   recognizeImage,
   savePractice,
   type GradeResult,
   type WritingPractice,
+  type WritingPrompt,
 } from '../api/writing'
-
-const SAMPLE_PROMPTS: Record<string, string> = {
-  writing: 'Write an essay on the importance of learning a second language. You should write at least 120 words.',
-  translation: '请将下面这段中文翻译成英文：中国有悠久的历史和丰富的文化，每年吸引大量游客前来参观。',
-}
 
 interface Props {
   kind: string
@@ -21,7 +18,9 @@ interface Props {
 }
 
 function WritingPage({ kind, onKind }: Props) {
-  const [prompt, setPrompt] = useState(SAMPLE_PROMPTS.writing)
+  const [prompts, setPrompts] = useState<WritingPrompt[]>([])
+  const [selectedId, setSelectedId] = useState('')
+  const [prompt, setPrompt] = useState('')
   const [text, setText] = useState('')
   const [stage, setStage] = useState<'input' | 'result'>('input')
   const [result, setResult] = useState<GradeResult | null>(null)
@@ -42,14 +41,34 @@ function WritingPage({ kind, onKind }: Props) {
   }, [])
 
   useEffect(() => {
+    let alive = true
+    listWritingPrompts(kind)
+      .then((items) => {
+        if (!alive) return
+        setPrompts(items)
+        const first = items[0]
+        setSelectedId(first?.id ?? '')
+        setPrompt(first?.prompt ?? '')
+      })
+      .catch(() => undefined)
+    return () => { alive = false }
+  }, [kind])
+
+  useEffect(() => {
     if (kindRef.current === kind) return
     kindRef.current = kind
-    setPrompt(SAMPLE_PROMPTS[kind])
     setStage('input')
     setResult(null)
     setActiveHistory(null)
     setError('')
+    setText('')
   }, [kind])
+
+  function onSelectPrompt(id: string) {
+    setSelectedId(id)
+    const found = prompts.find((p) => p.id === id)
+    if (found) setPrompt(found.prompt)
+  }
 
   async function onPhoto(file: File | undefined) {
     if (!file) return
@@ -149,7 +168,17 @@ function WritingPage({ kind, onKind }: Props) {
       <div className="writing-layout">
         <section className="writing-main">
           <div className="writing-field">
-            <label>题目</label>
+            <label>真题题干</label>
+            <select
+              className="writing-prompt-select"
+              value={selectedId}
+              onChange={(e) => onSelectPrompt(e.target.value)}
+            >
+              {!prompts.length && <option value="">暂无真题（可直接在下方输入题目）</option>}
+              {prompts.map((p) => (
+                <option key={p.id} value={p.id}>{p.label}</option>
+              ))}
+            </select>
             <textarea
               className="writing-prompt"
               value={prompt}
