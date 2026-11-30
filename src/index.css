@@ -2520,16 +2520,20 @@ h1, h2, h3, p {
 .writing-canvas {
   display: block;
   width: 100%;
-  height: 150px;
-  touch-action: pan-y;
+  height: 200px;
+  touch-action: none;
   cursor: crosshair;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0,
-    transparent 39px,
-    #e6e1d6 39px,
-    #e6e1d6 40px
+    transparent 32px,
+    #e6e1d6 32px,
+    #e6e1d6 33px
   );
+}
+
+.writing-canvas.erasing {
+  cursor: cell;
 }
 
 .writing-handwrite-toggle {
