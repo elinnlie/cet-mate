@@ -67,6 +67,25 @@ class PaperResponse(BaseModel):
     materials: list[MaterialResponse] = Field(default_factory=list)
 
 
+class QuestionContextResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    questionId: int
+    questionNo: int | None = None
+    questionType: str | None = None
+    year: int | None = None
+    pdfFile: str | None = None
+    pageNo: int | None = None
+    paperId: int | None = None
+    content: str | None = None
+    options: list[OptionResponse] = Field(default_factory=list)
+    answer: str | None = None
+    hasExplanation: bool = False
+    userAnswer: str | None = None
+    isCorrect: bool | None = None
+    answeredAt: int | None = None
+
+
 class ExplanationResponse(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 

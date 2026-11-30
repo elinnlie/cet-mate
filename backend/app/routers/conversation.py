@@ -59,7 +59,7 @@ def create_message_route(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return create_message(db, conversation_id, current_user.id, payload.content)
+    return create_message(db, conversation_id, current_user.id, payload.content, payload.questionId)
 
 
 @router.post("/api/conversations/{conversation_id}/messages/stream")
@@ -69,5 +69,5 @@ def create_message_stream_route(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    event_stream = create_message_stream(db, conversation_id, current_user.id, payload.content)
+    event_stream = create_message_stream(db, conversation_id, current_user.id, payload.content, payload.questionId)
     return StreamingResponse(event_stream(), media_type="text/event-stream")

@@ -26,3 +26,4 @@ class MessageResponse(BaseModel):
 
 class MessageCreate(BaseModel):
     content: str
+    questionId: int | None = None

@@ -13,6 +13,7 @@ from ..security import decode_access_token
 from ..schemas.question import (
     ExplanationResponse,
     PaperResponse,
+    QuestionContextResponse,
     QuestionListResponse,
     SubmitRequest,
     SubmitResponse,
@@ -93,6 +94,14 @@ def translate_material_stream(
         media_type="text/event-stream",
     )
 
+
+@router.get("/{question_id}/context", response_model=QuestionContextResponse)
+def question_context(
+    question_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user),
+):
+    return service.get_question_context(db, user.id, question_id)
 
 @router.post("/{question_id}/explanation", response_model=ExplanationResponse)
 def explain(

@@ -75,6 +75,22 @@ export interface Explanation {
   source: string
 }
 
+export interface QuestionContext {
+  questionId: number
+  questionNo: number | null
+  questionType: string | null
+  year: number | null
+  pdfFile: string | null
+  pageNo: number | null
+  paperId: number | null
+  content: string | null
+  options: QuestionOption[]
+  answer: string | null
+  hasExplanation: boolean
+  userAnswer: string | null
+  isCorrect: boolean | null
+  answeredAt: number | null
+}
 export interface Translation {
   materialId: number
   translation: string
@@ -130,6 +146,10 @@ export async function submitAnswers(answers: { questionId: number; answer: strin
 
 export async function explainQuestion(questionId: number) {
   return request<Explanation>(`/${questionId}/explanation`, { method: 'POST' })
+}
+
+export async function fetchQuestionContext(questionId: number) {
+  return request<QuestionContext>(`/${questionId}/context`)
 }
 
 export async function translateMaterial(materialId: number) {

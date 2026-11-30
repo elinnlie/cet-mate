@@ -77,6 +77,14 @@ def add_study_record(
     return record
 
 
+def latest_study_record(db: Session, user_id: int, question_id: int) -> StudyRecord | None:
+    return (
+        db.query(StudyRecord)
+        .filter(StudyRecord.user_id == user_id, StudyRecord.question_id == question_id)
+        .order_by(StudyRecord.id.desc())
+        .first()
+    )
+
 def get_wrong_question(db: Session, user_id: int, question_id: int) -> WrongQuestion | None:
     return (
         db.query(WrongQuestion)

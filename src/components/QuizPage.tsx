@@ -53,6 +53,7 @@ interface Props {
   onQuestionType: (type: string) => void
   showPdf: boolean
   onShowPdf: (show: boolean) => void
+  onAskAI?: (questionId: number) => void
 }
 
 function QuizPage({
@@ -64,6 +65,7 @@ function QuizPage({
   onQuestionType,
   showPdf,
   onShowPdf,
+  onAskAI,
 }: Props) {
   const [paperList, setPaperList] = useState<Paper[]>([])
   const [paper, setPaper] = useState<Paper | null>(null)
@@ -160,6 +162,7 @@ function QuizPage({
 
   function pickAnswer(questionId: number, letter: string) {
     setAnswers((prev) => ({ ...prev, [questionId]: letter }))
+    try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
   }
 
   async function handleSubmit() {
@@ -186,6 +189,7 @@ function QuizPage({
   async function handleExplain(questionId: number) {
     setLoadingExplain(questionId)
     setError('')
+    try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
     try {
       const data = await explainQuestion(questionId)
       setExplanations((prev) => ({ ...prev, [questionId]: data }))
@@ -297,6 +301,9 @@ function QuizPage({
             <span className={r.isCorrect ? 'quiz-right' : 'quiz-wrong'}>
               {r.isCorrect ? '正确' : `答错，正确答案 ${r.correctAnswer}`}
             </span>
+          )}
+          {onAskAI && (
+            <button className="quiz-ask-ai" onClick={() => onAskAI(q.id)}>问 AI ↗</button>
           )}
         </div>
         {isPlaceholderStem(q.content) ? (

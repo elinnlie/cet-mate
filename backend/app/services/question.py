@@ -13,6 +13,7 @@ from ..repositories.question import (
     list_materials,
     list_papers,
     list_questions,
+    latest_study_record,
     list_wrong_questions,
     options_by_question,
     remove_wrong_question,
@@ -185,6 +186,30 @@ def generate_explanation(db: Session, question_id: int) -> dict:
     db.commit()
     return {"question_id": question.id, "explanation": text, "source": "ai"}
 
+
+def get_question_context(db: Session, user_id: int, question_id: int) -> dict:
+    """当前题卡片：题干/选项/答案/解析 + 用户最近作答。"""
+    question = get_question(db, question_id)
+    if question is None:
+        raise HTTPException(status_code=404, detail="题目不存在")
+    options = options_by_question(db, [question.id]).get(question.id, [])
+    record = latest_study_record(db, user_id, question.id)
+    return {
+        "questionId": question.id,
+        "questionNo": question.question_no,
+        "questionType": question.question_type,
+        "year": question.year,
+        "pdfFile": question.pdf_file,
+        "pageNo": question.page_no,
+        "paperId": question.paper_id,
+        "content": question.content,
+        "options": [{"label": o.option_label, "content": o.option_content} for o in options],
+        "answer": question.answer,
+        "hasExplanation": bool((question.explanation or "").strip()),
+        "userAnswer": record.user_answer if record else None,
+        "isCorrect": bool(record.is_correct) if record else None,
+        "answeredAt": int(record.created_at.timestamp() * 1000) if record else None,
+    }
 
 def submit_answers(db: Session, user_id: int, answers: list[dict]) -> dict:
     ids = [a["question_id"] for a in answers]

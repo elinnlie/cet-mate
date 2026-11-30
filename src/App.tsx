@@ -10,6 +10,7 @@ import PlaceholderPage from './components/PlaceholderPage'
 import ListeningPage from './components/ListeningPage'
 import WritingPage from './components/WritingPage'
 import ChatContextBar from './components/ChatContextBar'
+import CurrentQuestionCard from './components/CurrentQuestionCard'
 import AppShell, { type View } from './components/AppShell'
 import type { Message, Conversation } from './types/chat'
 import type { User } from './api/auth'
@@ -37,6 +38,14 @@ function App() {
   const [questionType, setQuestionType] = useState('仔细阅读')
   const [showPdf, setShowPdf] = useState(false)
   const [writingKind, setWritingKind] = useState('writing')
+  const [currentQuestionId, setCurrentQuestionId] = useState<number | null>(null)
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('cet_current_question_id')
+      if (raw) setCurrentQuestionId(Number(raw))
+    } catch { /* ignore */ }
+  }, [])
 
   useEffect(() => {
     async function checkLogin() {
@@ -123,6 +132,12 @@ function App() {
     setMessages((prev) => [...prev, userMsg, assistantMsg])
 
     try {
+      let questionId: number | null = null
+      try {
+        const raw = localStorage.getItem('cet_current_question_id')
+        questionId = raw ? Number(raw) : null
+      } catch { /* ignore */ }
+      if (questionId) setCurrentQuestionId(questionId)
       const result = await sendMessageStream(content, activeId, (delta) => {
         setMessages((prev) =>
           prev.map((item) =>
@@ -131,7 +146,7 @@ function App() {
               : item,
           ),
         )
-      })
+      }, questionId)
 
       setMessages((prev) =>
         prev.map((item) => {
@@ -270,6 +285,11 @@ function App() {
         onQuestionType={setQuestionType}
         showPdf={showPdf}
         onShowPdf={setShowPdf}
+        onAskAI={(questionId) => {
+          try { localStorage.setItem('cet_current_question_id', String(questionId)) } catch { /* ignore */ }
+          setCurrentQuestionId(questionId)
+          goTo('chat')
+        }}
       />
     )
   } else if (view === 'analytics') {
@@ -311,6 +331,16 @@ function App() {
       <div className="chat">
         <h1>AI 学习助手</h1>
         <ChatContextBar />
+        {currentQuestionId !== null && (
+          <CurrentQuestionCard
+            questionId={currentQuestionId}
+            onJumpToQuiz={() => {
+              setQuizView('practice')
+              setView('quiz')
+            }}
+            onClose={() => setCurrentQuestionId(null)}
+          />
+        )}
         {loading ? <p>正在加载</p> : <MessageList messages={messages} />}
         <ChatInput onSend={handleSend} />
       </div>

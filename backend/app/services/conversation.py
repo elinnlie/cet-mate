@@ -3,7 +3,8 @@ import json
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
-from ..ai import ask_ai, ask_ai_stream
+from ..ai import chat_stream
+from ..context import build_messages, build_system_prompt
 from ..models.conversation import Conversation, Message
 from ..repositories.conversation import (
     create,
@@ -52,7 +53,16 @@ def list_messages(db: Session, conversation_id: int, user_id: int) -> list[dict]
     return [_message_out(row) for row in repo_list_messages(db, conversation_id)]
 
 
-def create_message(db: Session, conversation_id: int, user_id: int, content: str) -> dict:
+def _answer(db: Session, user_id: int, conversation_id: int, content: str, question_id: int | None):
+    system = build_system_prompt(db, user_id, question_id)
+    messages = build_messages(db, conversation_id, content, system)
+    chunks = []
+    for delta in chat_stream(messages):
+        chunks.append(delta)
+    return "".join(chunks)
+
+
+def create_message(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None) -> dict:
     conversation = get_by_id(db, conversation_id, user_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="会话不存在")
@@ -60,8 +70,9 @@ def create_message(db: Session, conversation_id: int, user_id: int, content: str
     if "赌博" in content:
         raise HTTPException(status_code=400, detail="消息包含不允许的内容")
 
+    answer = _answer(db, user_id, conversation_id, content, question_id)
     user_message = add_message(db, conversation_id, "user", content)
-    assistant_message = add_message(db, conversation_id, "assistant", ask_ai(content))
+    assistant_message = add_message(db, conversation_id, "assistant", answer)
     touch_conversation(db, conversation, content[:20])
 
     db.commit()
@@ -78,12 +89,15 @@ def _sse(obj: dict) -> str:
     return "data: " + json.dumps(obj, ensure_ascii=False) + "\n\n"
 
 
-def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str):
+def create_message_stream(db: Session, conversation_id: int, user_id: int, content: str, question_id: int | None = None):
     conversation = get_by_id(db, conversation_id, user_id)
     if conversation is None:
         raise HTTPException(status_code=404, detail="会话不存在")
     if "赌博" in content:
         raise HTTPException(status_code=400, detail="消息包含不允许的内容")
+
+    system = build_system_prompt(db, user_id, question_id)
+    messages = build_messages(db, conversation_id, content, system)
 
     user_message = add_message(db, conversation_id, "user", content)
     db.commit()
@@ -93,7 +107,7 @@ def create_message_stream(db: Session, conversation_id: int, user_id: int, conte
         yield _sse({"userMessage": _message_out(user_message)})
         full = ""
         try:
-            for delta in ask_ai_stream(content):
+            for delta in chat_stream(messages):
                 full += delta
                 yield _sse({"delta": delta})
         except Exception:

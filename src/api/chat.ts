@@ -37,6 +37,7 @@ export async function sendMessageStream(
   content: string,
   conversationId: number,
   onDelta: (delta: string) => void,
+  questionId?: number | null,
 ): Promise<ChatResponse> {
   const response = await fetch(
     `/api/conversations/${conversationId}/messages/stream`,
@@ -46,7 +47,7 @@ export async function sendMessageStream(
         'Content-Type': 'application/json',
         ...authHeaders(),
       },
-      body: JSON.stringify({ content }),
+      body: JSON.stringify({ content, questionId: questionId ?? null }),
     },
   )
   if (!response.ok || !response.body) {
