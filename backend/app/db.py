@@ -1,7 +1,11 @@
+import os
+
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-DB_URL = "sqlite:///./cet_mate.db"
+# 相对路径会随启动目录漂移（工作目录不对会静默建出空库），生产请用绝对路径：
+# sqlite:////srv/cet-mate/backend/cet_mate.db
+DB_URL = os.getenv("DATABASE_URL", "").strip() or "sqlite:///./cet_mate.db"
 
 engine = create_engine(
     DB_URL,

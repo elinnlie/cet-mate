@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    image: cet-mate:latest
+    container_name: cet-mate
+    restart: unless-stopped
+    # 只绑本机回环，外部流量必须经过 Caddy/nginx 的 HTTPS 反代
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_ENV: prod
+      DATABASE_URL: sqlite:////app/db/cet_mate.db
+      STATIC_DIR: /app/dist
+      TZ: Asia/Shanghai
+    env_file:
+      - backend/.env
+    volumes:
+      # 数据库与题库数据放在宿主机，重建镜像不丢数据
+      # 首次部署前必须先: mkdir -p data && cp backend/cet_mate.db data/
+      - ./data:/app/db
+      - ./backend/data:/app/backend/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

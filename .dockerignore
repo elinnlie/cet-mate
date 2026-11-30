@@ -1,0 +1,22 @@
+node_modules
+dist
+.git
+.gitignore
+.github
+.workbuddy
+docs
+*.md
+.env
+backend/.env
+backend/venv
+backend/*.db
+backend/*.db.bak
+backend/*.bak-*
+backend/**/__pycache__
+backend/__pycache__
+# 真题版权文件与大文件，运行时通过卷挂载，不进镜像
+# 注意只排除 mp3，audio 目录里的 mapping.json / marks.json 是配置，要进镜像
+backend/data/exam/audio/*.mp3
+backend/data/exam/papers
+backend/data/exam/ref
+backend/data/exam/ans_quick.pdf

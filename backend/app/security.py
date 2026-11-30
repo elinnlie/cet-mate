@@ -1,14 +1,11 @@
 from datetime import datetime, timedelta, timezone
-import os
 
 import bcrypt
 import jwt
-from dotenv import load_dotenv
 
-load_dotenv()
-SECRET_KEY = os.getenv("SECRET_KEY")
+from .config import SECRET_KEY, TOKEN_EXPIRE_MINUTES
+
 ALGORITHM = "HS256"
-EXPIRE_MINUTES = 30
 
 
 def hash_password(password: str) -> str:
@@ -20,7 +17,7 @@ def verify_password(password: str, hashed: str) -> bool:
 
 
 def create_access_token(user_id: int) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(minutes=EXPIRE_MINUTES)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=TOKEN_EXPIRE_MINUTES)
     payload = {"sub": str(user_id), "exp": expire}
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 

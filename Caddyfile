@@ -1,0 +1,27 @@
+# 把 cet.example.com 换成你的域名，并把域名 A 记录指向服务器 IP
+# Caddy 会自动申请并续期 Let's Encrypt 证书（需要 80/443 端口放通）
+# 用 IP 直连时没有证书，PWA「添加到主屏幕」无法验证
+
+cet.example.com {
+	encode gzip
+
+	# flush_interval -1 关闭响应缓冲：AI 流式回复（SSE）逐字到达，
+	# 否则会被攒着一次性吐出，看起来像卡住不动
+	reverse_proxy 127.0.0.1:8000 {
+		flush_interval -1
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	log {
+		output file /var/log/caddy/cet-mate.log {
+			roll_size 20mb
+			roll_keep 5
+		}
+	}
+}

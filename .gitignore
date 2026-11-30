@@ -16,3 +16,5 @@ backend/data/exam/ans_quick.pdf
 # 听力音频大文件不入库（版权+77MB，见 docs/17），只保留 mapping/marks 配置
 backend/data/exam/audio/*.mp3
 backend/*.bak-*
+# Docker 部署时的数据库目录（只在本机存在）
+/data/
