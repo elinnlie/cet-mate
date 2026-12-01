@@ -16,10 +16,11 @@ import WritingCanvas from './WritingCanvas'
 
 interface Props {
   kind: string
+  level: string
   onKind: (kind: string) => void
 }
 
-function WritingPage({ kind, onKind }: Props) {
+function WritingPage({ kind, level, onKind }: Props) {
   const [prompts, setPrompts] = useState<WritingPrompt[]>([])
   const [selectedId, setSelectedId] = useState('')
   const [prompt, setPrompt] = useState('')
@@ -46,7 +47,7 @@ function WritingPage({ kind, onKind }: Props) {
 
   useEffect(() => {
     let alive = true
-    listWritingPrompts(kind)
+    listWritingPrompts(kind, level)
       .then((items) => {
         if (!alive) return
         setPrompts(items)
@@ -56,7 +57,7 @@ function WritingPage({ kind, onKind }: Props) {
       })
       .catch(() => undefined)
     return () => { alive = false }
-  }, [kind])
+  }, [kind, level])
 
   useEffect(() => {
     if (kindRef.current === kind) return

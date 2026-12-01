@@ -24,13 +24,15 @@ PROMPTS_FILE = Path(__file__).resolve().parents[2] / "data" / "exam" / "writing_
 
 
 @router.get("/prompts")
-def list_prompts(kind: str | None = Query(default=None)):
+def list_prompts(kind: str | None = Query(default=None), level: str | None = Query(default=None)):
     """返回真题写作/翻译题干。真题是公开资料，无需登录。"""
     if not PROMPTS_FILE.exists():
         return []
     items = json.loads(PROMPTS_FILE.read_text(encoding="utf-8"))
     if kind in ("writing", "translation"):
         items = [item for item in items if item["kind"] == kind]
+    if level in ("CET4", "CET6"):
+        items = [item for item in items if item.get("level", "CET4") == level]
     return items
 
 

@@ -107,13 +107,24 @@ function ListeningPage({ level }: { level: string }) {
       .catch((err) => setError(err instanceof Error ? err.message : '加载听力题失败'))
   }, [sessionKey, view])
 
-  const groups: { intro: string; items: Question[] }[] = []
+  // 按官方题号区间分组，跳转按钮索引与 listeningMarks 的组序对齐
+  const LEVEL_GROUPS: [number, number][] = level === 'CET6'
+    ? [[1, 4], [5, 8], [9, 12], [13, 16], [17, 19], [20, 22], [23, 25]]
+    : [[1, 2], [3, 4], [5, 7], [8, 11], [12, 15], [16, 18], [19, 21], [22, 25]]
+  const byRange: Question[][] = LEVEL_GROUPS.map(() => [])
+  const tail: Question[] = []
   questions.forEach((q) => {
-    const intro = (q.content || '').trim()
-    const last = groups[groups.length - 1]
-    if (last && last.intro === intro) last.items.push(q)
-    else groups.push({ intro, items: [q] })
+    const gi = LEVEL_GROUPS.findIndex(([lo, hi]) => q.questionNo >= lo && q.questionNo <= hi)
+    if (gi >= 0) byRange[gi].push(q)
+    else tail.push(q)
   })
+  // markIndex 对应 listeningMarks 数组下标；超出官方区间的题合并到末尾组（无时间戳）
+  const groups: { markIndex: number; items: Question[] }[] = []
+  byRange.forEach((items, i) => {
+    if (items.length) groups.push({ markIndex: i, items })
+  })
+  if (tail.length) groups.push({ markIndex: -1, items: tail })
+  const visibleGroups = groups
 
   const resultMap = result ? new Map(result.map((r) => [r.questionId, r])) : null
   const answeredCount = Object.keys(answers).length
@@ -223,7 +234,7 @@ function ListeningPage({ level }: { level: string }) {
               <div className="listening-jumps">
                 <span>跳转到各组</span>
                 {groups.map((g, i) => {
-                  const at = marks?.[i]
+                  const at = g.markIndex >= 0 ? marks?.[g.markIndex] : undefined
                   return (
                     <button key={i} onClick={() => seek(at ?? 0)}>
                       第 {i + 1} 组{at != null && ` ${formatTime(at)}`}

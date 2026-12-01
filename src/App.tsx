@@ -364,7 +364,7 @@ function App() {
         </button>
       </nav>
     )
-    content = <WritingPage kind={writingKind} onKind={setWritingKind} />
+    content = <WritingPage kind={writingKind} level={level} onKind={setWritingKind} />
   } else if (view === 'feedback') {
     content = <FeedbackPage />
   } else {

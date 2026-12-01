@@ -11,7 +11,7 @@ BASE = Path(__file__).resolve().parent
 PAPERS = BASE / "data" / "exam" / "papers"
 OUT = BASE / "data" / "exam" / "writing_prompts.json"
 
-FOOT = re.compile(r"\d{4}\s*年\s*\d+\s*月大学英语四级考试真题[^\n]*")
+FOOT = re.compile(r"\d{4}\s*年\s*\d+\s*月大学英语(四|六)级考试真题[^\n]*")
 
 
 def clean(s: str) -> str:
@@ -80,30 +80,32 @@ def extract(pdf: Path):
 
 def main():
     items = []
-    files = sorted(PAPERS.glob("cet4_*.pdf"))
-    for pdf in files:
-        m = re.match(r"cet4_(\d{4})_(\d{2})_(\d)\.pdf", pdf.name)
-        if not m:
-            continue
-        year, month, set_no = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        result = extract(pdf)
-        if not result:
-            print("SKIP", pdf.name, "(无文本层或未找到题干)")
-            continue
-        writing, translation = result
-        for kind, prompt in (("writing", writing), ("translation", translation)):
-            if not prompt:
+    for pattern, level in (("cet4_*.pdf", "CET4"), ("cet6_*.pdf", "CET6")):
+        for pdf in sorted(PAPERS.glob(pattern)):
+            m = re.match(r"cet[46]_(\d{4})_(\d{2})_(\d)\.pdf", pdf.name)
+            if not m:
                 continue
-            items.append({
-                "id": f"{year}-{month:02d}-{set_no}-{kind}",
-                "year": year,
-                "month": month,
-                "set_no": set_no,
-                "kind": kind,
-                "label": f"{year}年{month}月 第{set_no}套",
-                "prompt": prompt,
-            })
-            print("OK", pdf.name, kind, len(prompt))
+            year, month, set_no = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            result = extract(pdf)
+            if not result:
+                print("SKIP", pdf.name, "(无文本层或未找到题干)")
+                continue
+            writing, translation = result
+            lv = "六级" if level == "CET6" else None
+            for kind, prompt in (("writing", writing), ("translation", translation)):
+                if not prompt:
+                    continue
+                items.append({
+                    "id": f"{level.lower()}-{year}-{month:02d}-{set_no}-{kind}" if lv else f"{year}-{month:02d}-{set_no}-{kind}",
+                    "level": level,
+                    "year": year,
+                    "month": month,
+                    "set_no": set_no,
+                    "kind": kind,
+                    "label": f"{year}年{month}月 第{set_no}套（{lv}）" if lv else f"{year}年{month}月 第{set_no}套",
+                    "prompt": prompt,
+                })
+                print("OK", pdf.name, kind, len(prompt))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(items, ensure_ascii=False, indent=2), encoding="utf-8")

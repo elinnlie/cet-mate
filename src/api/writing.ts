@@ -33,8 +33,9 @@ export interface WritingPrompt {
   prompt: string
 }
 
-export function listWritingPrompts(kind: string) {
-  return request<WritingPrompt[]>(`/prompts?kind=${encodeURIComponent(kind)}`)
+export function listWritingPrompts(kind: string, level?: string) {
+  const lv = level ? `&level=${encodeURIComponent(level)}` : ''
+  return request<WritingPrompt[]>(`/prompts?kind=${encodeURIComponent(kind)}${lv}`)
 }
 
 export interface WritingPractice {
