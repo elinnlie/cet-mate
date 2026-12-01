@@ -18,6 +18,7 @@ backend/data/exam/ref/
 backend/data/exam/ans_quick.pdf
 backend/*.bak-*
 backend/data/exam/audio/.parts*/
+*.part
 # Docker 数据目录：只提交干净库，本地备份/其他文件不入库
 /data/*
 !/data/cet_mate.db
