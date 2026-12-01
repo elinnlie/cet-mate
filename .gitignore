@@ -5,22 +5,22 @@ backend/cet_mate.db
 backend/cet_mate.db-wal
 backend/cet_mate.db-shm
 backend/*.db.bak
+backend/*.bak_clean_*
 __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
 .workbuddy/
 .env
-# 真题语料原卷与参考库不入库（版权+大文件，见 docs/15）
-backend/data/exam/papers/
+# 原卷 PDF 与听力音频随仓库分发，clone 后即可使用（版权声明见 README）
 backend/data/exam/ref/
 # 答案速查表是第三方 PDF（元数据含原作者信息），只本地导入用
 backend/data/exam/ans_quick.pdf
-# 听力音频大文件不入库（版权+77MB，见 docs/17），只保留 mapping/marks 配置
-backend/data/exam/audio/*.mp3
 backend/*.bak-*
-# Docker 部署时的数据库目录（只在本机存在）
-/data/
+backend/data/exam/audio/.parts*/
+# Docker 数据目录：只提交干净库，本地备份/其他文件不入库
+/data/*
+!/data/cet_mate.db
 # 本地备份与虚拟环境
 /backups/
 .venv/

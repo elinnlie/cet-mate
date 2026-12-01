@@ -61,10 +61,11 @@ npm run dev        # http://localhost:5173，/api 代理到 8000
 单端口同源部署，不需要 CORS：
 
 ```bash
-mkdir -p data && cp backend/cet_mate.db data/    # 数据库放宿主机，重建镜像不丢
 cp backend/.env.example backend/.env             # 填 SECRET_KEY / INVITE_CODES / MAX_USERS
 docker compose up -d
 ```
+
+仓库已自带 `data/cet_mate.db`（干净题库，无任何用户数据）、原卷 PDF 与听力音频，clone 下来即可用，无需手动导入。
 
 详细的上线检查清单、数据迁移、HTTPS 与 PWA 注意事项见 [docs/37-生产配置与部署-技术方案.md](docs/37-生产配置与部署-技术方案.md)。
 
@@ -119,8 +120,8 @@ GitHub Actions 在每次 push 和 PR 时自动跑这三条。
 
 **代码**以 MIT 许可开源，见 [LICENSE](LICENSE)。
 
-**真题题目、原卷 PDF 与听力音频的版权不属于本项目**，归教育部教育考试院及相关权利方所有。仓库内只包含题干文本，PDF 与 mp3 因体积和版权不随仓库分发。请仅用于个人学习，不要二次分发或商用；如涉侵权请联系删除。
+**真题题目、原卷 PDF 与听力音频的版权不属于本项目**，归教育部教育考试院及相关权利方所有。仓库内含题干文本、原卷 PDF 与听力音频，**仅供个人学习，请勿二次分发或商用**；如涉侵权请联系删除。
 
 ## 重建题库（可选）
 
-数据库文件不随仓库分发。需要自己导入时，在 `backend` 下按顺序运行 `import_*.py` 系列脚本，前置数据（原卷 PDF、`ref/cet4_v2.db`、`audio/*.mp3`）的放置位置见各脚本头部注释。
+仓库已自带清理过用户数据的 `data/cet_mate.db`，一般无需重建。若要从头导入，在 `backend` 下按顺序运行 `import_*.py` 系列脚本，前置数据（原卷 PDF、`ref/cet4_v2.db`、`audio/*.mp3`）的放置位置见各脚本头部注释。
