@@ -67,7 +67,7 @@ docker compose up -d
 
 仓库已自带 `data/cet_mate.db`（干净题库，无任何用户数据）、原卷 PDF 与听力音频，clone 下来即可用，无需手动导入。
 
-详细的上线检查清单、数据迁移、HTTPS 与 PWA 注意事项见 [docs/37-生产配置与部署-技术方案.md](docs/37-生产配置与部署-技术方案.md)。
+上线要点：`SECRET_KEY` 用 64 位随机串（`python -c "import secrets;print(secrets.token_hex(32))"`），配好 `INVITE_CODES` 和 `MAX_USERS`；域名 A 记录指向服务器，把 `Caddyfile` 第一行换成你的域名，放通 80/443，Caddy 自动申请 HTTPS 证书。最简上手见 [GUEST_GUIDE.md](GUEST_GUIDE.md)。
 
 ## 配置
 

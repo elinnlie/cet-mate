@@ -22,6 +22,11 @@ backend/data/exam/audio/.parts*/
 # Docker 数据目录：只提交干净库，本地备份/其他文件不入库
 /data/*
 !/data/cet_mate.db
+# 内部技术文档与项目说明不入库（含本机配置/开发过程，仅本地保留）
+docs/
+PROJECT_FOR_GPT.md
+# CI 配置：PAT 缺 workflow scope 无法推送，保留本地
+.github/
 # 本地备份与虚拟环境
 /backups/
 .venv/

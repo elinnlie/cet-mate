@@ -20,13 +20,5 @@
     "editor.defaultFormatter": "ms-python.black-formatter",
     "editor.formatOnSave": true
   },
-  "python.defaultInterpreterPath": "/Users/lijiayue/.workbuddy/binaries/python/envs/default/bin/python",
-  "python.analysis.extraPaths": ["./backend"],
-  "python-envs.defaultEnvManager": "ms-python.python:venv",
-  "python-envs.pythonProjects": [
-    {
-      "path": "/Users/lijiayue/WorkBuddy/2026-11-21-14-46-15/backend",
-      "env": "/Users/lijiayue/.workbuddy/binaries/python/envs/default"
-    }
-  ]
+  "python.analysis.extraPaths": ["./backend"]
 }
