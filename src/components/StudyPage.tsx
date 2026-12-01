@@ -1,6 +1,6 @@
 import { ensureAiKey } from '../api/aiKey'
 import { useEffect, useState } from 'react'
-import type { StudySession, Article, WrongWord } from '../api/vocabulary'
+import type { StudySession, Article, WrongWord, WordBook } from '../api/vocabulary'
 import WordBookTab from './WordBook'
 import {
   getSettings,
@@ -13,6 +13,7 @@ import {
   listWrongWords,
   addWrongWord,
   removeWrongWord,
+  listBooks,
 } from '../api/vocabulary'
 
 type Tab = 'study' | 'book' | 'article' | 'wrong' | 'settings'
@@ -87,6 +88,11 @@ function StudyTab({
   const [busy, setBusy] = useState(false)
   const [done, setDone] = useState(0)
   const [error, setError] = useState('')
+  const [books, setBooks] = useState<WordBook[]>([])
+  const [book, setBook] = useState('')
+  const [goal, setGoal] = useState(20)
+  const [bookSaved, setBookSaved] = useState(false)
+  const [savingBook, setSavingBook] = useState(false)
 
   useEffect(() => {
     if (session) {
@@ -96,6 +102,32 @@ function StudyTab({
       setShowMeaning(false)
     }
   }, [session])
+
+  useEffect(() => {
+    Promise.all([getSettings(), listBooks()])
+      .then(([s, bs]) => {
+        setBook(s.wordBook)
+        setGoal(s.dailyNewWordGoal)
+        setBooks(bs)
+      })
+      .catch(() => {})
+  }, [])
+
+  async function changeBook(next: string) {
+    if (next === book) return
+    setSavingBook(true)
+    setError('')
+    try {
+      await updateSettings(goal, next)
+      setBook(next)
+      setBookSaved(true)
+      setTimeout(() => setBookSaved(false), 2000)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : '切换失败')
+    } finally {
+      setSavingBook(false)
+    }
+  }
 
   if (loading) return <p>正在加载今日任务…</p>
   if (!session) return <p>暂无学习任务</p>
@@ -127,6 +159,22 @@ function StudyTab({
 
   return (
     <div className="study-card">
+      <div className="study-book-pick">
+        <label htmlFor="today-book">背诵词书</label>
+        <select
+          id="today-book"
+          value={book}
+          disabled={savingBook || books.length === 0}
+          onChange={(e) => void changeBook(e.target.value)}
+        >
+          {books.map((b) => (
+            <option key={b.key} value={b.key}>
+              {b.title}（{b.wordCount} 词）
+            </option>
+          ))}
+        </select>
+        {bookSaved && <span className="book-saved">已保存，明天生效</span>}
+      </div>
       <div className="study-progress">
         <span>
           今日进度 {done} / {session.items.length}

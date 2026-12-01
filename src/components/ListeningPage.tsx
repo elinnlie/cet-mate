@@ -233,14 +233,6 @@ function ListeningPage({ level }: { level: string }) {
               </div>
             )}
           </div>
-          {!!groups.length && (
-            <div className="listening-intros">
-              <h3>听到的内容</h3>
-              {groups.map((g, i) => (
-                <p key={i}>{g.intro}</p>
-              ))}
-            </div>
-          )}
         </aside>
 
         <section className="listening-questions">

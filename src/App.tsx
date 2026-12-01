@@ -280,20 +280,6 @@ function App() {
             <button className="topbar-text" onClick={() => setQuizView('shelf')}>
               ← 返回
             </button>
-            <nav className="topbar-tabs topbar-tabs-sub">
-              {QUESTION_TYPES.map((t) => (
-                <button
-                  key={t}
-                  className={questionType === t ? 'active' : ''}
-                  onClick={() => setQuestionType(t)}
-                >
-                  {t}
-                </button>
-              ))}
-            </nav>
-            <button className="topbar-text" onClick={() => setShowPdf((v) => !v)}>
-              {showPdf ? '收起原卷' : '看原卷 PDF'}
-            </button>
           </>
         )}
       </div>
