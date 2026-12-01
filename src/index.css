@@ -2556,9 +2556,23 @@ h1, h2, h3, p {
 }
 
 @media (max-width: 900px), (orientation: portrait) {
+  .listening-page:not(.listening-shelf-main) {
+    height: auto;
+    min-height: 100%;
+  }
+
   .listening-workbench {
     grid-template-columns: 1fr;
-    overflow-y: auto;
+    overflow-y: visible;
+    flex: none;
+  }
+
+  .listening-left {
+    overflow-y: visible;
+  }
+
+  .listening-player {
+    position: static;
   }
 
   .listening-questions {
@@ -2708,7 +2722,7 @@ h1, h2, h3, p {
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.7;
-  white-space: pre-wrap;
+  white-space: normal;
   min-height: 60px;
 }
 
